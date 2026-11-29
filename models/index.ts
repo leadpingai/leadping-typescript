@@ -3365,6 +3365,15 @@ export function createLeadResponse_phoneIdentityFromDiscriminatorValue(parseNode
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {LeadResponse_possibleDuplicate}
+ */
+// @ts-ignore
+export function createLeadResponse_possibleDuplicateFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoLeadResponse_possibleDuplicate;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {LeadResponse_profile}
  */
 // @ts-ignore
@@ -4441,6 +4450,15 @@ export function createPhoneNumberTrafficMetricsResponseFromDiscriminatorValue(pa
 // @ts-ignore
 export function createPhoneNumberTrafficTrendPointFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoPhoneNumberTrafficTrendPoint;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PossibleDuplicateLead}
+ */
+// @ts-ignore
+export function createPossibleDuplicateLeadFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPossibleDuplicateLead;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -8053,6 +8071,7 @@ export function deserializeIntoLeadResponse(leadResponse: Partial<LeadResponse> 
         "metadata": n => { leadResponse.metadata = n.getObjectValue<LeadMetadata>(createLeadMetadataFromDiscriminatorValue); },
         "modifiedAt": n => { leadResponse.modifiedAt = n.getDateValue(); },
         "phoneIdentity": n => { leadResponse.phoneIdentity = n.getObjectValue<LeadResponse_phoneIdentity>(createLeadResponse_phoneIdentityFromDiscriminatorValue); },
+        "possibleDuplicate": n => { leadResponse.possibleDuplicate = n.getObjectValue<LeadResponse_possibleDuplicate>(createLeadResponse_possibleDuplicateFromDiscriminatorValue); },
         "processingStatus": n => { leadResponse.processingStatus = n.getEnumValue<LeadResponse_processingStatus>(LeadResponse_processingStatusObject); },
         "processingStatusChangedAt": n => { leadResponse.processingStatusChangedAt = n.getDateValue(); },
         "processingStatusReason": n => { leadResponse.processingStatusReason = n.getStringValue(); },
@@ -8135,6 +8154,17 @@ export function deserializeIntoLeadResponse_inquiry(leadResponse_inquiry: Partia
 export function deserializeIntoLeadResponse_phoneIdentity(leadResponse_phoneIdentity: Partial<LeadResponse_phoneIdentity> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         ...deserializeIntoPhoneIdentityResponse(leadResponse_phoneIdentity),
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param LeadResponse_possibleDuplicate The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoLeadResponse_possibleDuplicate(leadResponse_possibleDuplicate: Partial<LeadResponse_possibleDuplicate> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        ...deserializeIntoPossibleDuplicateLead(leadResponse_possibleDuplicate),
     }
 }
 /**
@@ -8929,6 +8959,7 @@ export function deserializeIntoOrganizationRequest(organizationRequest: Partial<
         "automaticallyMarkLeadsMessaged": n => { organizationRequest.automaticallyMarkLeadsMessaged = n.getBooleanValue(); },
         "calledLeadStatusId": n => { organizationRequest.calledLeadStatusId = n.getStringValue(); },
         "description": n => { organizationRequest.description = n.getStringValue(); },
+        "duplicateLeadLookbackDays": n => { organizationRequest.duplicateLeadLookbackDays = n.getNumberValue(); },
         "ein": n => { organizationRequest.ein = n.getStringValue(); },
         "isYoungerThan90": n => { organizationRequest.isYoungerThan90 = n.getBooleanValue(); },
         "messagedLeadStatusId": n => { organizationRequest.messagedLeadStatusId = n.getStringValue(); },
@@ -8982,6 +9013,7 @@ export function deserializeIntoOrganizationResponse(organizationResponse: Partia
         "createdAt": n => { organizationResponse.createdAt = n.getDateValue(); },
         "description": n => { organizationResponse.description = n.getStringValue(); },
         "domain": n => { organizationResponse.domain = n.getStringValue(); },
+        "duplicateLeadLookbackDays": n => { organizationResponse.duplicateLeadLookbackDays = n.getNumberValue(); },
         "ein": n => { organizationResponse.ein = n.getStringValue(); },
         "einDocument": n => { organizationResponse.einDocument = n.getObjectValue<OrganizationResponse_einDocument>(createOrganizationResponse_einDocumentFromDiscriminatorValue); },
         "enabled": n => { organizationResponse.enabled = n.getBooleanValue(); },
@@ -10104,6 +10136,19 @@ export function deserializeIntoPhoneNumberTrafficTrendPoint(phoneNumberTrafficTr
         "smsFailedCount": n => { phoneNumberTrafficTrendPoint.smsFailedCount = n.getNumberValue(); },
         "smsSentCount": n => { phoneNumberTrafficTrendPoint.smsSentCount = n.getNumberValue(); },
         "startAt": n => { phoneNumberTrafficTrendPoint.startAt = n.getDateValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PossibleDuplicateLead The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPossibleDuplicateLead(possibleDuplicateLead: Partial<PossibleDuplicateLead> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "leadId": n => { possibleDuplicateLead.leadId = n.getStringValue(); },
+        "receivedAt": n => { possibleDuplicateLead.receivedAt = n.getDateValue(); },
+        "sourceName": n => { possibleDuplicateLead.sourceName = n.getStringValue(); },
     }
 }
 /**
@@ -12979,6 +13024,10 @@ export interface LeadResponse extends AdditionalDataHolder, Parsable {
      */
     phoneIdentity?: LeadResponse_phoneIdentity | null;
     /**
+     * An intake match. Earlier lead details are supplied only when visible to the viewer.
+     */
+    possibleDuplicate?: LeadResponse_possibleDuplicate | null;
+    /**
      * Defines the asynchronous verification and enrichment lifecycle for a lead.
      */
     processingStatus?: LeadResponse_processingStatus | null;
@@ -13037,6 +13086,11 @@ export interface LeadResponse_inquiry extends LeadInquiry, Parsable {
  * Describes Leadping's canonical identity for a phone number, including normalization, carrier, line type, reputation, and lookup history.
  */
 export interface LeadResponse_phoneIdentity extends Parsable, PhoneIdentityResponse {
+}
+/**
+ * An intake match. Earlier lead details are supplied only when visible to the viewer.
+ */
+export interface LeadResponse_possibleDuplicate extends Parsable, PossibleDuplicateLead {
 }
 export type LeadResponse_processingStatus = (typeof LeadResponse_processingStatusObject)[keyof typeof LeadResponse_processingStatusObject];
 /**
@@ -14690,6 +14744,10 @@ export interface OrganizationRequest extends AdditionalDataHolder, Parsable {
      */
     description?: string | null;
     /**
+     * Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     */
+    duplicateLeadLookbackDays?: number | null;
+    /**
      * Employer Identification Number used for organization and 10DLC verification.
      */
     ein?: string | null;
@@ -14827,6 +14885,10 @@ export interface OrganizationResponse extends AdditionalDataHolder, Parsable {
      * Domain name connected to the organization website or activation workflow.
      */
     domain?: string | null;
+    /**
+     * Days to look back for possible duplicate leads across the organization. Zero disables detection.
+     */
+    duplicateLeadLookbackDays?: number | null;
     /**
      * Employer Identification Number used for organization and 10DLC verification.
      */
@@ -16689,6 +16751,23 @@ export interface PhoneNumberTrafficTrendPoint extends AdditionalDataHolder, Pars
      * UTC timestamp when this reporting bucket starts.
      */
     startAt?: Date | null;
+}
+/**
+ * An intake match. Earlier lead details are supplied only when visible to the viewer.
+ */
+export interface PossibleDuplicateLead extends AdditionalDataHolder, Parsable {
+    /**
+     * The leadId property
+     */
+    leadId?: string | null;
+    /**
+     * The receivedAt property
+     */
+    receivedAt?: Date | null;
+    /**
+     * The sourceName property
+     */
+    sourceName?: string | null;
 }
 /**
  * Standard problem-details response containing machine-readable and human-readable information about an HTTP API error.
@@ -19232,6 +19311,7 @@ export function serializeLeadResponse(writer: SerializationWriter, leadResponse:
     writer.writeObjectValue<LeadMetadata>("metadata", leadResponse.metadata, serializeLeadMetadata);
     writer.writeDateValue("modifiedAt", leadResponse.modifiedAt);
     writer.writeObjectValue<LeadResponse_phoneIdentity>("phoneIdentity", leadResponse.phoneIdentity, serializeLeadResponse_phoneIdentity);
+    writer.writeObjectValue<LeadResponse_possibleDuplicate>("possibleDuplicate", leadResponse.possibleDuplicate, serializeLeadResponse_possibleDuplicate);
     writer.writeEnumValue<LeadResponse_processingStatus>("processingStatus", leadResponse.processingStatus);
     writer.writeDateValue("processingStatusChangedAt", leadResponse.processingStatusChangedAt);
     writer.writeStringValue("processingStatusReason", leadResponse.processingStatusReason);
@@ -19316,6 +19396,17 @@ export function serializeLeadResponse_inquiry(writer: SerializationWriter, leadR
 export function serializeLeadResponse_phoneIdentity(writer: SerializationWriter, leadResponse_phoneIdentity: Partial<LeadResponse_phoneIdentity> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!leadResponse_phoneIdentity || isSerializingDerivedType) { return; }
     serializePhoneIdentityResponse(writer, leadResponse_phoneIdentity, isSerializingDerivedType)
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param LeadResponse_possibleDuplicate The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeLeadResponse_possibleDuplicate(writer: SerializationWriter, leadResponse_possibleDuplicate: Partial<LeadResponse_possibleDuplicate> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!leadResponse_possibleDuplicate || isSerializingDerivedType) { return; }
+    serializePossibleDuplicateLead(writer, leadResponse_possibleDuplicate, isSerializingDerivedType)
 }
 /**
  * Serializes information the current object
@@ -20143,6 +20234,7 @@ export function serializeOrganizationRequest(writer: SerializationWriter, organi
     writer.writeBooleanValue("automaticallyMarkLeadsMessaged", organizationRequest.automaticallyMarkLeadsMessaged);
     writer.writeStringValue("calledLeadStatusId", organizationRequest.calledLeadStatusId);
     writer.writeStringValue("description", organizationRequest.description);
+    writer.writeNumberValue("duplicateLeadLookbackDays", organizationRequest.duplicateLeadLookbackDays);
     writer.writeStringValue("ein", organizationRequest.ein);
     writer.writeBooleanValue("isYoungerThan90", organizationRequest.isYoungerThan90);
     writer.writeStringValue("messagedLeadStatusId", organizationRequest.messagedLeadStatusId);
@@ -20197,6 +20289,7 @@ export function serializeOrganizationResponse(writer: SerializationWriter, organ
     writer.writeDateValue("createdAt", organizationResponse.createdAt);
     writer.writeStringValue("description", organizationResponse.description);
     writer.writeStringValue("domain", organizationResponse.domain);
+    writer.writeNumberValue("duplicateLeadLookbackDays", organizationResponse.duplicateLeadLookbackDays);
     writer.writeStringValue("ein", organizationResponse.ein);
     writer.writeObjectValue<OrganizationResponse_einDocument>("einDocument", organizationResponse.einDocument, serializeOrganizationResponse_einDocument);
     writer.writeBooleanValue("enabled", organizationResponse.enabled);
@@ -21368,6 +21461,20 @@ export function serializePhoneNumberTrafficTrendPoint(writer: SerializationWrite
     writer.writeNumberValue("smsSentCount", phoneNumberTrafficTrendPoint.smsSentCount);
     writer.writeDateValue("startAt", phoneNumberTrafficTrendPoint.startAt);
     writer.writeAdditionalData(phoneNumberTrafficTrendPoint.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PossibleDuplicateLead The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePossibleDuplicateLead(writer: SerializationWriter, possibleDuplicateLead: Partial<PossibleDuplicateLead> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!possibleDuplicateLead || isSerializingDerivedType) { return; }
+    writer.writeStringValue("leadId", possibleDuplicateLead.leadId);
+    writer.writeDateValue("receivedAt", possibleDuplicateLead.receivedAt);
+    writer.writeStringValue("sourceName", possibleDuplicateLead.sourceName);
+    writer.writeAdditionalData(possibleDuplicateLead.additionalData);
 }
 /**
  * Serializes information the current object
