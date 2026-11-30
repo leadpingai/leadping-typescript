@@ -918,6 +918,10 @@ export interface AutomationResponse extends AdditionalDataHolder, Parsable {
      */
     organizationId?: string | null;
     /**
+     * When the current automation version was saved and its schedule started.
+     */
+    scheduleStartedAt?: Date | null;
+    /**
      * Scope that limits where this automation configuration response applies in Leadping.
      */
     scope?: string | null;
@@ -6297,6 +6301,7 @@ export function deserializeIntoAutomationResponse(automationResponse: Partial<Au
         "name": n => { automationResponse.name = n.getStringValue(); },
         "organization": n => { automationResponse.organization = n.getObjectValue<AutomationResponse_organization>(createAutomationResponse_organizationFromDiscriminatorValue); },
         "organizationId": n => { automationResponse.organizationId = n.getStringValue(); },
+        "scheduleStartedAt": n => { automationResponse.scheduleStartedAt = n.getDateValue(); },
         "scope": n => { automationResponse.scope = n.getStringValue(); },
         "timeZoneId": n => { automationResponse.timeZoneId = n.getStringValue(); },
         "triggers": n => { automationResponse.triggers = n.getCollectionOfObjectValues<AutomationTrigger>(createAutomationTriggerFromDiscriminatorValue); },
@@ -7481,6 +7486,8 @@ export function deserializeIntoIdNameValue(idNameValue: Partial<IdNameValue> | u
 // @ts-ignore
 export function deserializeIntoIncomingCallerResponse(incomingCallerResponse: Partial<IncomingCallerResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "leadAvatarUrl": n => { incomingCallerResponse.leadAvatarUrl = n.getStringValue(); },
+        "leadEmail": n => { incomingCallerResponse.leadEmail = n.getStringValue(); },
         "leadId": n => { incomingCallerResponse.leadId = n.getStringValue(); },
         "leadName": n => { incomingCallerResponse.leadName = n.getStringValue(); },
     }
@@ -8964,6 +8971,9 @@ export function deserializeIntoOrganizationRequest(organizationRequest: Partial<
         "isYoungerThan90": n => { organizationRequest.isYoungerThan90 = n.getBooleanValue(); },
         "messagedLeadStatusId": n => { organizationRequest.messagedLeadStatusId = n.getStringValue(); },
         "name": n => { organizationRequest.name = n.getStringValue(); },
+        "nextCallExcludedStatusIds": n => { organizationRequest.nextCallExcludedStatusIds = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "nextCallExcludedTagIds": n => { organizationRequest.nextCallExcludedTagIds = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "nextCallIncludedStatusIds": n => { organizationRequest.nextCallIncludedStatusIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "offer": n => { organizationRequest.offer = n.getStringValue(); },
         "phone": n => { organizationRequest.phone = n.getStringValue(); },
         "secondaryName": n => { organizationRequest.secondaryName = n.getStringValue(); },
@@ -9022,6 +9032,9 @@ export function deserializeIntoOrganizationResponse(organizationResponse: Partia
         "messagedLeadStatusId": n => { organizationResponse.messagedLeadStatusId = n.getStringValue(); },
         "modifiedAt": n => { organizationResponse.modifiedAt = n.getDateValue(); },
         "name": n => { organizationResponse.name = n.getStringValue(); },
+        "nextCallExcludedStatusIds": n => { organizationResponse.nextCallExcludedStatusIds = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "nextCallExcludedTagIds": n => { organizationResponse.nextCallExcludedTagIds = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "nextCallIncludedStatusIds": n => { organizationResponse.nextCallIncludedStatusIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "phone": n => { organizationResponse.phone = n.getStringValue(); },
         "phones": n => { organizationResponse.phones = n.getCollectionOfObjectValues<IdNameValue>(createIdNameValueFromDiscriminatorValue); },
         "secondaryName": n => { organizationResponse.secondaryName = n.getStringValue(); },
@@ -9201,6 +9214,7 @@ export function deserializeIntoOutboundPhoneNumberCapacity(outboundPhoneNumberCa
         "smsLimitThisMinute": n => { outboundPhoneNumberCapacity.smsLimitThisMinute = n.getNumberValue(); },
         "smsLimitToday": n => { outboundPhoneNumberCapacity.smsLimitToday = n.getNumberValue(); },
         "smsMinutelyResetsAt": n => { outboundPhoneNumberCapacity.smsMinutelyResetsAt = n.getDateValue(); },
+        "smsNextSlotAt": n => { outboundPhoneNumberCapacity.smsNextSlotAt = n.getDateValue(); },
         "smsRampDirection": n => { outboundPhoneNumberCapacity.smsRampDirection = n.getEnumValue<OutboundPhoneNumberCapacity_smsRampDirection>(OutboundPhoneNumberCapacity_smsRampDirectionObject); },
         "smsRamping": n => { outboundPhoneNumberCapacity.smsRamping = n.getBooleanValue(); },
         "smsRemainingThisHour": n => { outboundPhoneNumberCapacity.smsRemainingThisHour = n.getNumberValue(); },
@@ -9215,6 +9229,7 @@ export function deserializeIntoOutboundPhoneNumberCapacity(outboundPhoneNumberCa
         "voiceLimitThisMinute": n => { outboundPhoneNumberCapacity.voiceLimitThisMinute = n.getNumberValue(); },
         "voiceLimitToday": n => { outboundPhoneNumberCapacity.voiceLimitToday = n.getNumberValue(); },
         "voiceMinutelyResetsAt": n => { outboundPhoneNumberCapacity.voiceMinutelyResetsAt = n.getDateValue(); },
+        "voiceNextSlotAt": n => { outboundPhoneNumberCapacity.voiceNextSlotAt = n.getDateValue(); },
         "voiceRampDirection": n => { outboundPhoneNumberCapacity.voiceRampDirection = n.getEnumValue<OutboundPhoneNumberCapacity_voiceRampDirection>(OutboundPhoneNumberCapacity_voiceRampDirectionObject); },
         "voiceRamping": n => { outboundPhoneNumberCapacity.voiceRamping = n.getBooleanValue(); },
         "voiceRemainingThisHour": n => { outboundPhoneNumberCapacity.voiceRemainingThisHour = n.getNumberValue(); },
@@ -12007,6 +12022,14 @@ export interface IdNameValue extends AdditionalDataHolder, Parsable {
  */
 export interface IncomingCallerResponse extends AdditionalDataHolder, Parsable {
     /**
+     * The matched lead's profile image, when available.
+     */
+    leadAvatarUrl?: string | null;
+    /**
+     * The matched lead's email for Gravatar fallback.
+     */
+    leadEmail?: string | null;
+    /**
      * The lead associated with the caller in the current organization.
      */
     leadId?: string | null;
@@ -14764,6 +14787,18 @@ export interface OrganizationRequest extends AdditionalDataHolder, Parsable {
      */
     name?: string | null;
     /**
+     * Statuses excluded from Next call.
+     */
+    nextCallExcludedStatusIds?: string[] | null;
+    /**
+     * Tags that exclude a lead from Next call.
+     */
+    nextCallExcludedTagIds?: string[] | null;
+    /**
+     * Additional statuses eligible for Next call.
+     */
+    nextCallIncludedStatusIds?: string[] | null;
+    /**
      * Main service or offer described during organization setup.
      */
     offer?: string | null;
@@ -14921,6 +14956,18 @@ export interface OrganizationResponse extends AdditionalDataHolder, Parsable {
      * Human-readable display name of the resource.
      */
     name?: string | null;
+    /**
+     * Statuses excluded from Next call.
+     */
+    nextCallExcludedStatusIds?: string[] | null;
+    /**
+     * Tags that exclude a lead from Next call.
+     */
+    nextCallExcludedTagIds?: string[] | null;
+    /**
+     * Additional statuses eligible for Next call.
+     */
+    nextCallIncludedStatusIds?: string[] | null;
     /**
      * Phone details for the lead, user, or organization represented by this organization profile response.
      */
@@ -15173,11 +15220,11 @@ export interface OutboundPhoneNumberCapacity extends AdditionalDataHolder, Parsa
      */
     smsApproved?: boolean | null;
     /**
-     * Next midnight Eastern time, when SMS daily capacity resets.
+     * Next time an attempt leaves the rolling 24-hour SMS window.
      */
     smsDailyResetsAt?: Date | null;
     /**
-     * Start of the next Eastern time hour, when SMS hourly capacity resets.
+     * Next time an attempt leaves the rolling 60-minute SMS window.
      */
     smsHourlyResetsAt?: Date | null;
     /**
@@ -15196,6 +15243,10 @@ export interface OutboundPhoneNumberCapacity extends AdditionalDataHolder, Parsa
      * The next time SMS capacity becomes available in the rolling minute window.
      */
     smsMinutelyResetsAt?: Date | null;
+    /**
+     * Earliest projected automated SMS slot under the current sender limits and spacing. Null when unavailable.
+     */
+    smsNextSlotAt?: Date | null;
     /**
      * Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
      */
@@ -15229,11 +15280,11 @@ export interface OutboundPhoneNumberCapacity extends AdditionalDataHolder, Parsa
      */
     smsUsedToday?: number | null;
     /**
-     * Next midnight Eastern time, when voice daily capacity resets.
+     * Next time an attempt leaves the rolling 24-hour voice window.
      */
     voiceDailyResetsAt?: Date | null;
     /**
-     * Start of the next Eastern time hour, when voice hourly capacity resets.
+     * Next time an attempt leaves the rolling 60-minute voice window.
      */
     voiceHourlyResetsAt?: Date | null;
     /**
@@ -15252,6 +15303,10 @@ export interface OutboundPhoneNumberCapacity extends AdditionalDataHolder, Parsa
      * The next time voice capacity becomes available in the rolling minute window.
      */
     voiceMinutelyResetsAt?: Date | null;
+    /**
+     * Earliest projected call slot under the current sender limits and spacing. Null when unavailable.
+     */
+    voiceNextSlotAt?: Date | null;
     /**
      * Indicates whether a phone number's channel capacity is increasing, decreasing, or stable.
      */
@@ -17465,6 +17520,7 @@ export function serializeAutomationResponse(writer: SerializationWriter, automat
     writer.writeStringValue("name", automationResponse.name);
     writer.writeObjectValue<AutomationResponse_organization>("organization", automationResponse.organization, serializeAutomationResponse_organization);
     writer.writeStringValue("organizationId", automationResponse.organizationId);
+    writer.writeDateValue("scheduleStartedAt", automationResponse.scheduleStartedAt);
     writer.writeStringValue("scope", automationResponse.scope);
     writer.writeStringValue("timeZoneId", automationResponse.timeZoneId);
     writer.writeCollectionOfObjectValues<AutomationTrigger>("triggers", automationResponse.triggers, serializeAutomationTrigger);
@@ -18698,6 +18754,8 @@ export function serializeIdNameValue(writer: SerializationWriter, idNameValue: P
 // @ts-ignore
 export function serializeIncomingCallerResponse(writer: SerializationWriter, incomingCallerResponse: Partial<IncomingCallerResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!incomingCallerResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("leadAvatarUrl", incomingCallerResponse.leadAvatarUrl);
+    writer.writeStringValue("leadEmail", incomingCallerResponse.leadEmail);
     writer.writeStringValue("leadId", incomingCallerResponse.leadId);
     writer.writeStringValue("leadName", incomingCallerResponse.leadName);
     writer.writeAdditionalData(incomingCallerResponse.additionalData);
@@ -20239,6 +20297,9 @@ export function serializeOrganizationRequest(writer: SerializationWriter, organi
     writer.writeBooleanValue("isYoungerThan90", organizationRequest.isYoungerThan90);
     writer.writeStringValue("messagedLeadStatusId", organizationRequest.messagedLeadStatusId);
     writer.writeStringValue("name", organizationRequest.name);
+    writer.writeCollectionOfPrimitiveValues<string>("nextCallExcludedStatusIds", organizationRequest.nextCallExcludedStatusIds);
+    writer.writeCollectionOfPrimitiveValues<string>("nextCallExcludedTagIds", organizationRequest.nextCallExcludedTagIds);
+    writer.writeCollectionOfPrimitiveValues<string>("nextCallIncludedStatusIds", organizationRequest.nextCallIncludedStatusIds);
     writer.writeStringValue("offer", organizationRequest.offer);
     writer.writeStringValue("phone", organizationRequest.phone);
     writer.writeStringValue("secondaryName", organizationRequest.secondaryName);
@@ -20298,6 +20359,9 @@ export function serializeOrganizationResponse(writer: SerializationWriter, organ
     writer.writeStringValue("messagedLeadStatusId", organizationResponse.messagedLeadStatusId);
     writer.writeDateValue("modifiedAt", organizationResponse.modifiedAt);
     writer.writeStringValue("name", organizationResponse.name);
+    writer.writeCollectionOfPrimitiveValues<string>("nextCallExcludedStatusIds", organizationResponse.nextCallExcludedStatusIds);
+    writer.writeCollectionOfPrimitiveValues<string>("nextCallExcludedTagIds", organizationResponse.nextCallExcludedTagIds);
+    writer.writeCollectionOfPrimitiveValues<string>("nextCallIncludedStatusIds", organizationResponse.nextCallIncludedStatusIds);
     writer.writeStringValue("phone", organizationResponse.phone);
     writer.writeCollectionOfObjectValues<IdNameValue>("phones", organizationResponse.phones, serializeIdNameValue);
     writer.writeStringValue("secondaryName", organizationResponse.secondaryName);
@@ -20481,6 +20545,7 @@ export function serializeOutboundPhoneNumberCapacity(writer: SerializationWriter
     writer.writeNumberValue("smsLimitThisMinute", outboundPhoneNumberCapacity.smsLimitThisMinute);
     writer.writeNumberValue("smsLimitToday", outboundPhoneNumberCapacity.smsLimitToday);
     writer.writeDateValue("smsMinutelyResetsAt", outboundPhoneNumberCapacity.smsMinutelyResetsAt);
+    writer.writeDateValue("smsNextSlotAt", outboundPhoneNumberCapacity.smsNextSlotAt);
     writer.writeEnumValue<OutboundPhoneNumberCapacity_smsRampDirection>("smsRampDirection", outboundPhoneNumberCapacity.smsRampDirection);
     writer.writeBooleanValue("smsRamping", outboundPhoneNumberCapacity.smsRamping);
     writer.writeNumberValue("smsRemainingThisHour", outboundPhoneNumberCapacity.smsRemainingThisHour);
@@ -20495,6 +20560,7 @@ export function serializeOutboundPhoneNumberCapacity(writer: SerializationWriter
     writer.writeNumberValue("voiceLimitThisMinute", outboundPhoneNumberCapacity.voiceLimitThisMinute);
     writer.writeNumberValue("voiceLimitToday", outboundPhoneNumberCapacity.voiceLimitToday);
     writer.writeDateValue("voiceMinutelyResetsAt", outboundPhoneNumberCapacity.voiceMinutelyResetsAt);
+    writer.writeDateValue("voiceNextSlotAt", outboundPhoneNumberCapacity.voiceNextSlotAt);
     writer.writeEnumValue<OutboundPhoneNumberCapacity_voiceRampDirection>("voiceRampDirection", outboundPhoneNumberCapacity.voiceRampDirection);
     writer.writeBooleanValue("voiceRamping", outboundPhoneNumberCapacity.voiceRamping);
     writer.writeNumberValue("voiceRemainingThisHour", outboundPhoneNumberCapacity.voiceRemainingThisHour);
