@@ -8969,6 +8969,7 @@ export function deserializeIntoOrganizationRequest(organizationRequest: Partial<
         "duplicateLeadLookbackDays": n => { organizationRequest.duplicateLeadLookbackDays = n.getNumberValue(); },
         "ein": n => { organizationRequest.ein = n.getStringValue(); },
         "isYoungerThan90": n => { organizationRequest.isYoungerThan90 = n.getBooleanValue(); },
+        "lowBalanceWarningThreshold": n => { organizationRequest.lowBalanceWarningThreshold = n.getNumberValue(); },
         "messagedLeadStatusId": n => { organizationRequest.messagedLeadStatusId = n.getStringValue(); },
         "name": n => { organizationRequest.name = n.getStringValue(); },
         "nextCallExcludedStatusIds": n => { organizationRequest.nextCallExcludedStatusIds = n.getCollectionOfPrimitiveValues<string>("string"); },
@@ -9029,6 +9030,7 @@ export function deserializeIntoOrganizationResponse(organizationResponse: Partia
         "enabled": n => { organizationResponse.enabled = n.getBooleanValue(); },
         "id": n => { organizationResponse.id = n.getStringValue(); },
         "isDemo": n => { organizationResponse.isDemo = n.getBooleanValue(); },
+        "lowBalanceWarningThreshold": n => { organizationResponse.lowBalanceWarningThreshold = n.getNumberValue(); },
         "messagedLeadStatusId": n => { organizationResponse.messagedLeadStatusId = n.getStringValue(); },
         "modifiedAt": n => { organizationResponse.modifiedAt = n.getDateValue(); },
         "name": n => { organizationResponse.name = n.getStringValue(); },
@@ -14779,6 +14781,10 @@ export interface OrganizationRequest extends AdditionalDataHolder, Parsable {
      */
     isYoungerThan90?: boolean | null;
     /**
+     * Wallet balance in USD at or below which the organization receives a low-balance warning.
+     */
+    lowBalanceWarningThreshold?: number | null;
+    /**
      * Destination status for delivered outbound messages.
      */
     messagedLeadStatusId?: string | null;
@@ -14944,6 +14950,10 @@ export interface OrganizationResponse extends AdditionalDataHolder, Parsable {
      * Whether this record belongs to demo data.
      */
     isDemo?: boolean | null;
+    /**
+     * Wallet balance in USD at or below which the organization receives a low-balance warning.
+     */
+    lowBalanceWarningThreshold?: number | null;
     /**
      * Destination status for delivered outbound messages.
      */
@@ -20295,6 +20305,7 @@ export function serializeOrganizationRequest(writer: SerializationWriter, organi
     writer.writeNumberValue("duplicateLeadLookbackDays", organizationRequest.duplicateLeadLookbackDays);
     writer.writeStringValue("ein", organizationRequest.ein);
     writer.writeBooleanValue("isYoungerThan90", organizationRequest.isYoungerThan90);
+    writer.writeNumberValue("lowBalanceWarningThreshold", organizationRequest.lowBalanceWarningThreshold);
     writer.writeStringValue("messagedLeadStatusId", organizationRequest.messagedLeadStatusId);
     writer.writeStringValue("name", organizationRequest.name);
     writer.writeCollectionOfPrimitiveValues<string>("nextCallExcludedStatusIds", organizationRequest.nextCallExcludedStatusIds);
@@ -20356,6 +20367,7 @@ export function serializeOrganizationResponse(writer: SerializationWriter, organ
     writer.writeBooleanValue("enabled", organizationResponse.enabled);
     writer.writeStringValue("id", organizationResponse.id);
     writer.writeBooleanValue("isDemo", organizationResponse.isDemo);
+    writer.writeNumberValue("lowBalanceWarningThreshold", organizationResponse.lowBalanceWarningThreshold);
     writer.writeStringValue("messagedLeadStatusId", organizationResponse.messagedLeadStatusId);
     writer.writeDateValue("modifiedAt", organizationResponse.modifiedAt);
     writer.writeStringValue("name", organizationResponse.name);

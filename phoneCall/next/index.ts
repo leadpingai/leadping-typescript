@@ -4,12 +4,18 @@
 // @ts-ignore
 import { type WithRequestItemRequestBuilder, WithRequestItemRequestBuilderRequestsMetadata } from './item/index.js';
 // @ts-ignore
+import { MobileRequestBuilderNavigationMetadata, type MobileRequestBuilder } from './mobile/index.js';
+// @ts-ignore
 import { type BaseRequestBuilder, type Guid, type KeysToExcludeForNavigationMetadata, type NavigationMetadata } from '@microsoft/kiota-abstractions';
 
 /**
  * Builds and executes requests for operations under /phone-call/next
  */
 export interface NextRequestBuilder extends BaseRequestBuilder<NextRequestBuilder> {
+    /**
+     * The mobile property
+     */
+    get mobile(): MobileRequestBuilder;
     /**
      * Gets an item from the leadping.phoneCall.next.item collection
      * @param requestId Unique identifier of the item
@@ -28,6 +34,9 @@ export const NextRequestBuilderNavigationMetadata: Record<Exclude<keyof NextRequ
     byRequestId: {
         requestsMetadata: WithRequestItemRequestBuilderRequestsMetadata,
         pathParametersMappings: ["requestId"],
+    },
+    mobile: {
+        navigationMetadata: MobileRequestBuilderNavigationMetadata,
     },
 };
 /* tslint:enable */
