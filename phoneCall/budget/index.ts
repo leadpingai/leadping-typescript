@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface BudgetRequestBuilder extends BaseRequestBuilder<BudgetRequestBuilder> {
     /**
-     * Checks whether wallet credit and spending limits allow the current organization to start a call.
+     * Uses the current organization to determine the wallet and spending limits that apply.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<CallBudgetResponse>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -20,7 +20,7 @@ export interface BudgetRequestBuilder extends BaseRequestBuilder<BudgetRequestBu
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<CallBudgetResponse | undefined>;
     /**
-     * Checks whether wallet credit and spending limits allow the current organization to start a call.
+     * Uses the current organization to determine the wallet and spending limits that apply.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -36,7 +36,7 @@ export const BudgetRequestBuilderUriTemplate = "{+baseurl}/phone-call/budget";
 export const BudgetRequestBuilderRequestsMetadata: RequestsMetadata = {
     get: {
         uriTemplate: BudgetRequestBuilderUriTemplate,
-        responseBodyContentType: "text/plain;q=0.9",
+        responseBodyContentType: "application/json",
         errorMappings: {
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,

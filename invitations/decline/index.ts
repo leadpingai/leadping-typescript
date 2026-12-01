@@ -15,7 +15,12 @@ export interface DeclineRequestBuilder extends BaseRequestBuilder<DeclineRequest
      * @param body Supplies the secret invitation token from the recipient’s email link.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<ArrayBuffer>}
+     * @throws {ProblemDetails} error when the service returns a 400 status code
+     * @throws {ProblemDetails} error when the service returns a 404 status code
+     * @throws {ProblemDetails} error when the service returns a 409 status code
+     * @throws {ProblemDetails} error when the service returns a 415 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 503 status code
      */
      post(body: OrganizationInvitationTokenRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ArrayBuffer | undefined>;
     /**
@@ -36,9 +41,14 @@ export const DeclineRequestBuilderUriTemplate = "{+baseurl}/invitations/decline"
 export const DeclineRequestBuilderRequestsMetadata: RequestsMetadata = {
     post: {
         uriTemplate: DeclineRequestBuilderUriTemplate,
-        responseBodyContentType: "application/problem+json",
+        responseBodyContentType: "application/json, application/problem+json",
         errorMappings: {
+            400: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            404: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            409: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            415: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            503: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "sendPrimitive",
         responseBodyFactory:  "ArrayBuffer",

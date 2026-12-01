@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface WithChannelItemRequestBuilder extends BaseRequestBuilder<WithChannelItemRequestBuilder> {
     /**
      * Gets an item from the leadping.suppressions.admin.leads.item.item.item collection
-     * @param optedIn Unique identifier of the item
+     * @param optedIn Whether the lead opted in to the specified channel.
      * @returns {WithOptedInItemRequestBuilder}
      */
      byOptedIn(optedIn: boolean) : WithOptedInItemRequestBuilder;

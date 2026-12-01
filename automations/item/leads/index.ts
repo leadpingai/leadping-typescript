@@ -14,21 +14,22 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuilder> {
     /**
      * Gets an item from the leadping.automations.item.leads.item collection
-     * @param leadId Unique identifier of the item
+     * @param leadId The lead identifier.
      * @returns {WithLeadItemRequestBuilder}
      */
      byLeadId(leadId: string) : WithLeadItemRequestBuilder;
     /**
-     * Lists the leads currently enrolled in an automation that the caller can view.
+     * Each entry identifies a lead by ID and display name.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<IdNamePair[]>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
      * @throws {ProblemDetails} error when the service returns a 403 status code
+     * @throws {ProblemDetails} error when the service returns a 404 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<IdNamePair[] | undefined>;
     /**
-     * Lists the leads currently enrolled in an automation that the caller can view.
+     * Each entry identifies a lead by ID and display name.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -53,10 +54,11 @@ export const LeadsRequestBuilderNavigationMetadata: Record<Exclude<keyof LeadsRe
 export const LeadsRequestBuilderRequestsMetadata: RequestsMetadata = {
     get: {
         uriTemplate: LeadsRequestBuilderUriTemplate,
-        responseBodyContentType: "text/plain;q=0.9",
+        responseBodyContentType: "application/json",
         errorMappings: {
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            404: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "sendCollection",

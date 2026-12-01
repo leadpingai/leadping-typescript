@@ -18,7 +18,7 @@ export interface NextRequestBuilder extends BaseRequestBuilder<NextRequestBuilde
     get mobile(): MobileRequestBuilder;
     /**
      * Gets an item from the leadping.phoneCall.next.item collection
-     * @param requestId Unique identifier of the item
+     * @param requestId The identifier to reuse when retrying the same request.
      * @returns {WithRequestItemRequestBuilder}
      */
      byRequestId(requestId: Guid) : WithRequestItemRequestBuilder;

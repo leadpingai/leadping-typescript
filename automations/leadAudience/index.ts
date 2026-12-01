@@ -36,7 +36,7 @@ export const LeadAudienceRequestBuilderUriTemplate = "{+baseurl}/automations/lea
 export const LeadAudienceRequestBuilderRequestsMetadata: RequestsMetadata = {
     get: {
         uriTemplate: LeadAudienceRequestBuilderUriTemplate,
-        responseBodyContentType: "text/plain;q=0.9",
+        responseBodyContentType: "application/json",
         errorMappings: {
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,

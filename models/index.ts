@@ -253,6 +253,19 @@ export interface AppointmentActivity extends AdditionalDataHolder, Parsable {
     type?: string | null;
 }
 /**
+ * An occupied interval ending at the first available instant.
+ */
+export interface AppointmentInterval extends AdditionalDataHolder, Parsable {
+    /**
+     * The endAt property
+     */
+    endAt?: Date | null;
+    /**
+     * The startAt property
+     */
+    startAt?: Date | null;
+}
+/**
  * Creates or reschedules an agent's callback appointment.
  */
 export interface AppointmentRequest extends AdditionalDataHolder, Parsable {
@@ -2213,6 +2226,15 @@ export function createAppointmentActionRequestFromDiscriminatorValue(parseNode: 
 // @ts-ignore
 export function createAppointmentActivityFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoAppointmentActivity;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {AppointmentInterval}
+ */
+// @ts-ignore
+export function createAppointmentIntervalFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoAppointmentInterval;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -5945,6 +5967,18 @@ export function deserializeIntoAppointmentActivity(appointmentActivity: Partial<
 }
 /**
  * The deserialization information for the current model
+ * @param AppointmentInterval The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoAppointmentInterval(appointmentInterval: Partial<AppointmentInterval> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "endAt": n => { appointmentInterval.endAt = n.getDateValue(); },
+        "startAt": n => { appointmentInterval.startAt = n.getDateValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param AppointmentRequest The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -9607,6 +9641,7 @@ export function deserializeIntoPhoneIdentityResponse(phoneIdentityResponse: Part
         "name": n => { phoneIdentityResponse.name = n.getStringValue(); },
         "number": n => { phoneIdentityResponse.number = n.getStringValue(); },
         "smsNotRoutable": n => { phoneIdentityResponse.smsNotRoutable = n.getBooleanValue(); },
+        "smsRestrictionCode": n => { phoneIdentityResponse.smsRestrictionCode = n.getStringValue(); },
     }
 }
 /**
@@ -16016,9 +16051,13 @@ export interface PhoneIdentityResponse extends AdditionalDataHolder, Parsable {
      */
     number?: string | null;
     /**
-     * Whether Telnyx rejected SMS routing to this destination with error 40001.
+     * Whether a recipient-specific carrier rejection currently blocks texting.
      */
     smsNotRoutable?: boolean | null;
+    /**
+     * The provider error code responsible for the current texting restriction.
+     */
+    smsRestrictionCode?: string | null;
 }
 /**
  * Public Leadping API schema for phone lookup result data.
@@ -17150,6 +17189,19 @@ export function serializeAppointmentActivity(writer: SerializationWriter, appoin
     writer.writeStringValue("title", appointmentActivity.title);
     writer.writeStringValue("type", appointmentActivity.type);
     writer.writeAdditionalData(appointmentActivity.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param AppointmentInterval The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeAppointmentInterval(writer: SerializationWriter, appointmentInterval: Partial<AppointmentInterval> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!appointmentInterval || isSerializingDerivedType) { return; }
+    writer.writeDateValue("endAt", appointmentInterval.endAt);
+    writer.writeDateValue("startAt", appointmentInterval.startAt);
+    writer.writeAdditionalData(appointmentInterval.additionalData);
 }
 /**
  * Serializes information the current object
@@ -20970,6 +21022,7 @@ export function serializePhoneIdentityResponse(writer: SerializationWriter, phon
     writer.writeStringValue("name", phoneIdentityResponse.name);
     writer.writeStringValue("number", phoneIdentityResponse.number);
     writer.writeBooleanValue("smsNotRoutable", phoneIdentityResponse.smsNotRoutable);
+    writer.writeStringValue("smsRestrictionCode", phoneIdentityResponse.smsRestrictionCode);
     writer.writeAdditionalData(phoneIdentityResponse.additionalData);
 }
 /**
@@ -25371,6 +25424,7 @@ export const BillableUnitObject = {
     Payment_processing_fee: "payment_processing_fee",
     Connection_action: "connection_action",
     Automation_run: "automation_run",
+    Ai_credit: "ai_credit",
 } as const;
 /**
  * Reusable payment types supported for immediate billing payments.
@@ -26412,6 +26466,7 @@ export const TransactionResponse_billableUnitObject = {
     Payment_processing_fee: "payment_processing_fee",
     Connection_action: "connection_action",
     Automation_run: "automation_run",
+    Ai_credit: "ai_credit",
 } as const;
 /**
  * Identifies the messaging, calling, phone-number, lookup, or platform channel that generated billable usage.
@@ -26462,6 +26517,7 @@ export const TransactionTableRow_billableUnitObject = {
     Payment_processing_fee: "payment_processing_fee",
     Connection_action: "connection_action",
     Automation_run: "automation_run",
+    Ai_credit: "ai_credit",
 } as const;
 /**
  * Identifies the messaging, calling, phone-number, lookup, or platform channel that generated billable usage.

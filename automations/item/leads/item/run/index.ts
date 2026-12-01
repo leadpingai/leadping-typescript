@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type Guid, type KeysToExcludeForNavigationMeta
 export interface RunRequestBuilder extends BaseRequestBuilder<RunRequestBuilder> {
     /**
      * Gets an item from the leadping.automations.item.leads.item.run.item collection
-     * @param requestId Unique identifier of the item
+     * @param requestId The identifier to reuse when retrying the same request.
      * @returns {WithRequestItemRequestBuilder}
      */
      byRequestId(requestId: Guid) : WithRequestItemRequestBuilder;

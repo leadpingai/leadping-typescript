@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuilder> {
     /**
      * Gets an item from the leadping.suppressions.admin.leads.item collection
-     * @param leadId Unique identifier of the item
+     * @param leadId The lead identifier.
      * @returns {WithLeadItemRequestBuilder}
      */
      byLeadId(leadId: string) : WithLeadItemRequestBuilder;

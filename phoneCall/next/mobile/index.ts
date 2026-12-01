@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type Guid, type KeysToExcludeForNavigationMeta
 export interface MobileRequestBuilder extends BaseRequestBuilder<MobileRequestBuilder> {
     /**
      * Gets an item from the leadping.phoneCall.next.mobile.item collection
-     * @param requestId Unique identifier of the item
+     * @param requestId The identifier to reuse when retrying the same request.
      * @returns {WithRequestItemRequestBuilder}
      */
      byRequestId(requestId: Guid) : WithRequestItemRequestBuilder;

@@ -20,7 +20,7 @@ export interface InvitationsRequestBuilder extends BaseRequestBuilder<Invitation
     get decline(): DeclineRequestBuilder;
     /**
      * Gets an item from the leadping.invitations.item collection
-     * @param id Unique identifier of the item
+     * @param id The invitation identifier.
      * @returns {InvitationsItemRequestBuilder}
      */
      byId(id: string) : InvitationsItemRequestBuilder;
@@ -44,6 +44,9 @@ export interface InvitationsRequestBuilder extends BaseRequestBuilder<Invitation
  * List open, unexpired organization invitations for the signed-in recipient’s verified email address, or use an invitation token to look up one invite.
  */
 export interface InvitationsRequestBuilderGetQueryParameters {
+    /**
+     * The optional invitation link token for the recipient.
+     */
     token?: string;
 }
 /**
@@ -68,7 +71,7 @@ export const InvitationsRequestBuilderNavigationMetadata: Record<Exclude<keyof I
 export const InvitationsRequestBuilderRequestsMetadata: RequestsMetadata = {
     get: {
         uriTemplate: InvitationsRequestBuilderUriTemplate,
-        responseBodyContentType: "text/plain;q=0.9",
+        responseBodyContentType: "application/json",
         errorMappings: {
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,

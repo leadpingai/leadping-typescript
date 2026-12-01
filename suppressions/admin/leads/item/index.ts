@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface WithLeadItemRequestBuilder extends BaseRequestBuilder<WithLeadItemRequestBuilder> {
     /**
      * Gets an item from the leadping.suppressions.admin.leads.item.item collection
-     * @param channel Unique identifier of the item
+     * @param channel The consent channel, SMS or voice.
      * @returns {WithChannelItemRequestBuilder}
      */
      byChannel(channel: string) : WithChannelItemRequestBuilder;

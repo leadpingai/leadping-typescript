@@ -14,12 +14,15 @@ export interface RetryRequestBuilder extends BaseRequestBuilder<RetryRequestBuil
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @returns {Promise<ArrayBuffer>}
+     * @returns {Promise<boolean>}
+     * @throws {ProblemDetails} error when the service returns a 400 status code
      * @throws {ProblemDetails} error when the service returns a 401 status code
      * @throws {ProblemDetails} error when the service returns a 403 status code
+     * @throws {ProblemDetails} error when the service returns a 409 status code
+     * @throws {ProblemDetails} error when the service returns a 415 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
      */
-     post(body: CallRetryRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ArrayBuffer | undefined>;
+     post(body: CallRetryRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<boolean | undefined>;
     /**
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
      * @param body The request body
@@ -38,14 +41,17 @@ export const RetryRequestBuilderUriTemplate = "{+baseurl}/conversations/{convers
 export const RetryRequestBuilderRequestsMetadata: RequestsMetadata = {
     post: {
         uriTemplate: RetryRequestBuilderUriTemplate,
-        responseBodyContentType: "application/problem+json",
+        responseBodyContentType: "application/json",
         errorMappings: {
+            400: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            409: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            415: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "sendPrimitive",
-        responseBodyFactory:  "ArrayBuffer",
+        responseBodyFactory:  "boolean",
         requestBodyContentType: "application/json",
         requestBodySerializer: serializeCallRetryRequest,
         requestInformationContentSetMethod: "setContentFromParsable",
