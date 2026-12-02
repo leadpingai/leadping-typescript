@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type DateOnly, type Parsable, type ParsableFac
  */
 export interface MetricsRequestBuilder extends BaseRequestBuilder<MetricsRequestBuilder> {
     /**
-     * Get daily execution metrics for an automation over the selected local dates.
+     * Daily execution metrics grouped by date in the requested time zone.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<AutomationMetricsDay[]>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -20,14 +20,14 @@ export interface MetricsRequestBuilder extends BaseRequestBuilder<MetricsRequest
      */
      get(requestConfiguration?: RequestConfiguration<MetricsRequestBuilderGetQueryParameters> | undefined) : Promise<AutomationMetricsDay[] | undefined>;
     /**
-     * Get daily execution metrics for an automation over the selected local dates.
+     * Daily execution metrics grouped by date in the requested time zone.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<MetricsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Get daily execution metrics for an automation over the selected local dates.
+ * Daily execution metrics grouped by date in the requested time zone.
  */
 export interface MetricsRequestBuilderGetQueryParameters {
     end?: DateOnly;

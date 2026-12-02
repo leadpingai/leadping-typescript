@@ -2073,7 +2073,7 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
     /**
      * Call filters satisfied by this live row regardless of its winning priority action.
      */
-    eligibleCallActions?: UntypedNode | null;
+    eligibleCallActions?: number[] | null;
     /**
      * Email address used to resolve the lead's avatar when available.
      */
@@ -7044,7 +7044,7 @@ export function deserializeIntoConversationResponse(conversationResponse: Partia
         "complianceStatus": n => { conversationResponse.complianceStatus = n.getStringValue(); },
         "currentLeadStatus": n => { conversationResponse.currentLeadStatus = n.getObjectValue<ConversationResponse_currentLeadStatus>(createConversationResponse_currentLeadStatusFromDiscriminatorValue); },
         "eligibilityChangesAt": n => { conversationResponse.eligibilityChangesAt = n.getDateValue(); },
-        "eligibleCallActions": n => { conversationResponse.eligibleCallActions = n.getObjectValue<UntypedNode>(createUntypedNodeFromDiscriminatorValue); },
+        "eligibleCallActions": n => { conversationResponse.eligibleCallActions = n.getCollectionOfPrimitiveValues<number>("number"); },
         "email": n => { conversationResponse.email = n.getStringValue(); },
         "eventVersion": n => { conversationResponse.eventVersion = n.getNumberValue(); },
         "firstName": n => { conversationResponse.firstName = n.getStringValue(); },
@@ -18358,7 +18358,7 @@ export function serializeConversationResponse(writer: SerializationWriter, conve
     writer.writeStringValue("complianceStatus", conversationResponse.complianceStatus);
     writer.writeObjectValue<ConversationResponse_currentLeadStatus>("currentLeadStatus", conversationResponse.currentLeadStatus, serializeConversationResponse_currentLeadStatus);
     writer.writeDateValue("eligibilityChangesAt", conversationResponse.eligibilityChangesAt);
-    writer.writeObjectValue("eligibleCallActions", conversationResponse.eligibleCallActions);
+    writer.writeCollectionOfPrimitiveValues<number>("eligibleCallActions", conversationResponse.eligibleCallActions);
     writer.writeStringValue("email", conversationResponse.email);
     writer.writeNumberValue("eventVersion", conversationResponse.eventVersion);
     writer.writeStringValue("firstName", conversationResponse.firstName);

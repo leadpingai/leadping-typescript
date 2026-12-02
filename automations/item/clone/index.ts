@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface CloneRequestBuilder extends BaseRequestBuilder<CloneRequestBuilder> {
     /**
-     * Clones an automation as a disabled workflow in the same organization.
+     * The newly created, disabled copy of the automation.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<AutomationResponse>}
@@ -21,7 +21,7 @@ export interface CloneRequestBuilder extends BaseRequestBuilder<CloneRequestBuil
      */
      post(body: CloneAutomationRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<AutomationResponse | undefined>;
     /**
-     * Clones an automation as a disabled workflow in the same organization.
+     * The newly created, disabled copy of the automation.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
