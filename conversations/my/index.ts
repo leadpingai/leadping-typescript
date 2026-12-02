@@ -37,6 +37,10 @@ export interface MyRequestBuilder extends BaseRequestBuilder<MyRequestBuilder> {
  */
 export interface MyRequestBuilderPostQueryParameters {
     /**
+     * Restricts conversations to this evaluated inbox action.
+     */
+    action?: string;
+    /**
      * Optional filter selecting active, archived, or all lead conversations.
      */
     archiveFilter?: string;
@@ -44,6 +48,10 @@ export interface MyRequestBuilderPostQueryParameters {
      * Whether to include only conversations where calling is available.
      */
     contactable?: boolean;
+    /**
+     * Groups the queue by inbox action before paging.
+     */
+    groupByAction?: boolean;
     /**
      * Orders the full filtered inbox by the next action before paging.
      */
@@ -60,7 +68,7 @@ export interface MyRequestBuilderPostQueryParameters {
 /**
  * Uri template for the request builder.
  */
-export const MyRequestBuilderUriTemplate = "{+baseurl}/conversations/my{?archiveFilter*,contactable*,priority*,selectedConversationId*,textingAvailable*}";
+export const MyRequestBuilderUriTemplate = "{+baseurl}/conversations/my{?action*,archiveFilter*,contactable*,groupByAction*,priority*,selectedConversationId*,textingAvailable*}";
 /**
  * Metadata for all the requests in the request builder.
  */
