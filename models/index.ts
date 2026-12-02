@@ -408,6 +408,10 @@ export interface AppointmentResponse extends AdditionalDataHolder, Parsable {
  */
 export interface AutomationAction extends AdditionalDataHolder, Parsable {
     /**
+     * Optional name shown in the automation editor in place of the generated action title.
+     */
+    displayName?: string | null;
+    /**
      * Unique Leadping identifier for this automation action.
      */
     id?: string | null;
@@ -536,6 +540,10 @@ export interface AutomationCondition extends AdditionalDataHolder, Parsable {
      * Automation comparison operator used by this condition.
      */
     operator?: string | null;
+    /**
+     * The priority property
+     */
+    priority?: number | null;
     /**
      * Key-value settings that configure how this automation condition behaves.
      */
@@ -702,6 +710,18 @@ export interface AutomationPreviewRequest extends AdditionalDataHolder, Parsable
      */
     automation?: AutomationRequestSnapshot | null;
     /**
+     * The decisionActionId property
+     */
+    decisionActionId?: string | null;
+    /**
+     * The exampleReply property
+     */
+    exampleReply?: string | null;
+    /**
+     * The previousMessage property
+     */
+    previousMessage?: string | null;
+    /**
      * Automation trigger type that starts the workflow.
      */
     triggerType?: string | null;
@@ -722,6 +742,10 @@ export interface AutomationPreviewResponse extends AdditionalDataHolder, Parsabl
      * Example payload clients can use to understand this automation preview response format.
      */
     samplePayload?: AutomationPreviewResponse_samplePayload | null;
+    /**
+     * The selectedConnectionId property
+     */
+    selectedConnectionId?: string | null;
     /**
      * Automation trigger type that starts the workflow.
      */
@@ -761,7 +785,7 @@ export interface AutomationRequest extends AdditionalDataHolder, Parsable {
      */
     description?: string | null;
     /**
-     * Indicates whether this automation configuration request is active and available in the Leadping API.
+     * Set to true to enable a valid workflow or false to save it disabled. When omitted on update, an active workflow stays enabled only if the edited definition is runnable.
      */
     enabled?: boolean | null;
     /**
@@ -776,6 +800,10 @@ export interface AutomationRequest extends AdditionalDataHolder, Parsable {
      * Scope that limits where this automation configuration request applies in Leadping.
      */
     scope?: string | null;
+    /**
+     * Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+     */
+    stopOnReply?: boolean | null;
     /**
      * Time zone used by workflow time and day conditions in preview and runtime. New workflows default to the organization's time zone.
      */
@@ -845,6 +873,10 @@ export interface AutomationRequestSnapshot extends AdditionalDataHolder, Parsabl
      * Scope that limits where this automation request snapshot applies in Leadping.
      */
     scope?: string | null;
+    /**
+     * Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+     */
+    stopOnReply?: boolean | null;
     /**
      * Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
      */
@@ -939,6 +971,10 @@ export interface AutomationResponse extends AdditionalDataHolder, Parsable {
      */
     scope?: string | null;
     /**
+     * Ends an enrolled lead’s run when an inbound SMS or MMS arrives.
+     */
+    stopOnReply?: boolean | null;
+    /**
      * Time zone used by workflow time and day conditions in preview and runtime. Defaults to UTC.
      */
     timeZoneId?: string | null;
@@ -1022,6 +1058,10 @@ export interface AutomationRunRecord extends AdditionalDataHolder, Parsable {
      */
     processingAttempts?: number | null;
     /**
+     * The replyEventId property
+     */
+    replyEventId?: string | null;
+    /**
      * Human-readable reason explaining why Leadping skipped this automation run.
      */
     skippedReason?: string | null;
@@ -1033,6 +1073,10 @@ export interface AutomationRunRecord extends AdditionalDataHolder, Parsable {
      * Current lifecycle status for this automation run record in the Leadping API.
      */
     status?: string | null;
+    /**
+     * The stopOnReply property
+     */
+    stopOnReply?: boolean | null;
     /**
      * Identifier of the trigger node selected when this run was queued.
      */
@@ -1452,6 +1496,10 @@ export interface AutomationWorkflowRunResponse extends AdditionalDataHolder, Par
      */
     organizationId?: string | null;
     /**
+     * Inbound message that stopped the run.
+     */
+    replyEventId?: string | null;
+    /**
      * Total number of retry records represented by this Leadping automation workflow run.
      */
     retryCount?: number | null;
@@ -1852,6 +1900,12 @@ export interface ChangeBillingPlanRequest extends AdditionalDataHolder, Parsable
      * Identifies the Leadping subscription plan that determines organization features, allowances, and billing behavior.
      */
     billingPlan?: BillingPlan | null;
+}
+export interface CloneAutomationRequest extends AdditionalDataHolder, Parsable {
+    /**
+     * The name of the new automation.
+     */
+    name?: string | null;
 }
 /**
  * Describes one durable diagnostic entry from the processing of a communication.
@@ -2667,6 +2721,15 @@ export function createCallRetryRequestFromDiscriminatorValue(parseNode: ParseNod
 // @ts-ignore
 export function createChangeBillingPlanRequestFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoChangeBillingPlanRequest;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {CloneAutomationRequest}
+ */
+// @ts-ignore
+export function createCloneAutomationRequestFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoCloneAutomationRequest;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -6037,6 +6100,7 @@ export function deserializeIntoAppointmentResponse(appointmentResponse: Partial<
 // @ts-ignore
 export function deserializeIntoAutomationAction(automationAction: Partial<AutomationAction> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "displayName": n => { automationAction.displayName = n.getStringValue(); },
         "id": n => { automationAction.id = n.getStringValue(); },
         "isEnabled": n => { automationAction.isEnabled = n.getBooleanValue(); },
         "order": n => { automationAction.order = n.getNumberValue(); },
@@ -6114,6 +6178,7 @@ export function deserializeIntoAutomationCondition(automationCondition: Partial<
         "id": n => { automationCondition.id = n.getStringValue(); },
         "isEnabled": n => { automationCondition.isEnabled = n.getBooleanValue(); },
         "operator": n => { automationCondition.operator = n.getStringValue(); },
+        "priority": n => { automationCondition.priority = n.getNumberValue(); },
         "settings": n => { automationCondition.settings = n.getObjectValue<AutomationCondition_settings>(createAutomationCondition_settingsFromDiscriminatorValue); },
         "type": n => { automationCondition.type = n.getStringValue(); },
     }
@@ -6234,6 +6299,9 @@ export function deserializeIntoAutomationPreviewConditionResult(automationPrevie
 export function deserializeIntoAutomationPreviewRequest(automationPreviewRequest: Partial<AutomationPreviewRequest> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "automation": n => { automationPreviewRequest.automation = n.getObjectValue<AutomationRequestSnapshot>(createAutomationRequestSnapshotFromDiscriminatorValue); },
+        "decisionActionId": n => { automationPreviewRequest.decisionActionId = n.getStringValue(); },
+        "exampleReply": n => { automationPreviewRequest.exampleReply = n.getStringValue(); },
+        "previousMessage": n => { automationPreviewRequest.previousMessage = n.getStringValue(); },
         "triggerType": n => { automationPreviewRequest.triggerType = n.getStringValue(); },
     }
 }
@@ -6248,6 +6316,7 @@ export function deserializeIntoAutomationPreviewResponse(automationPreviewRespon
         "actionResults": n => { automationPreviewResponse.actionResults = n.getCollectionOfObjectValues<AutomationPreviewActionResult>(createAutomationPreviewActionResultFromDiscriminatorValue); },
         "conditionResults": n => { automationPreviewResponse.conditionResults = n.getCollectionOfObjectValues<AutomationPreviewConditionResult>(createAutomationPreviewConditionResultFromDiscriminatorValue); },
         "samplePayload": n => { automationPreviewResponse.samplePayload = n.getObjectValue<AutomationPreviewResponse_samplePayload>(createAutomationPreviewResponse_samplePayloadFromDiscriminatorValue); },
+        "selectedConnectionId": n => { automationPreviewResponse.selectedConnectionId = n.getStringValue(); },
         "triggerType": n => { automationPreviewResponse.triggerType = n.getStringValue(); },
         "validation": n => { automationPreviewResponse.validation = n.getObjectValue<AutomationValidationResult>(createAutomationValidationResultFromDiscriminatorValue); },
         "warnings": n => { automationPreviewResponse.warnings = n.getCollectionOfPrimitiveValues<string>("string"); },
@@ -6279,6 +6348,7 @@ export function deserializeIntoAutomationRequest(automationRequest: Partial<Auto
         "id": n => { automationRequest.id = n.getStringValue(); },
         "name": n => { automationRequest.name = n.getStringValue(); },
         "scope": n => { automationRequest.scope = n.getStringValue(); },
+        "stopOnReply": n => { automationRequest.stopOnReply = n.getBooleanValue(); },
         "timeZoneId": n => { automationRequest.timeZoneId = n.getStringValue(); },
         "triggers": n => { automationRequest.triggers = n.getCollectionOfObjectValues<AutomationTrigger>(createAutomationTriggerFromDiscriminatorValue); },
         "version": n => { automationRequest.version = n.getNumberValue(); },
@@ -6305,6 +6375,7 @@ export function deserializeIntoAutomationRequestSnapshot(automationRequestSnapsh
         "name": n => { automationRequestSnapshot.name = n.getStringValue(); },
         "organizationId": n => { automationRequestSnapshot.organizationId = n.getStringValue(); },
         "scope": n => { automationRequestSnapshot.scope = n.getStringValue(); },
+        "stopOnReply": n => { automationRequestSnapshot.stopOnReply = n.getBooleanValue(); },
         "timeZoneId": n => { automationRequestSnapshot.timeZoneId = n.getStringValue(); },
         "triggers": n => { automationRequestSnapshot.triggers = n.getCollectionOfObjectValues<AutomationTrigger>(createAutomationTriggerFromDiscriminatorValue); },
         "visibility": n => { automationRequestSnapshot.visibility = n.getStringValue(); },
@@ -6337,6 +6408,7 @@ export function deserializeIntoAutomationResponse(automationResponse: Partial<Au
         "organizationId": n => { automationResponse.organizationId = n.getStringValue(); },
         "scheduleStartedAt": n => { automationResponse.scheduleStartedAt = n.getDateValue(); },
         "scope": n => { automationResponse.scope = n.getStringValue(); },
+        "stopOnReply": n => { automationResponse.stopOnReply = n.getBooleanValue(); },
         "timeZoneId": n => { automationResponse.timeZoneId = n.getStringValue(); },
         "triggers": n => { automationResponse.triggers = n.getCollectionOfObjectValues<AutomationTrigger>(createAutomationTriggerFromDiscriminatorValue); },
         "user": n => { automationResponse.user = n.getObjectValue<AutomationResponse_user>(createAutomationResponse_userFromDiscriminatorValue); },
@@ -6386,9 +6458,11 @@ export function deserializeIntoAutomationRunRecord(automationRunRecord: Partial<
         "leadId": n => { automationRunRecord.leadId = n.getStringValue(); },
         "organizationId": n => { automationRunRecord.organizationId = n.getStringValue(); },
         "processingAttempts": n => { automationRunRecord.processingAttempts = n.getNumberValue(); },
+        "replyEventId": n => { automationRunRecord.replyEventId = n.getStringValue(); },
         "skippedReason": n => { automationRunRecord.skippedReason = n.getStringValue(); },
         "startedAt": n => { automationRunRecord.startedAt = n.getDateValue(); },
         "status": n => { automationRunRecord.status = n.getStringValue(); },
+        "stopOnReply": n => { automationRunRecord.stopOnReply = n.getBooleanValue(); },
         "triggerId": n => { automationRunRecord.triggerId = n.getStringValue(); },
         "triggerType": n => { automationRunRecord.triggerType = n.getStringValue(); },
     }
@@ -6611,6 +6685,7 @@ export function deserializeIntoAutomationWorkflowRunResponse(automationWorkflowR
         "nextExecutionAt": n => { automationWorkflowRunResponse.nextExecutionAt = n.getDateValue(); },
         "nextRetryAt": n => { automationWorkflowRunResponse.nextRetryAt = n.getDateValue(); },
         "organizationId": n => { automationWorkflowRunResponse.organizationId = n.getStringValue(); },
+        "replyEventId": n => { automationWorkflowRunResponse.replyEventId = n.getStringValue(); },
         "retryCount": n => { automationWorkflowRunResponse.retryCount = n.getNumberValue(); },
         "skipReasonCode": n => { automationWorkflowRunResponse.skipReasonCode = n.getStringValue(); },
         "skipReasonDisplay": n => { automationWorkflowRunResponse.skipReasonDisplay = n.getStringValue(); },
@@ -6800,6 +6875,17 @@ export function deserializeIntoCallRetryRequest(callRetryRequest: Partial<CallRe
 export function deserializeIntoChangeBillingPlanRequest(changeBillingPlanRequest: Partial<ChangeBillingPlanRequest> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "billingPlan": n => { changeBillingPlanRequest.billingPlan = n.getEnumValue<BillingPlan>(BillingPlanObject); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param CloneAutomationRequest The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoCloneAutomationRequest(cloneAutomationRequest: Partial<CloneAutomationRequest> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "name": n => { cloneAutomationRequest.name = n.getStringValue(); },
     }
 }
 /**
@@ -17266,6 +17352,7 @@ export function serializeAppointmentResponse(writer: SerializationWriter, appoin
 // @ts-ignore
 export function serializeAutomationAction(writer: SerializationWriter, automationAction: Partial<AutomationAction> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!automationAction || isSerializingDerivedType) { return; }
+    writer.writeStringValue("displayName", automationAction.displayName);
     writer.writeStringValue("id", automationAction.id);
     writer.writeBooleanValue("isEnabled", automationAction.isEnabled);
     writer.writeNumberValue("order", automationAction.order);
@@ -17347,6 +17434,7 @@ export function serializeAutomationCondition(writer: SerializationWriter, automa
     writer.writeStringValue("id", automationCondition.id);
     writer.writeBooleanValue("isEnabled", automationCondition.isEnabled);
     writer.writeStringValue("operator", automationCondition.operator);
+    writer.writeNumberValue("priority", automationCondition.priority);
     writer.writeObjectValue<AutomationCondition_settings>("settings", automationCondition.settings, serializeAutomationCondition_settings);
     writer.writeStringValue("type", automationCondition.type);
     writer.writeAdditionalData(automationCondition.additionalData);
@@ -17476,6 +17564,9 @@ export function serializeAutomationPreviewConditionResult(writer: SerializationW
 export function serializeAutomationPreviewRequest(writer: SerializationWriter, automationPreviewRequest: Partial<AutomationPreviewRequest> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!automationPreviewRequest || isSerializingDerivedType) { return; }
     writer.writeObjectValue<AutomationRequestSnapshot>("automation", automationPreviewRequest.automation, serializeAutomationRequestSnapshot);
+    writer.writeStringValue("decisionActionId", automationPreviewRequest.decisionActionId);
+    writer.writeStringValue("exampleReply", automationPreviewRequest.exampleReply);
+    writer.writeStringValue("previousMessage", automationPreviewRequest.previousMessage);
     writer.writeStringValue("triggerType", automationPreviewRequest.triggerType);
     writer.writeAdditionalData(automationPreviewRequest.additionalData);
 }
@@ -17491,6 +17582,7 @@ export function serializeAutomationPreviewResponse(writer: SerializationWriter, 
     writer.writeCollectionOfObjectValues<AutomationPreviewActionResult>("actionResults", automationPreviewResponse.actionResults, serializeAutomationPreviewActionResult);
     writer.writeCollectionOfObjectValues<AutomationPreviewConditionResult>("conditionResults", automationPreviewResponse.conditionResults, serializeAutomationPreviewConditionResult);
     writer.writeObjectValue<AutomationPreviewResponse_samplePayload>("samplePayload", automationPreviewResponse.samplePayload, serializeAutomationPreviewResponse_samplePayload);
+    writer.writeStringValue("selectedConnectionId", automationPreviewResponse.selectedConnectionId);
     writer.writeStringValue("triggerType", automationPreviewResponse.triggerType);
     writer.writeObjectValue<AutomationValidationResult>("validation", automationPreviewResponse.validation, serializeAutomationValidationResult);
     writer.writeCollectionOfPrimitiveValues<string>("warnings", automationPreviewResponse.warnings);
@@ -17524,6 +17616,7 @@ export function serializeAutomationRequest(writer: SerializationWriter, automati
     writer.writeStringValue("id", automationRequest.id);
     writer.writeStringValue("name", automationRequest.name);
     writer.writeStringValue("scope", automationRequest.scope);
+    writer.writeBooleanValue("stopOnReply", automationRequest.stopOnReply);
     writer.writeStringValue("timeZoneId", automationRequest.timeZoneId);
     writer.writeCollectionOfObjectValues<AutomationTrigger>("triggers", automationRequest.triggers, serializeAutomationTrigger);
     writer.writeNumberValue("version", automationRequest.version);
@@ -17551,6 +17644,7 @@ export function serializeAutomationRequestSnapshot(writer: SerializationWriter, 
     writer.writeStringValue("name", automationRequestSnapshot.name);
     writer.writeStringValue("organizationId", automationRequestSnapshot.organizationId);
     writer.writeStringValue("scope", automationRequestSnapshot.scope);
+    writer.writeBooleanValue("stopOnReply", automationRequestSnapshot.stopOnReply);
     writer.writeStringValue("timeZoneId", automationRequestSnapshot.timeZoneId);
     writer.writeCollectionOfObjectValues<AutomationTrigger>("triggers", automationRequestSnapshot.triggers, serializeAutomationTrigger);
     writer.writeStringValue("visibility", automationRequestSnapshot.visibility);
@@ -17584,6 +17678,7 @@ export function serializeAutomationResponse(writer: SerializationWriter, automat
     writer.writeStringValue("organizationId", automationResponse.organizationId);
     writer.writeDateValue("scheduleStartedAt", automationResponse.scheduleStartedAt);
     writer.writeStringValue("scope", automationResponse.scope);
+    writer.writeBooleanValue("stopOnReply", automationResponse.stopOnReply);
     writer.writeStringValue("timeZoneId", automationResponse.timeZoneId);
     writer.writeCollectionOfObjectValues<AutomationTrigger>("triggers", automationResponse.triggers, serializeAutomationTrigger);
     writer.writeObjectValue<AutomationResponse_user>("user", automationResponse.user, serializeAutomationResponse_user);
@@ -17634,9 +17729,11 @@ export function serializeAutomationRunRecord(writer: SerializationWriter, automa
     writer.writeStringValue("leadId", automationRunRecord.leadId);
     writer.writeStringValue("organizationId", automationRunRecord.organizationId);
     writer.writeNumberValue("processingAttempts", automationRunRecord.processingAttempts);
+    writer.writeStringValue("replyEventId", automationRunRecord.replyEventId);
     writer.writeStringValue("skippedReason", automationRunRecord.skippedReason);
     writer.writeDateValue("startedAt", automationRunRecord.startedAt);
     writer.writeStringValue("status", automationRunRecord.status);
+    writer.writeBooleanValue("stopOnReply", automationRunRecord.stopOnReply);
     writer.writeStringValue("triggerId", automationRunRecord.triggerId);
     writer.writeStringValue("triggerType", automationRunRecord.triggerType);
     writer.writeAdditionalData(automationRunRecord.additionalData);
@@ -17868,6 +17965,7 @@ export function serializeAutomationWorkflowRunResponse(writer: SerializationWrit
     writer.writeDateValue("nextExecutionAt", automationWorkflowRunResponse.nextExecutionAt);
     writer.writeDateValue("nextRetryAt", automationWorkflowRunResponse.nextRetryAt);
     writer.writeStringValue("organizationId", automationWorkflowRunResponse.organizationId);
+    writer.writeStringValue("replyEventId", automationWorkflowRunResponse.replyEventId);
     writer.writeNumberValue("retryCount", automationWorkflowRunResponse.retryCount);
     writer.writeStringValue("skipReasonCode", automationWorkflowRunResponse.skipReasonCode);
     writer.writeStringValue("skipReasonDisplay", automationWorkflowRunResponse.skipReasonDisplay);
@@ -18066,6 +18164,18 @@ export function serializeChangeBillingPlanRequest(writer: SerializationWriter, c
     if (!changeBillingPlanRequest || isSerializingDerivedType) { return; }
     writer.writeEnumValue<BillingPlan>("billingPlan", changeBillingPlanRequest.billingPlan);
     writer.writeAdditionalData(changeBillingPlanRequest.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param CloneAutomationRequest The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeCloneAutomationRequest(writer: SerializationWriter, cloneAutomationRequest: Partial<CloneAutomationRequest> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!cloneAutomationRequest || isSerializingDerivedType) { return; }
+    writer.writeStringValue("name", cloneAutomationRequest.name);
+    writer.writeAdditionalData(cloneAutomationRequest.additionalData);
 }
 /**
  * Serializes information the current object

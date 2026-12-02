@@ -4,6 +4,8 @@
 // @ts-ignore
 import { createAutomationResponseFromDiscriminatorValue, createProblemDetailsFromDiscriminatorValue, serializeAutomationRequest, serializeAutomationResponse, type AutomationRequest, type AutomationResponse, type ProblemDetails } from '../../models/index.js';
 // @ts-ignore
+import { CloneRequestBuilderRequestsMetadata, type CloneRequestBuilder } from './clone/index.js';
+// @ts-ignore
 import { LeadsRequestBuilderNavigationMetadata, LeadsRequestBuilderRequestsMetadata, type LeadsRequestBuilder } from './leads/index.js';
 // @ts-ignore
 import { RunRequestBuilderRequestsMetadata, type RunRequestBuilder } from './run/index.js';
@@ -18,6 +20,10 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
  * Builds and executes requests for operations under /automations/{id}
  */
 export interface AutomationsItemRequestBuilder extends BaseRequestBuilder<AutomationsItemRequestBuilder> {
+    /**
+     * The clone property
+     */
+    get clone(): CloneRequestBuilder;
     /**
      * The leads property
      */
@@ -100,6 +106,9 @@ export const AutomationsItemRequestBuilderUriTemplate = "{+baseurl}/automations/
  * Metadata for all the navigation properties in the request builder.
  */
 export const AutomationsItemRequestBuilderNavigationMetadata: Record<Exclude<keyof AutomationsItemRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
+    clone: {
+        requestsMetadata: CloneRequestBuilderRequestsMetadata,
+    },
     leads: {
         requestsMetadata: LeadsRequestBuilderRequestsMetadata,
         navigationMetadata: LeadsRequestBuilderNavigationMetadata,
