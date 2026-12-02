@@ -660,6 +660,27 @@ export interface AutomationLineage extends AdditionalDataHolder, Parsable {
     triggerEventId?: string | null;
 }
 /**
+ * Execution counts and measured duration for one local calendar day.
+ */
+export interface AutomationMetricsDay extends AdditionalDataHolder, Parsable {
+    /**
+     * The date property
+     */
+    date?: DateOnly | null;
+    /**
+     * The measuredRuns property
+     */
+    measuredRuns?: number | null;
+    /**
+     * The runs property
+     */
+    runs?: number | null;
+    /**
+     * The totalSeconds property
+     */
+    totalSeconds?: number | null;
+}
+/**
  * Result schema for the Leadping API automation preview action result returned by lookup and validation endpoints.
  */
 export interface AutomationPreviewActionResult extends AdditionalDataHolder, Parsable {
@@ -1964,6 +1985,10 @@ export interface ConversationPage extends AdditionalDataHolder, Parsable {
      */
     continuationToken?: string | null;
     /**
+     * Time until a scheduled eligibility change, excluding periodic score re-ranking.
+     */
+    eligibilityRefreshAfter?: string | null;
+    /**
      * The items property
      */
     items?: ConversationResponse[] | null;
@@ -1971,6 +1996,10 @@ export interface ConversationPage extends AdditionalDataHolder, Parsable {
      * Visible unanswered conversations, capped at ReplyCountDisplayLimit + 1. Included on request.
      */
     needsReplyCount?: number | null;
+    /**
+     * The authorized conversation IDs included in the capped reply count.
+     */
+    needsReplyIds?: string[] | null;
     /**
      * The pageSize property
      */
@@ -2037,6 +2066,14 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
      * Summary schema for Leadping API current lead status change summary data used in dashboards and reports.
      */
     currentLeadStatus?: ConversationResponse_currentLeadStatus | null;
+    /**
+     * Next scheduled change requiring fresh server eligibility for this live row.
+     */
+    eligibilityChangesAt?: Date | null;
+    /**
+     * Call filters satisfied by this live row regardless of its winning priority action.
+     */
+    eligibleCallActions?: UntypedNode | null;
     /**
      * Email address used to resolve the lead's avatar when available.
      */
@@ -2137,6 +2174,14 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
      * Extends an identifier-and-name resource reference with an optional string value used for display or selection metadata.
      */
     phoneNumber?: ConversationResponse_phoneNumber | null;
+    /**
+     * The reason a conversation appears in the priority inbox.
+     */
+    priorityCallAction?: number | null;
+    /**
+     * The priorityCallAt property
+     */
+    priorityCallAt?: Date | null;
     /**
      * The priorityLabel property
      */
@@ -2415,6 +2460,15 @@ export function createAutomationLeadAudienceFromDiscriminatorValue(parseNode: Pa
 // @ts-ignore
 export function createAutomationLineageFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoAutomationLineage;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {AutomationMetricsDay}
+ */
+// @ts-ignore
+export function createAutomationMetricsDayFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoAutomationMetricsDay;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -6264,6 +6318,20 @@ export function deserializeIntoAutomationLineage(automationLineage: Partial<Auto
 }
 /**
  * The deserialization information for the current model
+ * @param AutomationMetricsDay The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoAutomationMetricsDay(automationMetricsDay: Partial<AutomationMetricsDay> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "date": n => { automationMetricsDay.date = n.getDateOnlyValue(); },
+        "measuredRuns": n => { automationMetricsDay.measuredRuns = n.getNumberValue(); },
+        "runs": n => { automationMetricsDay.runs = n.getNumberValue(); },
+        "totalSeconds": n => { automationMetricsDay.totalSeconds = n.getNumberValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param AutomationPreviewActionResult The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -6936,8 +7004,10 @@ export function deserializeIntoComplianceUpdateRequest_compliance(complianceUpda
 export function deserializeIntoConversationPage(conversationPage: Partial<ConversationPage> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "continuationToken": n => { conversationPage.continuationToken = n.getStringValue(); },
+        "eligibilityRefreshAfter": n => { conversationPage.eligibilityRefreshAfter = n.getStringValue(); },
         "items": n => { conversationPage.items = n.getCollectionOfObjectValues<ConversationResponse>(createConversationResponseFromDiscriminatorValue); },
         "needsReplyCount": n => { conversationPage.needsReplyCount = n.getNumberValue(); },
+        "needsReplyIds": n => { conversationPage.needsReplyIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "pageSize": n => { conversationPage.pageSize = n.getNumberValue(); },
         "refreshAfter": n => { conversationPage.refreshAfter = n.getStringValue(); },
         "selectedConversation": n => { conversationPage.selectedConversation = n.getObjectValue<ConversationPage_selectedConversation>(createConversationPage_selectedConversationFromDiscriminatorValue); },
@@ -6973,6 +7043,8 @@ export function deserializeIntoConversationResponse(conversationResponse: Partia
         "canTextNow": n => { conversationResponse.canTextNow = n.getBooleanValue(); },
         "complianceStatus": n => { conversationResponse.complianceStatus = n.getStringValue(); },
         "currentLeadStatus": n => { conversationResponse.currentLeadStatus = n.getObjectValue<ConversationResponse_currentLeadStatus>(createConversationResponse_currentLeadStatusFromDiscriminatorValue); },
+        "eligibilityChangesAt": n => { conversationResponse.eligibilityChangesAt = n.getDateValue(); },
+        "eligibleCallActions": n => { conversationResponse.eligibleCallActions = n.getObjectValue<UntypedNode>(createUntypedNodeFromDiscriminatorValue); },
         "email": n => { conversationResponse.email = n.getStringValue(); },
         "eventVersion": n => { conversationResponse.eventVersion = n.getNumberValue(); },
         "firstName": n => { conversationResponse.firstName = n.getStringValue(); },
@@ -6998,6 +7070,8 @@ export function deserializeIntoConversationResponse(conversationResponse: Partia
         "nextStep": n => { conversationResponse.nextStep = n.getStringValue(); },
         "outboundPhoneNumberOverrideId": n => { conversationResponse.outboundPhoneNumberOverrideId = n.getStringValue(); },
         "phoneNumber": n => { conversationResponse.phoneNumber = n.getObjectValue<ConversationResponse_phoneNumber>(createConversationResponse_phoneNumberFromDiscriminatorValue); },
+        "priorityCallAction": n => { conversationResponse.priorityCallAction = n.getNumberValue(); },
+        "priorityCallAt": n => { conversationResponse.priorityCallAt = n.getDateValue(); },
         "priorityLabel": n => { conversationResponse.priorityLabel = n.getStringValue(); },
         "priorityPreview": n => { conversationResponse.priorityPreview = n.getStringValue(); },
         "replyVersion": n => { conversationResponse.replyVersion = n.getNumberValue(); },
@@ -17526,6 +17600,21 @@ export function serializeAutomationLineage(writer: SerializationWriter, automati
 }
 /**
  * Serializes information the current object
+ * @param AutomationMetricsDay The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeAutomationMetricsDay(writer: SerializationWriter, automationMetricsDay: Partial<AutomationMetricsDay> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!automationMetricsDay || isSerializingDerivedType) { return; }
+    writer.writeDateOnlyValue("date", automationMetricsDay.date);
+    writer.writeNumberValue("measuredRuns", automationMetricsDay.measuredRuns);
+    writer.writeNumberValue("runs", automationMetricsDay.runs);
+    writer.writeNumberValue("totalSeconds", automationMetricsDay.totalSeconds);
+    writer.writeAdditionalData(automationMetricsDay.additionalData);
+}
+/**
+ * Serializes information the current object
  * @param AutomationPreviewActionResult The instance to serialize from.
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
@@ -18228,8 +18317,10 @@ export function serializeComplianceUpdateRequest_compliance(writer: Serializatio
 export function serializeConversationPage(writer: SerializationWriter, conversationPage: Partial<ConversationPage> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!conversationPage || isSerializingDerivedType) { return; }
     writer.writeStringValue("continuationToken", conversationPage.continuationToken);
+    writer.writeStringValue("eligibilityRefreshAfter", conversationPage.eligibilityRefreshAfter);
     writer.writeCollectionOfObjectValues<ConversationResponse>("items", conversationPage.items, serializeConversationResponse);
     writer.writeNumberValue("needsReplyCount", conversationPage.needsReplyCount);
+    writer.writeCollectionOfPrimitiveValues<string>("needsReplyIds", conversationPage.needsReplyIds);
     writer.writeNumberValue("pageSize", conversationPage.pageSize);
     writer.writeStringValue("refreshAfter", conversationPage.refreshAfter);
     writer.writeObjectValue<ConversationPage_selectedConversation>("selectedConversation", conversationPage.selectedConversation, serializeConversationPage_selectedConversation);
@@ -18266,6 +18357,8 @@ export function serializeConversationResponse(writer: SerializationWriter, conve
     writer.writeBooleanValue("canTextNow", conversationResponse.canTextNow);
     writer.writeStringValue("complianceStatus", conversationResponse.complianceStatus);
     writer.writeObjectValue<ConversationResponse_currentLeadStatus>("currentLeadStatus", conversationResponse.currentLeadStatus, serializeConversationResponse_currentLeadStatus);
+    writer.writeDateValue("eligibilityChangesAt", conversationResponse.eligibilityChangesAt);
+    writer.writeObjectValue("eligibleCallActions", conversationResponse.eligibleCallActions);
     writer.writeStringValue("email", conversationResponse.email);
     writer.writeNumberValue("eventVersion", conversationResponse.eventVersion);
     writer.writeStringValue("firstName", conversationResponse.firstName);
@@ -18291,6 +18384,8 @@ export function serializeConversationResponse(writer: SerializationWriter, conve
     writer.writeStringValue("nextStep", conversationResponse.nextStep);
     writer.writeStringValue("outboundPhoneNumberOverrideId", conversationResponse.outboundPhoneNumberOverrideId);
     writer.writeObjectValue<ConversationResponse_phoneNumber>("phoneNumber", conversationResponse.phoneNumber, serializeConversationResponse_phoneNumber);
+    writer.writeNumberValue("priorityCallAction", conversationResponse.priorityCallAction);
+    writer.writeDateValue("priorityCallAt", conversationResponse.priorityCallAt);
     writer.writeStringValue("priorityLabel", conversationResponse.priorityLabel);
     writer.writeStringValue("priorityPreview", conversationResponse.priorityPreview);
     writer.writeNumberValue("replyVersion", conversationResponse.replyVersion);

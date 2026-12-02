@@ -8,6 +8,8 @@ import { CloneRequestBuilderRequestsMetadata, type CloneRequestBuilder } from '.
 // @ts-ignore
 import { LeadsRequestBuilderNavigationMetadata, LeadsRequestBuilderRequestsMetadata, type LeadsRequestBuilder } from './leads/index.js';
 // @ts-ignore
+import { MetricsRequestBuilderRequestsMetadata, type MetricsRequestBuilder } from './metrics/index.js';
+// @ts-ignore
 import { RunRequestBuilderRequestsMetadata, type RunRequestBuilder } from './run/index.js';
 // @ts-ignore
 import { RunForAudienceRequestBuilderRequestsMetadata, type RunForAudienceRequestBuilder } from './runForAudience/index.js';
@@ -28,6 +30,10 @@ export interface AutomationsItemRequestBuilder extends BaseRequestBuilder<Automa
      * The leads property
      */
     get leads(): LeadsRequestBuilder;
+    /**
+     * The metrics property
+     */
+    get metrics(): MetricsRequestBuilder;
     /**
      * The run property
      */
@@ -112,6 +118,9 @@ export const AutomationsItemRequestBuilderNavigationMetadata: Record<Exclude<key
     leads: {
         requestsMetadata: LeadsRequestBuilderRequestsMetadata,
         navigationMetadata: LeadsRequestBuilderNavigationMetadata,
+    },
+    metrics: {
+        requestsMetadata: MetricsRequestBuilderRequestsMetadata,
     },
     run: {
         requestsMetadata: RunRequestBuilderRequestsMetadata,
