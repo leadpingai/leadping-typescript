@@ -1043,6 +1043,10 @@ export interface AutomationRunRecord extends AdditionalDataHolder, Parsable {
      */
     automationLineage?: AutomationRunRecord_automationLineage | null;
     /**
+     * The awaitingSmsReply property
+     */
+    awaitingSmsReply?: boolean | null;
+    /**
      * UTC timestamp when processing completed for this automation run record.
      */
     completedAt?: Date | null;
@@ -1078,6 +1082,10 @@ export interface AutomationRunRecord extends AdditionalDataHolder, Parsable {
      * Number of processing attempts made for this workflow or delivery request.
      */
     processingAttempts?: number | null;
+    /**
+     * The replyConversationId property
+     */
+    replyConversationId?: string | null;
     /**
      * The replyEventId property
      */
@@ -1121,6 +1129,10 @@ export interface AutomationRunRecord_conditionResults extends AdditionalDataHold
  * Delivery outcome of the persisted SMS. Workflow steps advance on command acceptance, without waiting for delivery.
  */
 export interface AutomationSmsDeliveryRecord extends AdditionalDataHolder, Parsable {
+    /**
+     * The conversationId property
+     */
+    conversationId?: string | null;
     /**
      * Machine-readable delivery failure code.
      */
@@ -2039,6 +2051,10 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
      */
     archiveReason?: number | null;
     /**
+     * The reason a conversation appears in the priority inbox.
+     */
+    assignedInboxAction?: number | null;
+    /**
      * The lead assignee used for inbox audience selection.
      */
     assignedToUserId?: string | null;
@@ -2094,6 +2110,10 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
      * The reason a conversation appears in the priority inbox.
      */
     inboxAction?: number | null;
+    /**
+     * The inboxActionAssignedAt property
+     */
+    inboxActionAssignedAt?: Date | null;
     /**
      * Customer reply time, due time, or request time explaining the action.
      */
@@ -6517,6 +6537,7 @@ export function deserializeIntoAutomationRunRecord(automationRunRecord: Partial<
         "actions": n => { automationRunRecord.actions = n.getCollectionOfObjectValues<AutomationActionRunRecord>(createAutomationActionRunRecordFromDiscriminatorValue); },
         "automationId": n => { automationRunRecord.automationId = n.getStringValue(); },
         "automationLineage": n => { automationRunRecord.automationLineage = n.getObjectValue<AutomationRunRecord_automationLineage>(createAutomationRunRecord_automationLineageFromDiscriminatorValue); },
+        "awaitingSmsReply": n => { automationRunRecord.awaitingSmsReply = n.getBooleanValue(); },
         "completedAt": n => { automationRunRecord.completedAt = n.getDateValue(); },
         "conditionResults": n => { automationRunRecord.conditionResults = n.getObjectValue<AutomationRunRecord_conditionResults>(createAutomationRunRecord_conditionResultsFromDiscriminatorValue); },
         "executionMode": n => { automationRunRecord.executionMode = n.getStringValue(); },
@@ -6526,6 +6547,7 @@ export function deserializeIntoAutomationRunRecord(automationRunRecord: Partial<
         "leadId": n => { automationRunRecord.leadId = n.getStringValue(); },
         "organizationId": n => { automationRunRecord.organizationId = n.getStringValue(); },
         "processingAttempts": n => { automationRunRecord.processingAttempts = n.getNumberValue(); },
+        "replyConversationId": n => { automationRunRecord.replyConversationId = n.getStringValue(); },
         "replyEventId": n => { automationRunRecord.replyEventId = n.getStringValue(); },
         "skippedReason": n => { automationRunRecord.skippedReason = n.getStringValue(); },
         "startedAt": n => { automationRunRecord.startedAt = n.getDateValue(); },
@@ -6564,6 +6586,7 @@ export function deserializeIntoAutomationRunRecord_conditionResults(automationRu
 // @ts-ignore
 export function deserializeIntoAutomationSmsDeliveryRecord(automationSmsDeliveryRecord: Partial<AutomationSmsDeliveryRecord> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "conversationId": n => { automationSmsDeliveryRecord.conversationId = n.getStringValue(); },
         "errorCode": n => { automationSmsDeliveryRecord.errorCode = n.getStringValue(); },
         "nextRetryAt": n => { automationSmsDeliveryRecord.nextRetryAt = n.getDateValue(); },
         "reason": n => { automationSmsDeliveryRecord.reason = n.getStringValue(); },
@@ -7036,6 +7059,7 @@ export function deserializeIntoConversationResponse(conversationResponse: Partia
         "activeOutboundPhoneNumberId": n => { conversationResponse.activeOutboundPhoneNumberId = n.getStringValue(); },
         "archivedAt": n => { conversationResponse.archivedAt = n.getDateValue(); },
         "archiveReason": n => { conversationResponse.archiveReason = n.getNumberValue(); },
+        "assignedInboxAction": n => { conversationResponse.assignedInboxAction = n.getNumberValue(); },
         "assignedToUserId": n => { conversationResponse.assignedToUserId = n.getStringValue(); },
         "avatarUrl": n => { conversationResponse.avatarUrl = n.getStringValue(); },
         "callRetryAt": n => { conversationResponse.callRetryAt = n.getDateValue(); },
@@ -7050,6 +7074,7 @@ export function deserializeIntoConversationResponse(conversationResponse: Partia
         "firstName": n => { conversationResponse.firstName = n.getStringValue(); },
         "id": n => { conversationResponse.id = n.getStringValue(); },
         "inboxAction": n => { conversationResponse.inboxAction = n.getNumberValue(); },
+        "inboxActionAssignedAt": n => { conversationResponse.inboxActionAssignedAt = n.getDateValue(); },
         "inboxActionAt": n => { conversationResponse.inboxActionAt = n.getDateValue(); },
         "isArchived": n => { conversationResponse.isArchived = n.getBooleanValue(); },
         "isDemo": n => { conversationResponse.isDemo = n.getBooleanValue(); },
@@ -10835,6 +10860,8 @@ export function deserializeIntoSpendLimitsResponse(spendLimitsResponse: Partial<
         "textingLimit": n => { spendLimitsResponse.textingLimit = n.getNumberValue(); },
         "textingPeriod": n => { spendLimitsResponse.textingPeriod = n.getEnumValue<SpendPeriod>(SpendPeriodObject); },
         "textingUsed": n => { spendLimitsResponse.textingUsed = n.getNumberValue(); },
+        "timeZoneId": n => { spendLimitsResponse.timeZoneId = n.getStringValue(); },
+        "weeklyResetsAt": n => { spendLimitsResponse.weeklyResetsAt = n.getDateValue(); },
     }
 }
 /**
@@ -17809,6 +17836,7 @@ export function serializeAutomationRunRecord(writer: SerializationWriter, automa
     writer.writeCollectionOfObjectValues<AutomationActionRunRecord>("actions", automationRunRecord.actions, serializeAutomationActionRunRecord);
     writer.writeStringValue("automationId", automationRunRecord.automationId);
     writer.writeObjectValue<AutomationRunRecord_automationLineage>("automationLineage", automationRunRecord.automationLineage, serializeAutomationRunRecord_automationLineage);
+    writer.writeBooleanValue("awaitingSmsReply", automationRunRecord.awaitingSmsReply);
     writer.writeDateValue("completedAt", automationRunRecord.completedAt);
     writer.writeObjectValue<AutomationRunRecord_conditionResults>("conditionResults", automationRunRecord.conditionResults, serializeAutomationRunRecord_conditionResults);
     writer.writeStringValue("executionMode", automationRunRecord.executionMode);
@@ -17818,6 +17846,7 @@ export function serializeAutomationRunRecord(writer: SerializationWriter, automa
     writer.writeStringValue("leadId", automationRunRecord.leadId);
     writer.writeStringValue("organizationId", automationRunRecord.organizationId);
     writer.writeNumberValue("processingAttempts", automationRunRecord.processingAttempts);
+    writer.writeStringValue("replyConversationId", automationRunRecord.replyConversationId);
     writer.writeStringValue("replyEventId", automationRunRecord.replyEventId);
     writer.writeStringValue("skippedReason", automationRunRecord.skippedReason);
     writer.writeDateValue("startedAt", automationRunRecord.startedAt);
@@ -17858,6 +17887,7 @@ export function serializeAutomationRunRecord_conditionResults(writer: Serializat
 // @ts-ignore
 export function serializeAutomationSmsDeliveryRecord(writer: SerializationWriter, automationSmsDeliveryRecord: Partial<AutomationSmsDeliveryRecord> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!automationSmsDeliveryRecord || isSerializingDerivedType) { return; }
+    writer.writeStringValue("conversationId", automationSmsDeliveryRecord.conversationId);
     writer.writeStringValue("errorCode", automationSmsDeliveryRecord.errorCode);
     writer.writeDateValue("nextRetryAt", automationSmsDeliveryRecord.nextRetryAt);
     writer.writeStringValue("reason", automationSmsDeliveryRecord.reason);
@@ -18350,6 +18380,7 @@ export function serializeConversationResponse(writer: SerializationWriter, conve
     writer.writeStringValue("activeOutboundPhoneNumberId", conversationResponse.activeOutboundPhoneNumberId);
     writer.writeDateValue("archivedAt", conversationResponse.archivedAt);
     writer.writeNumberValue("archiveReason", conversationResponse.archiveReason);
+    writer.writeNumberValue("assignedInboxAction", conversationResponse.assignedInboxAction);
     writer.writeStringValue("assignedToUserId", conversationResponse.assignedToUserId);
     writer.writeStringValue("avatarUrl", conversationResponse.avatarUrl);
     writer.writeDateValue("callRetryAt", conversationResponse.callRetryAt);
@@ -18364,6 +18395,7 @@ export function serializeConversationResponse(writer: SerializationWriter, conve
     writer.writeStringValue("firstName", conversationResponse.firstName);
     writer.writeStringValue("id", conversationResponse.id);
     writer.writeNumberValue("inboxAction", conversationResponse.inboxAction);
+    writer.writeDateValue("inboxActionAssignedAt", conversationResponse.inboxActionAssignedAt);
     writer.writeDateValue("inboxActionAt", conversationResponse.inboxActionAt);
     writer.writeBooleanValue("isArchived", conversationResponse.isArchived);
     writer.writeBooleanValue("isDemo", conversationResponse.isDemo);
@@ -22300,6 +22332,8 @@ export function serializeSpendLimitsResponse(writer: SerializationWriter, spendL
     writer.writeNumberValue("textingLimit", spendLimitsResponse.textingLimit);
     writer.writeEnumValue<SpendPeriod>("textingPeriod", spendLimitsResponse.textingPeriod);
     writer.writeNumberValue("textingUsed", spendLimitsResponse.textingUsed);
+    writer.writeStringValue("timeZoneId", spendLimitsResponse.timeZoneId);
+    writer.writeDateValue("weeklyResetsAt", spendLimitsResponse.weeklyResetsAt);
     writer.writeAdditionalData(spendLimitsResponse.additionalData);
 }
 /**
@@ -23892,7 +23926,7 @@ export interface SpendLimitsRequest extends AdditionalDataHolder, Parsable {
      */
     callingPeriod?: SpendPeriod | null;
     /**
-     * Daily usage budget in USD for the UTC calendar day. Null removes the limit; zero stops new paid usage.
+     * Daily usage budget in USD for the organization’s local calendar day. Null removes the limit; zero stops new paid usage.
      */
     dailyLimit?: number | null;
     /**
@@ -23909,7 +23943,7 @@ export interface SpendLimitsRequest extends AdditionalDataHolder, Parsable {
     textingPeriod?: SpendPeriod | null;
 }
 /**
- * UTC calendar usage budgets, settled spend, and pending usage reservations in USD.
+ * Calendar usage budgets, settled spend, and pending usage reservations in USD.
  */
 export interface SpendLimitsResponse extends AdditionalDataHolder, Parsable {
     /**
@@ -23929,11 +23963,11 @@ export interface SpendLimitsResponse extends AdditionalDataHolder, Parsable {
      */
     dailyLimit?: number | null;
     /**
-     * UTC timestamp when the next calendar day begins and daily spending resets.
+     * UTC timestamp when the organization’s next local calendar day begins and daily spending resets.
      */
     dailyResetsAt?: Date | null;
     /**
-     * Settled usage spending in USD for the current UTC calendar day.
+     * Settled usage spending in USD for the organization’s current local calendar day.
      */
     dailySpent?: number | null;
     /**
@@ -23964,6 +23998,14 @@ export interface SpendLimitsResponse extends AdditionalDataHolder, Parsable {
      * Settled texting charges this period plus pending texting reservations.
      */
     textingUsed?: number | null;
+    /**
+     * The timeZoneId property
+     */
+    timeZoneId?: string | null;
+    /**
+     * The weeklyResetsAt property
+     */
+    weeklyResetsAt?: Date | null;
 }
 export type SpendPeriod = (typeof SpendPeriodObject)[keyof typeof SpendPeriodObject];
 /**
