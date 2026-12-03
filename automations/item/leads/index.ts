@@ -19,6 +19,16 @@ export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuil
      */
      byLeadId(leadId: string) : WithLeadItemRequestBuilder;
     /**
+     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
+     * @returns {Promise<boolean>}
+     * @throws {ProblemDetails} error when the service returns a 401 status code
+     * @throws {ProblemDetails} error when the service returns a 403 status code
+     * @throws {ProblemDetails} error when the service returns a 404 status code
+     * @throws {ProblemDetails} error when the service returns a 429 status code
+     */
+     delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<boolean | undefined>;
+    /**
      * Each entry identifies a lead by ID and display name.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<IdNamePair[]>}
@@ -28,6 +38,12 @@ export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuil
      * @throws {ProblemDetails} error when the service returns a 429 status code
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<IdNamePair[] | undefined>;
+    /**
+     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
+     * @returns {RequestInformation}
+     */
+     toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
      * Each entry identifies a lead by ID and display name.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
@@ -52,6 +68,18 @@ export const LeadsRequestBuilderNavigationMetadata: Record<Exclude<keyof LeadsRe
  * Metadata for all the requests in the request builder.
  */
 export const LeadsRequestBuilderRequestsMetadata: RequestsMetadata = {
+    delete: {
+        uriTemplate: LeadsRequestBuilderUriTemplate,
+        responseBodyContentType: "application/json",
+        errorMappings: {
+            401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            404: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+        },
+        adapterMethodName: "sendPrimitive",
+        responseBodyFactory:  "boolean",
+    },
     get: {
         uriTemplate: LeadsRequestBuilderUriTemplate,
         responseBodyContentType: "application/json",

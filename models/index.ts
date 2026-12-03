@@ -1172,6 +1172,10 @@ export interface AutomationTableRow extends AdditionalDataHolder, Parsable {
      */
     actionSummary?: string | null;
     /**
+     * Whether the caller can manage this automation's enrollments.
+     */
+    canManageEnrollments?: boolean | null;
+    /**
      * Whether the current user can start this automation for a selected inbox lead.
      */
     canRunForLead?: boolean | null;
@@ -6605,6 +6609,7 @@ export function deserializeIntoAutomationSmsDeliveryRecord(automationSmsDelivery
 export function deserializeIntoAutomationTableRow(automationTableRow: Partial<AutomationTableRow> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "actionSummary": n => { automationTableRow.actionSummary = n.getStringValue(); },
+        "canManageEnrollments": n => { automationTableRow.canManageEnrollments = n.getBooleanValue(); },
         "canRunForLead": n => { automationTableRow.canRunForLead = n.getBooleanValue(); },
         "conditionSummary": n => { automationTableRow.conditionSummary = n.getStringValue(); },
         "createdByUserId": n => { automationTableRow.createdByUserId = n.getStringValue(); },
@@ -17917,6 +17922,7 @@ export function serializeAutomationSmsDeliveryRecord(writer: SerializationWriter
 export function serializeAutomationTableRow(writer: SerializationWriter, automationTableRow: Partial<AutomationTableRow> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!automationTableRow || isSerializingDerivedType) { return; }
     writer.writeStringValue("actionSummary", automationTableRow.actionSummary);
+    writer.writeBooleanValue("canManageEnrollments", automationTableRow.canManageEnrollments);
     writer.writeBooleanValue("canRunForLead", automationTableRow.canRunForLead);
     writer.writeStringValue("conditionSummary", automationTableRow.conditionSummary);
     writer.writeStringValue("createdByUserId", automationTableRow.createdByUserId);
