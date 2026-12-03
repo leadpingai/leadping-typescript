@@ -7592,6 +7592,7 @@ export function deserializeIntoEventTableRow(eventTableRow: Partial<EventTableRo
         "fromPhoneNumber": n => { eventTableRow.fromPhoneNumber = n.getStringValue(); },
         "fromPhoneNumberId": n => { eventTableRow.fromPhoneNumberId = n.getStringValue(); },
         "id": n => { eventTableRow.id = n.getStringValue(); },
+        "isAutomated": n => { eventTableRow.isAutomated = n.getBooleanValue(); },
         "isBudgetDelayed": n => { eventTableRow.isBudgetDelayed = n.getBooleanValue(); },
         "isDemo": n => { eventTableRow.isDemo = n.getBooleanValue(); },
         "leadId": n => { eventTableRow.leadId = n.getStringValue(); },
@@ -10834,6 +10835,8 @@ export function deserializeIntoSpendLimitsRequest(spendLimitsRequest: Partial<Sp
         "callingLimit": n => { spendLimitsRequest.callingLimit = n.getNumberValue(); },
         "callingPeriod": n => { spendLimitsRequest.callingPeriod = n.getEnumValue<SpendPeriod>(SpendPeriodObject); },
         "dailyLimit": n => { spendLimitsRequest.dailyLimit = n.getNumberValue(); },
+        "identityLookupLimit": n => { spendLimitsRequest.identityLookupLimit = n.getNumberValue(); },
+        "identityLookupPeriod": n => { spendLimitsRequest.identityLookupPeriod = n.getEnumValue<SpendPeriod>(SpendPeriodObject); },
         "monthlyLimit": n => { spendLimitsRequest.monthlyLimit = n.getNumberValue(); },
         "textingLimit": n => { spendLimitsRequest.textingLimit = n.getNumberValue(); },
         "textingPeriod": n => { spendLimitsRequest.textingPeriod = n.getEnumValue<SpendPeriod>(SpendPeriodObject); },
@@ -10853,6 +10856,9 @@ export function deserializeIntoSpendLimitsResponse(spendLimitsResponse: Partial<
         "dailyLimit": n => { spendLimitsResponse.dailyLimit = n.getNumberValue(); },
         "dailyResetsAt": n => { spendLimitsResponse.dailyResetsAt = n.getDateValue(); },
         "dailySpent": n => { spendLimitsResponse.dailySpent = n.getNumberValue(); },
+        "identityLookupLimit": n => { spendLimitsResponse.identityLookupLimit = n.getNumberValue(); },
+        "identityLookupPeriod": n => { spendLimitsResponse.identityLookupPeriod = n.getEnumValue<SpendPeriod>(SpendPeriodObject); },
+        "identityLookupUsed": n => { spendLimitsResponse.identityLookupUsed = n.getNumberValue(); },
         "monthlyLimit": n => { spendLimitsResponse.monthlyLimit = n.getNumberValue(); },
         "monthlyResetsAt": n => { spendLimitsResponse.monthlyResetsAt = n.getDateValue(); },
         "monthlySpent": n => { spendLimitsResponse.monthlySpent = n.getNumberValue(); },
@@ -11996,6 +12002,10 @@ export interface EventTableRow extends AdditionalDataHolder, Parsable {
      * Unique Leadping identifier for this event timeline table row.
      */
     id?: string | null;
+    /**
+     * Whether automation initiated this event.
+     */
+    isAutomated?: boolean | null;
     /**
      * Whether the scheduled send is waiting for spending capacity to reset.
      */
@@ -18934,6 +18944,7 @@ export function serializeEventTableRow(writer: SerializationWriter, eventTableRo
     writer.writeStringValue("fromPhoneNumber", eventTableRow.fromPhoneNumber);
     writer.writeStringValue("fromPhoneNumberId", eventTableRow.fromPhoneNumberId);
     writer.writeStringValue("id", eventTableRow.id);
+    writer.writeBooleanValue("isAutomated", eventTableRow.isAutomated);
     writer.writeBooleanValue("isBudgetDelayed", eventTableRow.isBudgetDelayed);
     writer.writeBooleanValue("isDemo", eventTableRow.isDemo);
     writer.writeStringValue("leadId", eventTableRow.leadId);
@@ -22305,6 +22316,8 @@ export function serializeSpendLimitsRequest(writer: SerializationWriter, spendLi
     writer.writeNumberValue("callingLimit", spendLimitsRequest.callingLimit);
     writer.writeEnumValue<SpendPeriod>("callingPeriod", spendLimitsRequest.callingPeriod);
     writer.writeNumberValue("dailyLimit", spendLimitsRequest.dailyLimit);
+    writer.writeNumberValue("identityLookupLimit", spendLimitsRequest.identityLookupLimit);
+    writer.writeEnumValue<SpendPeriod>("identityLookupPeriod", spendLimitsRequest.identityLookupPeriod);
     writer.writeNumberValue("monthlyLimit", spendLimitsRequest.monthlyLimit);
     writer.writeNumberValue("textingLimit", spendLimitsRequest.textingLimit);
     writer.writeEnumValue<SpendPeriod>("textingPeriod", spendLimitsRequest.textingPeriod);
@@ -22325,6 +22338,9 @@ export function serializeSpendLimitsResponse(writer: SerializationWriter, spendL
     writer.writeNumberValue("dailyLimit", spendLimitsResponse.dailyLimit);
     writer.writeDateValue("dailyResetsAt", spendLimitsResponse.dailyResetsAt);
     writer.writeNumberValue("dailySpent", spendLimitsResponse.dailySpent);
+    writer.writeNumberValue("identityLookupLimit", spendLimitsResponse.identityLookupLimit);
+    writer.writeEnumValue<SpendPeriod>("identityLookupPeriod", spendLimitsResponse.identityLookupPeriod);
+    writer.writeNumberValue("identityLookupUsed", spendLimitsResponse.identityLookupUsed);
     writer.writeNumberValue("monthlyLimit", spendLimitsResponse.monthlyLimit);
     writer.writeDateValue("monthlyResetsAt", spendLimitsResponse.monthlyResetsAt);
     writer.writeNumberValue("monthlySpent", spendLimitsResponse.monthlySpent);
@@ -23930,6 +23946,14 @@ export interface SpendLimitsRequest extends AdditionalDataHolder, Parsable {
      */
     dailyLimit?: number | null;
     /**
+     * Optional phone identity lookup budget in USD.
+     */
+    identityLookupLimit?: number | null;
+    /**
+     * Calendar period for an organization channel budget, in UTC.
+     */
+    identityLookupPeriod?: SpendPeriod | null;
+    /**
      * Monthly usage budget in USD for the UTC calendar month. Null removes the limit; zero stops new paid usage.
      */
     monthlyLimit?: number | null;
@@ -23970,6 +23994,18 @@ export interface SpendLimitsResponse extends AdditionalDataHolder, Parsable {
      * Settled usage spending in USD for the organization’s current local calendar day.
      */
     dailySpent?: number | null;
+    /**
+     * Optional phone identity lookup budget in USD.
+     */
+    identityLookupLimit?: number | null;
+    /**
+     * Calendar period for an organization channel budget, in UTC.
+     */
+    identityLookupPeriod?: SpendPeriod | null;
+    /**
+     * Settled phone identity lookup charges this period plus pending lookup reservations.
+     */
+    identityLookupUsed?: number | null;
     /**
      * Monthly usage budget in USD. Null means no monthly limit; zero stops new paid usage.
      */
