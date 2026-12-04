@@ -2071,6 +2071,10 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
      */
     assignedToUserId?: string | null;
     /**
+     * Names of the distinct automations in which this lead is currently enrolled.
+     */
+    automationNames?: string[] | null;
+    /**
      * Optional profile image URL explicitly associated with the lead.
      */
     avatarUrl?: string | null;
@@ -7076,6 +7080,7 @@ export function deserializeIntoConversationResponse(conversationResponse: Partia
         "archiveReason": n => { conversationResponse.archiveReason = n.getNumberValue(); },
         "assignedInboxAction": n => { conversationResponse.assignedInboxAction = n.getNumberValue(); },
         "assignedToUserId": n => { conversationResponse.assignedToUserId = n.getStringValue(); },
+        "automationNames": n => { conversationResponse.automationNames = n.getCollectionOfPrimitiveValues<string>("string"); },
         "avatarUrl": n => { conversationResponse.avatarUrl = n.getStringValue(); },
         "callRetryAt": n => { conversationResponse.callRetryAt = n.getDateValue(); },
         "canCallNow": n => { conversationResponse.canCallNow = n.getBooleanValue(); },
@@ -9385,6 +9390,7 @@ export function deserializeIntoOrganizationSwitchOption(organizationSwitchOption
         "activationStatus": n => { organizationSwitchOption.activationStatus = n.getEnumValue<OrganizationSwitchOption_activationStatus>(OrganizationSwitchOption_activationStatusObject); },
         "activationSummary": n => { organizationSwitchOption.activationSummary = n.getStringValue(); },
         "hasPaymentMethod": n => { organizationSwitchOption.hasPaymentMethod = n.getBooleanValue(); },
+        "hasPhoneNumbers": n => { organizationSwitchOption.hasPhoneNumbers = n.getBooleanValue(); },
         "id": n => { organizationSwitchOption.id = n.getStringValue(); },
         "isCurrent": n => { organizationSwitchOption.isCurrent = n.getBooleanValue(); },
         "isDemo": n => { organizationSwitchOption.isDemo = n.getBooleanValue(); },
@@ -15336,6 +15342,10 @@ export interface OrganizationSwitchOption extends AdditionalDataHolder, Parsable
      */
     hasPaymentMethod?: boolean | null;
     /**
+     * Whether this organization has an assigned phone number.
+     */
+    hasPhoneNumbers?: boolean | null;
+    /**
      * Unique Leadping identifier for this organization switch option.
      */
     id?: string | null;
@@ -18410,6 +18420,7 @@ export function serializeConversationResponse(writer: SerializationWriter, conve
     writer.writeNumberValue("archiveReason", conversationResponse.archiveReason);
     writer.writeNumberValue("assignedInboxAction", conversationResponse.assignedInboxAction);
     writer.writeStringValue("assignedToUserId", conversationResponse.assignedToUserId);
+    writer.writeCollectionOfPrimitiveValues<string>("automationNames", conversationResponse.automationNames);
     writer.writeStringValue("avatarUrl", conversationResponse.avatarUrl);
     writer.writeDateValue("callRetryAt", conversationResponse.callRetryAt);
     writer.writeBooleanValue("canCallNow", conversationResponse.canCallNow);
@@ -20806,6 +20817,7 @@ export function serializeOrganizationSwitchOption(writer: SerializationWriter, o
     writer.writeEnumValue<OrganizationSwitchOption_activationStatus>("activationStatus", organizationSwitchOption.activationStatus);
     writer.writeStringValue("activationSummary", organizationSwitchOption.activationSummary);
     writer.writeBooleanValue("hasPaymentMethod", organizationSwitchOption.hasPaymentMethod);
+    writer.writeBooleanValue("hasPhoneNumbers", organizationSwitchOption.hasPhoneNumbers);
     writer.writeStringValue("id", organizationSwitchOption.id);
     writer.writeBooleanValue("isCurrent", organizationSwitchOption.isCurrent);
     writer.writeBooleanValue("isDemo", organizationSwitchOption.isDemo);

@@ -4,6 +4,8 @@
 // @ts-ignore
 import { createConversationResponseFromDiscriminatorValue, createProblemDetailsFromDiscriminatorValue, type ConversationResponse, type ProblemDetails } from '../../models/index.js';
 // @ts-ignore
+import { InboxActionRequestBuilderRequestsMetadata, type InboxActionRequestBuilder } from './inboxAction/index.js';
+// @ts-ignore
 import { MarkHandledRequestBuilderRequestsMetadata, type MarkHandledRequestBuilder } from './markHandled/index.js';
 // @ts-ignore
 import { MarkReadRequestBuilderRequestsMetadata, type MarkReadRequestBuilder } from './markRead/index.js';
@@ -20,6 +22,10 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
  * Builds and executes requests for operations under /conversations/{conversation-id}
  */
 export interface ConversationItemRequestBuilder extends BaseRequestBuilder<ConversationItemRequestBuilder> {
+    /**
+     * The inboxAction property
+     */
+    get inboxAction(): InboxActionRequestBuilder;
     /**
      * The markHandled property
      */
@@ -67,6 +73,9 @@ export const ConversationItemRequestBuilderUriTemplate = "{+baseurl}/conversatio
  * Metadata for all the navigation properties in the request builder.
  */
 export const ConversationItemRequestBuilderNavigationMetadata: Record<Exclude<keyof ConversationItemRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
+    inboxAction: {
+        requestsMetadata: InboxActionRequestBuilderRequestsMetadata,
+    },
     markHandled: {
         requestsMetadata: MarkHandledRequestBuilderRequestsMetadata,
     },
