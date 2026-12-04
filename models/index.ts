@@ -9170,6 +9170,7 @@ export function deserializeIntoOrganizationMemberStateEligibility(organizationMe
     return {
         "allowedStates": n => { organizationMemberStateEligibility.allowedStates = n.getCollectionOfPrimitiveValues<string>("string"); },
         "allStates": n => { organizationMemberStateEligibility.allStates = n.getBooleanValue(); },
+        "excludedStates": n => { organizationMemberStateEligibility.excludedStates = n.getCollectionOfPrimitiveValues<string>("string"); },
     }
 }
 /**
@@ -9208,6 +9209,7 @@ export function deserializeIntoOrganizationRequest(organizationRequest: Partial<
         "description": n => { organizationRequest.description = n.getStringValue(); },
         "duplicateLeadLookbackDays": n => { organizationRequest.duplicateLeadLookbackDays = n.getNumberValue(); },
         "ein": n => { organizationRequest.ein = n.getStringValue(); },
+        "excludedStates": n => { organizationRequest.excludedStates = n.getCollectionOfPrimitiveValues<string>("string"); },
         "isYoungerThan90": n => { organizationRequest.isYoungerThan90 = n.getBooleanValue(); },
         "lowBalanceWarningThreshold": n => { organizationRequest.lowBalanceWarningThreshold = n.getNumberValue(); },
         "messagedLeadStatusId": n => { organizationRequest.messagedLeadStatusId = n.getStringValue(); },
@@ -9268,6 +9270,7 @@ export function deserializeIntoOrganizationResponse(organizationResponse: Partia
         "ein": n => { organizationResponse.ein = n.getStringValue(); },
         "einDocument": n => { organizationResponse.einDocument = n.getObjectValue<OrganizationResponse_einDocument>(createOrganizationResponse_einDocumentFromDiscriminatorValue); },
         "enabled": n => { organizationResponse.enabled = n.getBooleanValue(); },
+        "excludedStates": n => { organizationResponse.excludedStates = n.getCollectionOfPrimitiveValues<string>("string"); },
         "id": n => { organizationResponse.id = n.getStringValue(); },
         "isDemo": n => { organizationResponse.isDemo = n.getBooleanValue(); },
         "lowBalanceWarningThreshold": n => { organizationResponse.lowBalanceWarningThreshold = n.getNumberValue(); },
@@ -10681,6 +10684,7 @@ export function deserializeIntoSourceRequest(sourceRequest: Partial<SourceReques
         "defaultTagIds": n => { sourceRequest.defaultTagIds = n.getCollectionOfPrimitiveValues<string>("string"); },
         "defaultTagNames": n => { sourceRequest.defaultTagNames = n.getCollectionOfPrimitiveValues<string>("string"); },
         "description": n => { sourceRequest.description = n.getStringValue(); },
+        "excludedStates": n => { sourceRequest.excludedStates = n.getCollectionOfPrimitiveValues<string>("string"); },
         "name": n => { sourceRequest.name = n.getStringValue(); },
         "normalizeIncomingData": n => { sourceRequest.normalizeIncomingData = n.getBooleanValue(); },
         "requiresTrustedForm": n => { sourceRequest.requiresTrustedForm = n.getBooleanValue(); },
@@ -10708,6 +10712,7 @@ export function deserializeIntoSourceResponse(sourceResponse: Partial<SourceResp
         "defaultTags": n => { sourceResponse.defaultTags = n.getCollectionOfObjectValues<TagSummary>(createTagSummaryFromDiscriminatorValue); },
         "description": n => { sourceResponse.description = n.getStringValue(); },
         "enabled": n => { sourceResponse.enabled = n.getBooleanValue(); },
+        "excludedStates": n => { sourceResponse.excludedStates = n.getCollectionOfPrimitiveValues<string>("string"); },
         "firstLeadReceivedAt": n => { sourceResponse.firstLeadReceivedAt = n.getDateValue(); },
         "id": n => { sourceResponse.id = n.getStringValue(); },
         "isDemo": n => { sourceResponse.isDemo = n.getBooleanValue(); },
@@ -10717,6 +10722,7 @@ export function deserializeIntoSourceResponse(sourceResponse: Partial<SourceResp
         "name": n => { sourceResponse.name = n.getStringValue(); },
         "normalizeIncomingData": n => { sourceResponse.normalizeIncomingData = n.getBooleanValue(); },
         "organization": n => { sourceResponse.organization = n.getObjectValue<SourceResponse_organization>(createSourceResponse_organizationFromDiscriminatorValue); },
+        "organizationExcludedStates": n => { sourceResponse.organizationExcludedStates = n.getCollectionOfPrimitiveValues<string>("string"); },
         "requiresTrustedForm": n => { sourceResponse.requiresTrustedForm = n.getBooleanValue(); },
         "user": n => { sourceResponse.user = n.getObjectValue<SourceResponse_user>(createSourceResponse_userFromDiscriminatorValue); },
     }
@@ -14947,6 +14953,10 @@ export interface OrganizationMemberStateEligibility extends AdditionalDataHolder
      * Whether all states are eligible, subject to organization and source restrictions.
      */
     allStates?: boolean | null;
+    /**
+     * Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     */
+    excludedStates?: string[] | null;
 }
 /**
  * Describes organization user data used in Leadping API requests and responses.
@@ -15029,6 +15039,10 @@ export interface OrganizationRequest extends AdditionalDataHolder, Parsable {
      * Employer Identification Number used for organization and 10DLC verification.
      */
     ein?: string | null;
+    /**
+     * Contact-address states excluded from new lead intake across this organization.
+     */
+    excludedStates?: string[] | null;
     /**
      * Whether the organization was formed less than 90 days ago.
      */
@@ -15195,6 +15209,10 @@ export interface OrganizationResponse extends AdditionalDataHolder, Parsable {
      * Indicates whether this organization profile response is active and available in the Leadping API.
      */
     enabled?: boolean | null;
+    /**
+     * Contact-address states excluded from new lead intake across this organization.
+     */
+    excludedStates?: string[] | null;
     /**
      * Stable unique identifier of the resource.
      */
@@ -20593,6 +20611,7 @@ export function serializeOrganizationMemberStateEligibility(writer: Serializatio
     if (!organizationMemberStateEligibility || isSerializingDerivedType) { return; }
     writer.writeCollectionOfPrimitiveValues<string>("allowedStates", organizationMemberStateEligibility.allowedStates);
     writer.writeBooleanValue("allStates", organizationMemberStateEligibility.allStates);
+    writer.writeCollectionOfPrimitiveValues<string>("excludedStates", organizationMemberStateEligibility.excludedStates);
     writer.writeAdditionalData(organizationMemberStateEligibility.additionalData);
 }
 /**
@@ -20633,6 +20652,7 @@ export function serializeOrganizationRequest(writer: SerializationWriter, organi
     writer.writeStringValue("description", organizationRequest.description);
     writer.writeNumberValue("duplicateLeadLookbackDays", organizationRequest.duplicateLeadLookbackDays);
     writer.writeStringValue("ein", organizationRequest.ein);
+    writer.writeCollectionOfPrimitiveValues<string>("excludedStates", organizationRequest.excludedStates);
     writer.writeBooleanValue("isYoungerThan90", organizationRequest.isYoungerThan90);
     writer.writeNumberValue("lowBalanceWarningThreshold", organizationRequest.lowBalanceWarningThreshold);
     writer.writeStringValue("messagedLeadStatusId", organizationRequest.messagedLeadStatusId);
@@ -20694,6 +20714,7 @@ export function serializeOrganizationResponse(writer: SerializationWriter, organ
     writer.writeStringValue("ein", organizationResponse.ein);
     writer.writeObjectValue<OrganizationResponse_einDocument>("einDocument", organizationResponse.einDocument, serializeOrganizationResponse_einDocument);
     writer.writeBooleanValue("enabled", organizationResponse.enabled);
+    writer.writeCollectionOfPrimitiveValues<string>("excludedStates", organizationResponse.excludedStates);
     writer.writeStringValue("id", organizationResponse.id);
     writer.writeBooleanValue("isDemo", organizationResponse.isDemo);
     writer.writeNumberValue("lowBalanceWarningThreshold", organizationResponse.lowBalanceWarningThreshold);
@@ -22168,6 +22189,7 @@ export function serializeSourceRequest(writer: SerializationWriter, sourceReques
     writer.writeCollectionOfPrimitiveValues<string>("defaultTagIds", sourceRequest.defaultTagIds);
     writer.writeCollectionOfPrimitiveValues<string>("defaultTagNames", sourceRequest.defaultTagNames);
     writer.writeStringValue("description", sourceRequest.description);
+    writer.writeCollectionOfPrimitiveValues<string>("excludedStates", sourceRequest.excludedStates);
     writer.writeStringValue("name", sourceRequest.name);
     writer.writeBooleanValue("normalizeIncomingData", sourceRequest.normalizeIncomingData);
     writer.writeBooleanValue("requiresTrustedForm", sourceRequest.requiresTrustedForm);
@@ -22196,6 +22218,7 @@ export function serializeSourceResponse(writer: SerializationWriter, sourceRespo
     writer.writeCollectionOfObjectValues<TagSummary>("defaultTags", sourceResponse.defaultTags, serializeTagSummary);
     writer.writeStringValue("description", sourceResponse.description);
     writer.writeBooleanValue("enabled", sourceResponse.enabled);
+    writer.writeCollectionOfPrimitiveValues<string>("excludedStates", sourceResponse.excludedStates);
     writer.writeDateValue("firstLeadReceivedAt", sourceResponse.firstLeadReceivedAt);
     writer.writeStringValue("id", sourceResponse.id);
     writer.writeBooleanValue("isDemo", sourceResponse.isDemo);
@@ -22205,6 +22228,7 @@ export function serializeSourceResponse(writer: SerializationWriter, sourceRespo
     writer.writeStringValue("name", sourceResponse.name);
     writer.writeBooleanValue("normalizeIncomingData", sourceResponse.normalizeIncomingData);
     writer.writeObjectValue<SourceResponse_organization>("organization", sourceResponse.organization, serializeSourceResponse_organization);
+    writer.writeCollectionOfPrimitiveValues<string>("organizationExcludedStates", sourceResponse.organizationExcludedStates);
     writer.writeBooleanValue("requiresTrustedForm", sourceResponse.requiresTrustedForm);
     writer.writeObjectValue<SourceResponse_user>("user", sourceResponse.user, serializeSourceResponse_user);
     writer.writeAdditionalData(sourceResponse.additionalData);
@@ -23693,6 +23717,10 @@ export interface SourceRequest extends AdditionalDataHolder, Parsable {
      */
     description?: string | null;
     /**
+     * US contact-address states rejected during source intake.
+     */
+    excludedStates?: string[] | null;
+    /**
      * Human-readable source name.
      */
     name?: string | null;
@@ -23766,6 +23794,10 @@ export interface SourceResponse extends AdditionalDataHolder, Parsable {
      */
     enabled?: boolean | null;
     /**
+     * US contact-address states rejected during source intake.
+     */
+    excludedStates?: string[] | null;
+    /**
      * UTC timestamp when this source first delivered a lead to Leadping.
      */
     firstLeadReceivedAt?: Date | null;
@@ -23801,6 +23833,10 @@ export interface SourceResponse extends AdditionalDataHolder, Parsable {
      * Provides a compact API reference to another resource using its stable identifier and human-readable display name.
      */
     organization?: SourceResponse_organization | null;
+    /**
+     * Read-only intake exclusions inherited from the organization that owns this source.
+     */
+    organizationExcludedStates?: string[] | null;
     /**
      * Indicates whether leads from this source must include a TrustedForm or Leadping Consent certificate for consent proof.
      */
