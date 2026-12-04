@@ -274,6 +274,10 @@ export interface AppointmentRequest extends AdditionalDataHolder, Parsable {
      */
     assignedToUserId?: string | null;
     /**
+     * Reuse this identifier when retrying the same booking. It applies only to creation.
+     */
+    creationId?: Guid | null;
+    /**
      * The endAt property
      */
     endAt?: Date | null;
@@ -493,6 +497,10 @@ export interface AutomationActionRunRecord extends AdditionalDataHolder, Parsabl
      * Delivery outcome of the persisted SMS. Workflow steps advance on command acceptance, without waiting for delivery.
      */
     smsDelivery?: AutomationActionRunRecord_smsDelivery | null;
+    /**
+     * Last instant at which an SMS reply can resume this action.
+     */
+    smsReplyDeadline?: Date | null;
     /**
      * UTC timestamp when processing started for this automation action run record.
      */
@@ -6127,6 +6135,7 @@ export function deserializeIntoAppointmentInterval(appointmentInterval: Partial<
 export function deserializeIntoAppointmentRequest(appointmentRequest: Partial<AppointmentRequest> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "assignedToUserId": n => { appointmentRequest.assignedToUserId = n.getStringValue(); },
+        "creationId": n => { appointmentRequest.creationId = n.getGuidValue(); },
         "endAt": n => { appointmentRequest.endAt = n.getDateValue(); },
         "expectedRevision": n => { appointmentRequest.expectedRevision = n.getNumberValue(); },
         "leadId": n => { appointmentRequest.leadId = n.getStringValue(); },
@@ -6217,6 +6226,7 @@ export function deserializeIntoAutomationActionRunRecord(automationActionRunReco
         "scheduledAt": n => { automationActionRunRecord.scheduledAt = n.getDateValue(); },
         "selectedConnectionId": n => { automationActionRunRecord.selectedConnectionId = n.getStringValue(); },
         "smsDelivery": n => { automationActionRunRecord.smsDelivery = n.getObjectValue<AutomationActionRunRecord_smsDelivery>(createAutomationActionRunRecord_smsDeliveryFromDiscriminatorValue); },
+        "smsReplyDeadline": n => { automationActionRunRecord.smsReplyDeadline = n.getDateValue(); },
         "startedAt": n => { automationActionRunRecord.startedAt = n.getDateValue(); },
         "status": n => { automationActionRunRecord.status = n.getStringValue(); },
     }
@@ -17415,6 +17425,7 @@ export function serializeAppointmentInterval(writer: SerializationWriter, appoin
 export function serializeAppointmentRequest(writer: SerializationWriter, appointmentRequest: Partial<AppointmentRequest> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!appointmentRequest || isSerializingDerivedType) { return; }
     writer.writeStringValue("assignedToUserId", appointmentRequest.assignedToUserId);
+    writer.writeGuidValue("creationId", appointmentRequest.creationId);
     writer.writeDateValue("endAt", appointmentRequest.endAt);
     writer.writeNumberValue("expectedRevision", appointmentRequest.expectedRevision);
     writer.writeStringValue("leadId", appointmentRequest.leadId);
@@ -17509,6 +17520,7 @@ export function serializeAutomationActionRunRecord(writer: SerializationWriter, 
     writer.writeDateValue("scheduledAt", automationActionRunRecord.scheduledAt);
     writer.writeStringValue("selectedConnectionId", automationActionRunRecord.selectedConnectionId);
     writer.writeObjectValue<AutomationActionRunRecord_smsDelivery>("smsDelivery", automationActionRunRecord.smsDelivery, serializeAutomationActionRunRecord_smsDelivery);
+    writer.writeDateValue("smsReplyDeadline", automationActionRunRecord.smsReplyDeadline);
     writer.writeDateValue("startedAt", automationActionRunRecord.startedAt);
     writer.writeStringValue("status", automationActionRunRecord.status);
     writer.writeAdditionalData(automationActionRunRecord.additionalData);
