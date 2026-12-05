@@ -17220,7 +17220,7 @@ export interface SendSmsRequest extends AdditionalDataHolder, Parsable {
      */
     fromPhoneNumberId?: string | null;
     /**
-     * Public HTTPS media URLs to attach. Supplying at least one URL sends the message as MMS.
+     * HTTPS media URLs to send. Single-page PDFs are delivered as JPEG attachments and multi-page PDFs as expiring links in the message body.
      */
     mediaUrls?: string[] | null;
     /**
