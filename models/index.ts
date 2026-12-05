@@ -9168,8 +9168,6 @@ export function deserializeIntoOrganizationMemberResponse(organizationMemberResp
 // @ts-ignore
 export function deserializeIntoOrganizationMemberStateEligibility(organizationMemberStateEligibility: Partial<OrganizationMemberStateEligibility> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
-        "allowedStates": n => { organizationMemberStateEligibility.allowedStates = n.getCollectionOfPrimitiveValues<string>("string"); },
-        "allStates": n => { organizationMemberStateEligibility.allStates = n.getBooleanValue(); },
         "excludedStates": n => { organizationMemberStateEligibility.excludedStates = n.getCollectionOfPrimitiveValues<string>("string"); },
     }
 }
@@ -14858,7 +14856,7 @@ export interface OrganizationMemberRequest extends AdditionalDataHolder, Parsabl
      */
     role?: OrganizationMemberRole | null;
     /**
-     * Defines the states an organization member can work; this is not verification of professional licensing.
+     * Defines the contact-address states excluded for an organization member.
      */
     stateEligibility?: OrganizationMemberRequest_stateEligibility | null;
     /**
@@ -14867,7 +14865,7 @@ export interface OrganizationMemberRequest extends AdditionalDataHolder, Parsabl
     userId?: string | null;
 }
 /**
- * Defines the states an organization member can work; this is not verification of professional licensing.
+ * Defines the contact-address states excluded for an organization member.
  */
 export interface OrganizationMemberRequest_stateEligibility extends OrganizationMemberStateEligibility, Parsable {
 }
@@ -14928,7 +14926,7 @@ export interface OrganizationMemberResponse extends AdditionalDataHolder, Parsab
      */
     role?: OrganizationMemberRole | null;
     /**
-     * Defines the states an organization member can work; this is not verification of professional licensing.
+     * Defines the contact-address states excluded for an organization member.
      */
     stateEligibility?: OrganizationMemberStateEligibility | null;
     /**
@@ -14942,19 +14940,11 @@ export interface OrganizationMemberResponse extends AdditionalDataHolder, Parsab
 }
 export type OrganizationMemberRole = (typeof OrganizationMemberRoleObject)[keyof typeof OrganizationMemberRoleObject];
 /**
- * Defines the states an organization member can work; this is not verification of professional licensing.
+ * Defines the contact-address states excluded for an organization member.
  */
 export interface OrganizationMemberStateEligibility extends AdditionalDataHolder, Parsable {
     /**
-     * Allowed state abbreviations when all states is false. An empty list permits no states.
-     */
-    allowedStates?: string[] | null;
-    /**
-     * Whether all states are eligible, subject to organization and source restrictions.
-     */
-    allStates?: boolean | null;
-    /**
-     * Contact-address states this member cannot be assigned or contact, in either eligibility mode.
+     * Members cannot be assigned or contact leads in these states. An empty list excludes no states.
      */
     excludedStates?: string[] | null;
 }
@@ -14987,7 +14977,7 @@ export interface OrganizationMemberTableRow extends AdditionalDataHolder, Parsab
      */
     role?: OrganizationMemberRole | null;
     /**
-     * Defines the states an organization member can work; this is not verification of professional licensing.
+     * Defines the contact-address states excluded for an organization member.
      */
     stateEligibility?: OrganizationMemberStateEligibility | null;
     /**
@@ -20609,8 +20599,6 @@ export function serializeOrganizationMemberResponse(writer: SerializationWriter,
 // @ts-ignore
 export function serializeOrganizationMemberStateEligibility(writer: SerializationWriter, organizationMemberStateEligibility: Partial<OrganizationMemberStateEligibility> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!organizationMemberStateEligibility || isSerializingDerivedType) { return; }
-    writer.writeCollectionOfPrimitiveValues<string>("allowedStates", organizationMemberStateEligibility.allowedStates);
-    writer.writeBooleanValue("allStates", organizationMemberStateEligibility.allStates);
     writer.writeCollectionOfPrimitiveValues<string>("excludedStates", organizationMemberStateEligibility.excludedStates);
     writer.writeAdditionalData(organizationMemberStateEligibility.additionalData);
 }
