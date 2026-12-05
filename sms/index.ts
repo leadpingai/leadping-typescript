@@ -6,6 +6,8 @@ import { FilesRequestBuilderRequestsMetadata, type FilesRequestBuilder } from '.
 // @ts-ignore
 import { type WithSmsEventItemRequestBuilder, WithSmsEventItemRequestBuilderNavigationMetadata } from './item/index.js';
 // @ts-ignore
+import { OrganizationsRequestBuilderNavigationMetadata, type OrganizationsRequestBuilder } from './organizations/index.js';
+// @ts-ignore
 import { SendRequestBuilderRequestsMetadata, type SendRequestBuilder } from './send/index.js';
 // @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata } from '@microsoft/kiota-abstractions';
@@ -18,6 +20,10 @@ export interface SmsRequestBuilder extends BaseRequestBuilder<SmsRequestBuilder>
      * The files property
      */
     get files(): FilesRequestBuilder;
+    /**
+     * The organizations property
+     */
+    get organizations(): OrganizationsRequestBuilder;
     /**
      * The send property
      */
@@ -43,6 +49,9 @@ export const SmsRequestBuilderNavigationMetadata: Record<Exclude<keyof SmsReques
     },
     files: {
         requestsMetadata: FilesRequestBuilderRequestsMetadata,
+    },
+    organizations: {
+        navigationMetadata: OrganizationsRequestBuilderNavigationMetadata,
     },
     send: {
         requestsMetadata: SendRequestBuilderRequestsMetadata,
