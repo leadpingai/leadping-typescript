@@ -2163,6 +2163,10 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
      */
     lastInboundAt?: Date | null;
     /**
+     * Identifier of the latest inbound activity when the source supplies one.
+     */
+    lastInboundEventId?: string | null;
+    /**
      * Preview of the latest inbound customer activity, preserved across outbound updates.
      */
     lastInboundSnippet?: string | null;
@@ -7103,6 +7107,7 @@ export function deserializeIntoConversationResponse(conversationResponse: Partia
         "lastEventAt": n => { conversationResponse.lastEventAt = n.getDateValue(); },
         "lastEventIsInternalNote": n => { conversationResponse.lastEventIsInternalNote = n.getBooleanValue(); },
         "lastInboundAt": n => { conversationResponse.lastInboundAt = n.getDateValue(); },
+        "lastInboundEventId": n => { conversationResponse.lastInboundEventId = n.getStringValue(); },
         "lastInboundSnippet": n => { conversationResponse.lastInboundSnippet = n.getStringValue(); },
         "lastName": n => { conversationResponse.lastName = n.getStringValue(); },
         "lastSnippet": n => { conversationResponse.lastSnippet = n.getStringValue(); },
@@ -10527,6 +10532,7 @@ export function deserializeIntoSmsEventTableRow(smsEventTableRow: Partial<SmsEve
         "lead": n => { smsEventTableRow.lead = n.getObjectValue<IdNamePair>(createIdNamePairFromDiscriminatorValue); },
         "leadAvatarUrl": n => { smsEventTableRow.leadAvatarUrl = n.getStringValue(); },
         "media": n => { smsEventTableRow.media = n.getCollectionOfObjectValues<MessageMediaAttachment>(createMessageMediaAttachmentFromDiscriminatorValue); },
+        "modifiedAt": n => { smsEventTableRow.modifiedAt = n.getDateValue(); },
         "organization": n => { smsEventTableRow.organization = n.getStringValue(); },
         "organizationName": n => { smsEventTableRow.organizationName = n.getStringValue(); },
         "outboundPhoneNumberId": n => { smsEventTableRow.outboundPhoneNumberId = n.getStringValue(); },
@@ -18451,6 +18457,7 @@ export function serializeConversationResponse(writer: SerializationWriter, conve
     writer.writeDateValue("lastEventAt", conversationResponse.lastEventAt);
     writer.writeBooleanValue("lastEventIsInternalNote", conversationResponse.lastEventIsInternalNote);
     writer.writeDateValue("lastInboundAt", conversationResponse.lastInboundAt);
+    writer.writeStringValue("lastInboundEventId", conversationResponse.lastInboundEventId);
     writer.writeStringValue("lastInboundSnippet", conversationResponse.lastInboundSnippet);
     writer.writeStringValue("lastName", conversationResponse.lastName);
     writer.writeStringValue("lastSnippet", conversationResponse.lastSnippet);
@@ -22016,6 +22023,7 @@ export function serializeSmsEventTableRow(writer: SerializationWriter, smsEventT
     writer.writeObjectValue<IdNamePair>("lead", smsEventTableRow.lead, serializeIdNamePair);
     writer.writeStringValue("leadAvatarUrl", smsEventTableRow.leadAvatarUrl);
     writer.writeCollectionOfObjectValues<MessageMediaAttachment>("media", smsEventTableRow.media, serializeMessageMediaAttachment);
+    writer.writeDateValue("modifiedAt", smsEventTableRow.modifiedAt);
     writer.writeStringValue("organization", smsEventTableRow.organization);
     writer.writeStringValue("organizationName", smsEventTableRow.organizationName);
     writer.writeStringValue("outboundPhoneNumberId", smsEventTableRow.outboundPhoneNumberId);
@@ -23325,6 +23333,10 @@ export interface SmsEventTableRow extends AdditionalDataHolder, Parsable {
      * Media attached to this SMS/MMS event.
      */
     media?: MessageMediaAttachment[] | null;
+    /**
+     * Last persisted revision of this message.
+     */
+    modifiedAt?: Date | null;
     /**
      * Organization summary connected to this SMS event table row.
      */
