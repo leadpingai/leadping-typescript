@@ -9504,6 +9504,7 @@ export function deserializeIntoOutboundCapacityOverview(outboundCapacityOverview
 // @ts-ignore
 export function deserializeIntoOutboundPhoneNumberCapacity(outboundPhoneNumberCapacity: Partial<OutboundPhoneNumberCapacity> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "calculatedAt": n => { outboundPhoneNumberCapacity.calculatedAt = n.getDateValue(); },
         "capacityAvailable": n => { outboundPhoneNumberCapacity.capacityAvailable = n.getBooleanValue(); },
         "healthReason": n => { outboundPhoneNumberCapacity.healthReason = n.getStringValue(); },
         "healthStatus": n => { outboundPhoneNumberCapacity.healthStatus = n.getEnumValue<PhoneNumberOutboundHealthStatus>(PhoneNumberOutboundHealthStatusObject); },
@@ -15572,6 +15573,10 @@ export type OutboundDeliveryStatus = (typeof OutboundDeliveryStatusObject)[keyof
  */
 export interface OutboundPhoneNumberCapacity extends AdditionalDataHolder, Parsable {
     /**
+     * Time at which the sender's usage and next slots were evaluated.
+     */
+    calculatedAt?: Date | null;
+    /**
      * Indicates whether Leadping successfully calculated capacity for this phone number.
      */
     capacityAvailable?: boolean | null;
@@ -21010,6 +21015,7 @@ export function serializeOutboundCapacityOverview(writer: SerializationWriter, o
 // @ts-ignore
 export function serializeOutboundPhoneNumberCapacity(writer: SerializationWriter, outboundPhoneNumberCapacity: Partial<OutboundPhoneNumberCapacity> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!outboundPhoneNumberCapacity || isSerializingDerivedType) { return; }
+    writer.writeDateValue("calculatedAt", outboundPhoneNumberCapacity.calculatedAt);
     writer.writeBooleanValue("capacityAvailable", outboundPhoneNumberCapacity.capacityAvailable);
     writer.writeStringValue("healthReason", outboundPhoneNumberCapacity.healthReason);
     writer.writeEnumValue<PhoneNumberOutboundHealthStatus>("healthStatus", outboundPhoneNumberCapacity.healthStatus);
