@@ -6,6 +6,8 @@ import { createCustomerAnalyticsResponseFromDiscriminatorValue, createProblemDet
 // @ts-ignore
 import { ExportRequestBuilderRequestsMetadata, type ExportRequestBuilder } from './exportEscaped/index.js';
 // @ts-ignore
+import { SourcesRequestBuilderNavigationMetadata, type SourcesRequestBuilder } from './sources/index.js';
+// @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
 
 /**
@@ -16,6 +18,10 @@ export interface MyRequestBuilder extends BaseRequestBuilder<MyRequestBuilder> {
      * The export property
      */
     get exportEscaped(): ExportRequestBuilder;
+    /**
+     * The sources property
+     */
+    get sources(): SourcesRequestBuilder;
     /**
      * Returns current-organization analytics for lead communication, including event volume, response metrics, and date-range filtering.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
@@ -62,6 +68,9 @@ export const MyRequestBuilderUriTemplate = "{+baseurl}/analytics/my{?days*,endAt
 export const MyRequestBuilderNavigationMetadata: Record<Exclude<keyof MyRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
     exportEscaped: {
         requestsMetadata: ExportRequestBuilderRequestsMetadata,
+    },
+    sources: {
+        navigationMetadata: SourcesRequestBuilderNavigationMetadata,
     },
 };
 /**

@@ -486,6 +486,10 @@ export interface AutomationActionRunRecord extends AdditionalDataHolder, Parsabl
      */
     processingAttempts?: number | null;
     /**
+     * The replyTimedOut property
+     */
+    replyTimedOut?: boolean | null;
+    /**
      * UTC timestamp when this automation action run record was scheduled.
      */
     scheduledAt?: Date | null;
@@ -591,6 +595,10 @@ export interface AutomationConnection extends AdditionalDataHolder, Parsable {
      * Unique identifier for this connection.
      */
     id?: string | null;
+    /**
+     * Follow this connection only when the source step's reply window expires.
+     */
+    onTimeout?: boolean | null;
     /**
      * Graph node identifier where the connection begins.
      */
@@ -3728,6 +3736,15 @@ export function createMessageTemplateRequestFromDiscriminatorValue(parseNode: Pa
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {MetricsDashboardResponse}
+ */
+// @ts-ignore
+export function createMetricsDashboardResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoMetricsDashboardResponse;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {MobileDevicePreferences}
  */
 // @ts-ignore
@@ -4754,6 +4771,15 @@ export function createSourceMetricsResponseFromDiscriminatorValue(parseNode: Par
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {SourceMetricsRow}
+ */
+// @ts-ignore
+export function createSourceMetricsRowFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoSourceMetricsRow;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {SourceRequest}
  */
 // @ts-ignore
@@ -5410,6 +5436,14 @@ export interface CustomerAnalyticsResponse extends AdditionalDataHolder, Parsabl
      * Measures how quickly and consistently an organization responds to leads across supported communication channels.
      */
     responseMetrics?: CustomerResponseMetrics | null;
+    /**
+     * Lead intake and conversions for each configured source.
+     */
+    sourceMetrics?: SourceMetricsRow[] | null;
+    /**
+     * Name of the source when the report covers a single source.
+     */
+    sourceName?: string | null;
     /**
      * Summarizes an organization's primary lead, response, communication, and conversion KPIs for the selected period.
      */
@@ -6231,6 +6265,7 @@ export function deserializeIntoAutomationActionRunRecord(automationActionRunReco
         "nextRetryAt": n => { automationActionRunRecord.nextRetryAt = n.getDateValue(); },
         "order": n => { automationActionRunRecord.order = n.getNumberValue(); },
         "processingAttempts": n => { automationActionRunRecord.processingAttempts = n.getNumberValue(); },
+        "replyTimedOut": n => { automationActionRunRecord.replyTimedOut = n.getBooleanValue(); },
         "scheduledAt": n => { automationActionRunRecord.scheduledAt = n.getDateValue(); },
         "selectedConnectionId": n => { automationActionRunRecord.selectedConnectionId = n.getStringValue(); },
         "smsDelivery": n => { automationActionRunRecord.smsDelivery = n.getObjectValue<AutomationActionRunRecord_smsDelivery>(createAutomationActionRunRecord_smsDeliveryFromDiscriminatorValue); },
@@ -6311,6 +6346,7 @@ export function deserializeIntoAutomationConditionGroup(automationConditionGroup
 export function deserializeIntoAutomationConnection(automationConnection: Partial<AutomationConnection> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "id": n => { automationConnection.id = n.getStringValue(); },
+        "onTimeout": n => { automationConnection.onTimeout = n.getBooleanValue(); },
         "sourceNodeId": n => { automationConnection.sourceNodeId = n.getStringValue(); },
         "targetNodeId": n => { automationConnection.targetNodeId = n.getStringValue(); },
         "weight": n => { automationConnection.weight = n.getNumberValue(); },
@@ -7243,6 +7279,8 @@ export function deserializeIntoCustomerAnalyticsResponse(customerAnalyticsRespon
         "needsAttention": n => { customerAnalyticsResponse.needsAttention = n.getCollectionOfObjectValues<CustomerNeedsAttentionItem>(createCustomerNeedsAttentionItemFromDiscriminatorValue); },
         "range": n => { customerAnalyticsResponse.range = n.getObjectValue<AnalyticsDateRange>(createAnalyticsDateRangeFromDiscriminatorValue); },
         "responseMetrics": n => { customerAnalyticsResponse.responseMetrics = n.getObjectValue<CustomerResponseMetrics>(createCustomerResponseMetricsFromDiscriminatorValue); },
+        "sourceMetrics": n => { customerAnalyticsResponse.sourceMetrics = n.getCollectionOfObjectValues<SourceMetricsRow>(createSourceMetricsRowFromDiscriminatorValue); },
+        "sourceName": n => { customerAnalyticsResponse.sourceName = n.getStringValue(); },
         "summary": n => { customerAnalyticsResponse.summary = n.getObjectValue<CustomerAnalyticsSummary>(createCustomerAnalyticsSummaryFromDiscriminatorValue); },
     }
 }
@@ -8743,6 +8781,22 @@ export function deserializeIntoMessageTemplateRequest(messageTemplateRequest: Pa
         "body": n => { messageTemplateRequest.body = n.getStringValue(); },
         "enabled": n => { messageTemplateRequest.enabled = n.getBooleanValue(); },
         "name": n => { messageTemplateRequest.name = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param MetricsDashboardResponse The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoMetricsDashboardResponse(metricsDashboardResponse: Partial<MetricsDashboardResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "automationHealth": n => { metricsDashboardResponse.automationHealth = n.getObjectValue<CustomerAutomationHealth>(createCustomerAutomationHealthFromDiscriminatorValue); },
+        "communicationUsage": n => { metricsDashboardResponse.communicationUsage = n.getObjectValue<CustomerCommunicationUsage>(createCustomerCommunicationUsageFromDiscriminatorValue); },
+        "includesDemoData": n => { metricsDashboardResponse.includesDemoData = n.getBooleanValue(); },
+        "leadOutcomes": n => { metricsDashboardResponse.leadOutcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
+        "leadTrend": n => { metricsDashboardResponse.leadTrend = n.getObjectValue<CustomerLeadTrend>(createCustomerLeadTrendFromDiscriminatorValue); },
+        "sourceName": n => { metricsDashboardResponse.sourceName = n.getStringValue(); },
     }
 }
 /**
@@ -10676,6 +10730,21 @@ export function deserializeIntoSourceMetricsResponse(sourceMetricsResponse: Part
 }
 /**
  * The deserialization information for the current model
+ * @param SourceMetricsRow The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoSourceMetricsRow(sourceMetricsRow: Partial<SourceMetricsRow> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "converted": n => { sourceMetricsRow.converted = n.getNumberValue(); },
+        "errors": n => { sourceMetricsRow.errors = n.getNumberValue(); },
+        "leads": n => { sourceMetricsRow.leads = n.getNumberValue(); },
+        "name": n => { sourceMetricsRow.name = n.getStringValue(); },
+        "sourceId": n => { sourceMetricsRow.sourceId = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param SourceRequest The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -11015,6 +11084,7 @@ export function deserializeIntoSuppressionEntryRequest(suppressionEntryRequest: 
         "phoneNumber": n => { suppressionEntryRequest.phoneNumber = n.getStringValue(); },
         "reason": n => { suppressionEntryRequest.reason = n.getStringValue(); },
         "recipientIdentifier": n => { suppressionEntryRequest.recipientIdentifier = n.getStringValue(); },
+        "suppressionEntryId": n => { suppressionEntryRequest.suppressionEntryId = n.getStringValue(); },
     }
 }
 /**
@@ -14039,6 +14109,35 @@ export interface MessageTemplateRequest extends AdditionalDataHolder, Parsable {
      * The name property
      */
     name?: string | null;
+}
+/**
+ * Lead outcomes and channel activity for the selected organization or source.
+ */
+export interface MetricsDashboardResponse extends AdditionalDataHolder, Parsable {
+    /**
+     * Summarizes automation coverage, execution success, failures, and workflows requiring organization attention.
+     */
+    automationHealth?: CustomerAutomationHealth | null;
+    /**
+     * Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
+     */
+    communicationUsage?: CustomerCommunicationUsage | null;
+    /**
+     * Whether the report includes demo data, subject to the current display preference.
+     */
+    includesDemoData?: boolean | null;
+    /**
+     * Current outcomes for non-deleted, non-demo leads created in the selected period.
+     */
+    leadOutcomes?: CustomerLeadOutcomes | null;
+    /**
+     * Measures lead creation, qualification, and conversion activity within one reporting time bucket.
+     */
+    leadTrend?: CustomerLeadTrend | null;
+    /**
+     * Name of the source when the report covers a single source.
+     */
+    sourceName?: string | null;
 }
 /**
  * Describes notification and calling preferences saved for one of the user's mobile devices.
@@ -17541,6 +17640,7 @@ export function serializeAutomationActionRunRecord(writer: SerializationWriter, 
     writer.writeDateValue("nextRetryAt", automationActionRunRecord.nextRetryAt);
     writer.writeNumberValue("order", automationActionRunRecord.order);
     writer.writeNumberValue("processingAttempts", automationActionRunRecord.processingAttempts);
+    writer.writeBooleanValue("replyTimedOut", automationActionRunRecord.replyTimedOut);
     writer.writeDateValue("scheduledAt", automationActionRunRecord.scheduledAt);
     writer.writeStringValue("selectedConnectionId", automationActionRunRecord.selectedConnectionId);
     writer.writeObjectValue<AutomationActionRunRecord_smsDelivery>("smsDelivery", automationActionRunRecord.smsDelivery, serializeAutomationActionRunRecord_smsDelivery);
@@ -17626,6 +17726,7 @@ export function serializeAutomationConditionGroup(writer: SerializationWriter, a
 export function serializeAutomationConnection(writer: SerializationWriter, automationConnection: Partial<AutomationConnection> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!automationConnection || isSerializingDerivedType) { return; }
     writer.writeStringValue("id", automationConnection.id);
+    writer.writeBooleanValue("onTimeout", automationConnection.onTimeout);
     writer.writeStringValue("sourceNodeId", automationConnection.sourceNodeId);
     writer.writeStringValue("targetNodeId", automationConnection.targetNodeId);
     writer.writeNumberValue("weight", automationConnection.weight);
@@ -18599,6 +18700,8 @@ export function serializeCustomerAnalyticsResponse(writer: SerializationWriter, 
     writer.writeCollectionOfObjectValues<CustomerNeedsAttentionItem>("needsAttention", customerAnalyticsResponse.needsAttention, serializeCustomerNeedsAttentionItem);
     writer.writeObjectValue<AnalyticsDateRange>("range", customerAnalyticsResponse.range, serializeAnalyticsDateRange);
     writer.writeObjectValue<CustomerResponseMetrics>("responseMetrics", customerAnalyticsResponse.responseMetrics, serializeCustomerResponseMetrics);
+    writer.writeCollectionOfObjectValues<SourceMetricsRow>("sourceMetrics", customerAnalyticsResponse.sourceMetrics, serializeSourceMetricsRow);
+    writer.writeStringValue("sourceName", customerAnalyticsResponse.sourceName);
     writer.writeObjectValue<CustomerAnalyticsSummary>("summary", customerAnalyticsResponse.summary, serializeCustomerAnalyticsSummary);
     writer.writeAdditionalData(customerAnalyticsResponse.additionalData);
 }
@@ -20157,6 +20260,23 @@ export function serializeMessageTemplateRequest(writer: SerializationWriter, mes
     writer.writeBooleanValue("enabled", messageTemplateRequest.enabled);
     writer.writeStringValue("name", messageTemplateRequest.name);
     writer.writeAdditionalData(messageTemplateRequest.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param MetricsDashboardResponse The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeMetricsDashboardResponse(writer: SerializationWriter, metricsDashboardResponse: Partial<MetricsDashboardResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!metricsDashboardResponse || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<CustomerAutomationHealth>("automationHealth", metricsDashboardResponse.automationHealth, serializeCustomerAutomationHealth);
+    writer.writeObjectValue<CustomerCommunicationUsage>("communicationUsage", metricsDashboardResponse.communicationUsage, serializeCustomerCommunicationUsage);
+    writer.writeBooleanValue("includesDemoData", metricsDashboardResponse.includesDemoData);
+    writer.writeObjectValue<CustomerLeadOutcomes>("leadOutcomes", metricsDashboardResponse.leadOutcomes, serializeCustomerLeadOutcomes);
+    writer.writeObjectValue<CustomerLeadTrend>("leadTrend", metricsDashboardResponse.leadTrend, serializeCustomerLeadTrend);
+    writer.writeStringValue("sourceName", metricsDashboardResponse.sourceName);
+    writer.writeAdditionalData(metricsDashboardResponse.additionalData);
 }
 /**
  * Serializes information the current object
@@ -22173,6 +22293,22 @@ export function serializeSourceMetricsResponse(writer: SerializationWriter, sour
 /**
  * Serializes information the current object
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param SourceMetricsRow The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeSourceMetricsRow(writer: SerializationWriter, sourceMetricsRow: Partial<SourceMetricsRow> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!sourceMetricsRow || isSerializingDerivedType) { return; }
+    writer.writeNumberValue("converted", sourceMetricsRow.converted);
+    writer.writeNumberValue("errors", sourceMetricsRow.errors);
+    writer.writeNumberValue("leads", sourceMetricsRow.leads);
+    writer.writeStringValue("name", sourceMetricsRow.name);
+    writer.writeStringValue("sourceId", sourceMetricsRow.sourceId);
+    writer.writeAdditionalData(sourceMetricsRow.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param SourceRequest The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
@@ -22523,6 +22659,7 @@ export function serializeSuppressionEntryRequest(writer: SerializationWriter, su
     writer.writeStringValue("phoneNumber", suppressionEntryRequest.phoneNumber);
     writer.writeStringValue("reason", suppressionEntryRequest.reason);
     writer.writeStringValue("recipientIdentifier", suppressionEntryRequest.recipientIdentifier);
+    writer.writeStringValue("suppressionEntryId", suppressionEntryRequest.suppressionEntryId);
     writer.writeAdditionalData(suppressionEntryRequest.additionalData);
 }
 /**
@@ -23689,6 +23826,31 @@ export interface SourceMetricsResponse extends AdditionalDataHolder, Parsable {
     totalLeads?: number | null;
 }
 /**
+ * Selected-period intake and conversions attributed to one configured source.
+ */
+export interface SourceMetricsRow extends AdditionalDataHolder, Parsable {
+    /**
+     * The converted property
+     */
+    converted?: number | null;
+    /**
+     * The errors property
+     */
+    errors?: number | null;
+    /**
+     * The leads property
+     */
+    leads?: number | null;
+    /**
+     * The name property
+     */
+    name?: string | null;
+    /**
+     * The sourceId property
+     */
+    sourceId?: string | null;
+}
+/**
  * Defines the fields clients can send when working with lead source.
  */
 export interface SourceRequest extends AdditionalDataHolder, Parsable {
@@ -24328,6 +24490,10 @@ export interface SuppressionEntryRequest extends AdditionalDataHolder, Parsable 
      * Optional provider or customer identifier that uniquely identifies the recipient.
      */
     recipientIdentifier?: string | null;
+    /**
+     * The specific suppression entry selected for administrative release.
+     */
+    suppressionEntryId?: string | null;
 }
 /**
  * Describes a recipient suppression that prevents outreach through one or more communication channels.
