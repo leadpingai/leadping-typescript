@@ -203,7 +203,7 @@ export interface AnalyticsTrendPointOfint extends AdditionalDataHolder, Parsable
  */
 export interface AppointmentActionRequest extends AdditionalDataHolder, Parsable {
     /**
-     * The expectedRevision property
+     * Revision the caller expects when applying this change.
      */
     expectedRevision?: number | null;
 }
@@ -212,47 +212,47 @@ export interface AppointmentActionRequest extends AdditionalDataHolder, Parsable
  */
 export interface AppointmentActivity extends AdditionalDataHolder, Parsable {
     /**
-     * The actorId property
+     * Identifier of the actor.
      */
     actorId?: string | null;
     /**
-     * The actorName property
+     * Actor name.
      */
     actorName?: string | null;
     /**
-     * The assignedToName property
+     * Assigned to name.
      */
     assignedToName?: string | null;
     /**
-     * The at property
+     * Timestamp for on the appointment activity.
      */
     at?: Date | null;
     /**
-     * The endAt property
+     * Timestamp for end on the appointment activity.
      */
     endAt?: Date | null;
     /**
-     * The notes property
+     * Notes.
      */
     notes?: string | null;
     /**
-     * The reminderAt property
+     * Timestamp for reminder on the appointment activity.
      */
     reminderAt?: Date | null;
     /**
-     * The revision property
+     * Revision.
      */
     revision?: number | null;
     /**
-     * The startAt property
+     * Timestamp for start on the appointment activity.
      */
     startAt?: Date | null;
     /**
-     * The title property
+     * Title for the appointment activity.
      */
     title?: string | null;
     /**
-     * The type property
+     * Type for the appointment activity.
      */
     type?: string | null;
 }
@@ -261,11 +261,11 @@ export interface AppointmentActivity extends AdditionalDataHolder, Parsable {
  */
 export interface AppointmentInterval extends AdditionalDataHolder, Parsable {
     /**
-     * The endAt property
+     * Timestamp for end on the appointment interval.
      */
     endAt?: Date | null;
     /**
-     * The startAt property
+     * Timestamp for start on the appointment interval.
      */
     startAt?: Date | null;
 }
@@ -274,7 +274,7 @@ export interface AppointmentInterval extends AdditionalDataHolder, Parsable {
  */
 export interface AppointmentRequest extends AdditionalDataHolder, Parsable {
     /**
-     * The assignedToUserId property
+     * Identifier of the assigned to user.
      */
     assignedToUserId?: string | null;
     /**
@@ -282,31 +282,31 @@ export interface AppointmentRequest extends AdditionalDataHolder, Parsable {
      */
     creationId?: Guid | null;
     /**
-     * The endAt property
+     * Timestamp for end on the appointment.
      */
     endAt?: Date | null;
     /**
-     * The expectedRevision property
+     * Revision the caller expects when applying this change.
      */
     expectedRevision?: number | null;
     /**
-     * The leadId property
+     * Identifier of the lead.
      */
     leadId?: string | null;
     /**
-     * The notes property
+     * Notes.
      */
     notes?: string | null;
     /**
-     * The startAt property
+     * Timestamp for start on the appointment.
      */
     startAt?: Date | null;
     /**
-     * The timeZoneId property
+     * Time zone identifier used to interpret local times.
      */
     timeZoneId?: string | null;
     /**
-     * The title property
+     * Title for the appointment.
      */
     title?: string | null;
 }
@@ -315,31 +315,31 @@ export interface AppointmentRequest extends AdditionalDataHolder, Parsable {
  */
 export interface AppointmentResponse extends AdditionalDataHolder, Parsable {
     /**
-     * The assignedToName property
+     * Assigned to name.
      */
     assignedToName?: string | null;
     /**
-     * The assignedToUserId property
+     * Identifier of the assigned to user.
      */
     assignedToUserId?: string | null;
     /**
-     * The createdAt property
+     * When the appointment was created.
      */
     createdAt?: Date | null;
     /**
-     * The dismissedAt property
+     * Timestamp for dismissed on the appointment.
      */
     dismissedAt?: Date | null;
     /**
-     * The endAt property
+     * Timestamp for end on the appointment.
      */
     endAt?: Date | null;
     /**
-     * The history property
+     * History.
      */
     history?: AppointmentActivity[] | null;
     /**
-     * The id property
+     * Identifier for the appointment.
      */
     id?: string | null;
     /**
@@ -347,67 +347,67 @@ export interface AppointmentResponse extends AdditionalDataHolder, Parsable {
      */
     isDemo?: boolean | null;
     /**
-     * The leadAvatarUrl property
+     * Lead avatar URL.
      */
     leadAvatarUrl?: string | null;
     /**
-     * The leadEmail property
+     * Lead email.
      */
     leadEmail?: string | null;
     /**
-     * The leadFirstName property
+     * Lead first name.
      */
     leadFirstName?: string | null;
     /**
-     * The leadId property
+     * Identifier of the lead.
      */
     leadId?: string | null;
     /**
-     * The leadLastName property
+     * Lead last name.
      */
     leadLastName?: string | null;
     /**
-     * The leadName property
+     * Lead name.
      */
     leadName?: string | null;
     /**
-     * The modifiedAt property
+     * When the appointment was modified.
      */
     modifiedAt?: Date | null;
     /**
-     * The notes property
+     * Notes.
      */
     notes?: string | null;
     /**
-     * The organizationId property
+     * Identifier of the organization.
      */
     organizationId?: string | null;
     /**
-     * The organizationName property
+     * Organization name.
      */
     organizationName?: string | null;
     /**
-     * The reminderAt property
+     * Timestamp for reminder on the appointment.
      */
     reminderAt?: Date | null;
     /**
-     * The revision property
+     * Revision.
      */
     revision?: number | null;
     /**
-     * The startAt property
+     * Timestamp for start on the appointment.
      */
     startAt?: Date | null;
     /**
-     * The status property
+     * Status for the appointment.
      */
     status?: string | null;
     /**
-     * The timeZoneId property
+     * Time zone identifier used to interpret local times.
      */
     timeZoneId?: string | null;
     /**
-     * The title property
+     * Title for the appointment.
      */
     title?: string | null;
 }
@@ -490,7 +490,7 @@ export interface AutomationActionRunRecord extends AdditionalDataHolder, Parsabl
      */
     processingAttempts?: number | null;
     /**
-     * The replyTimedOut property
+     * Indicates reply timed out for the automation action run record.
      */
     replyTimedOut?: boolean | null;
     /**
@@ -532,11 +532,11 @@ export interface AutomationAudienceRequest extends AdditionalDataHolder, Parsabl
      */
     audience?: AutomationLeadAudience | null;
     /**
-     * The excludedLeadIds property
+     * Identifiers of the associated excluded lead records.
      */
     excludedLeadIds?: string[] | null;
     /**
-     * The requestId property
+     * Identifier of the request.
      */
     requestId?: Guid | null;
 }
@@ -557,7 +557,7 @@ export interface AutomationCondition extends AdditionalDataHolder, Parsable {
      */
     operator?: string | null;
     /**
-     * The priority property
+     * Priority.
      */
     priority?: number | null;
     /**
@@ -634,23 +634,23 @@ export interface AutomationConsoleResponse extends AdditionalDataHolder, Parsabl
  */
 export interface AutomationLeadAudience extends AdditionalDataHolder, Parsable {
     /**
-     * The assignedToUserId property
+     * Identifier of the assigned to user.
      */
     assignedToUserId?: string | null;
     /**
-     * The count property
+     * Count.
      */
     count?: number | null;
     /**
-     * The includeDemo property
+     * Whether to include demo.
      */
     includeDemo?: boolean | null;
     /**
-     * The organizationId property
+     * Identifier of the organization.
      */
     organizationId?: string | null;
     /**
-     * The selectedAt property
+     * Timestamp for selected on the automation lead audience.
      */
     selectedAt?: Date | null;
 }
@@ -684,19 +684,19 @@ export interface AutomationLineage extends AdditionalDataHolder, Parsable {
  */
 export interface AutomationMetricsDay extends AdditionalDataHolder, Parsable {
     /**
-     * The date property
+     * Date.
      */
     date?: DateOnly | null;
     /**
-     * The measuredRuns property
+     * Measured runs.
      */
     measuredRuns?: number | null;
     /**
-     * The runs property
+     * Runs.
      */
     runs?: number | null;
     /**
-     * The totalSeconds property
+     * Total seconds.
      */
     totalSeconds?: number | null;
 }
@@ -751,15 +751,15 @@ export interface AutomationPreviewRequest extends AdditionalDataHolder, Parsable
      */
     automation?: AutomationRequestSnapshot | null;
     /**
-     * The decisionActionId property
+     * Identifier of the decision action.
      */
     decisionActionId?: string | null;
     /**
-     * The exampleReply property
+     * Example reply.
      */
     exampleReply?: string | null;
     /**
-     * The previousMessage property
+     * Previous message.
      */
     previousMessage?: string | null;
     /**
@@ -784,7 +784,7 @@ export interface AutomationPreviewResponse extends AdditionalDataHolder, Parsabl
      */
     samplePayload?: AutomationPreviewResponse_samplePayload | null;
     /**
-     * The selectedConnectionId property
+     * Identifier of the selected connection.
      */
     selectedConnectionId?: string | null;
     /**
@@ -1063,7 +1063,7 @@ export interface AutomationRunRecord extends AdditionalDataHolder, Parsable {
      */
     automationLineage?: AutomationRunRecord_automationLineage | null;
     /**
-     * The awaitingSmsReply property
+     * Indicates awaiting SMS reply for the automation run record.
      */
     awaitingSmsReply?: boolean | null;
     /**
@@ -1103,11 +1103,11 @@ export interface AutomationRunRecord extends AdditionalDataHolder, Parsable {
      */
     processingAttempts?: number | null;
     /**
-     * The replyConversationId property
+     * Identifier of the reply conversation.
      */
     replyConversationId?: string | null;
     /**
-     * The replyEventId property
+     * Identifier of the reply event.
      */
     replyEventId?: string | null;
     /**
@@ -1123,7 +1123,7 @@ export interface AutomationRunRecord extends AdditionalDataHolder, Parsable {
      */
     status?: string | null;
     /**
-     * The stopOnReply property
+     * Indicates stop on reply for the automation run record.
      */
     stopOnReply?: boolean | null;
     /**
@@ -1150,7 +1150,7 @@ export interface AutomationRunRecord_conditionResults extends AdditionalDataHold
  */
 export interface AutomationSmsDeliveryRecord extends AdditionalDataHolder, Parsable {
     /**
-     * The conversationId property
+     * Identifier of the conversation.
      */
     conversationId?: string | null;
     /**
@@ -1792,11 +1792,11 @@ export interface BrowserCallApproval extends AdditionalDataHolder, Parsable {
  */
 export interface CallBudgetResponse extends AdditionalDataHolder, Parsable {
     /**
-     * The reason property
+     * Reason for the call budget.
      */
     reason?: string | null;
     /**
-     * The resetsAt property
+     * Timestamp for resets on the call budget.
      */
     resetsAt?: Date | null;
 }
@@ -1877,7 +1877,7 @@ export interface CallEventTableRow extends AdditionalDataHolder, Parsable {
      */
     isDemo?: boolean | null;
     /**
-     * The leadAvatarUrl property
+     * Lead avatar URL.
      */
     leadAvatarUrl?: string | null;
     /**
@@ -2002,7 +2002,7 @@ export interface CommunicationPerformance extends AdditionalDataHolder, Parsable
      */
     total?: CommunicationPerformancePoint | null;
     /**
-     * The trend property
+     * Trend.
      */
     trend?: CommunicationPerformancePoint[] | null;
 }
@@ -2011,39 +2011,39 @@ export interface CommunicationPerformance extends AdditionalDataHolder, Parsable
  */
 export interface CommunicationPerformancePoint extends AdditionalDataHolder, Parsable {
     /**
-     * The answeredCalls property
+     * Answered calls.
      */
     answeredCalls?: number | null;
     /**
-     * The automatedOptOuts property
+     * Automated opt outs.
      */
     automatedOptOuts?: number | null;
     /**
-     * The averageCallSeconds property
+     * Average call seconds.
      */
     averageCallSeconds?: number | null;
     /**
-     * The averageResponseSeconds property
+     * Average response seconds.
      */
     averageResponseSeconds?: number | null;
     /**
-     * The optedOutLeads property
+     * Opted out leads.
      */
     optedOutLeads?: number | null;
     /**
-     * The optOutPercent property
+     * Opt out percent.
      */
     optOutPercent?: number | null;
     /**
-     * The replies property
+     * Replies.
      */
     replies?: number | null;
     /**
-     * The startAt property
+     * Timestamp for start on the communication performance point.
      */
     startAt?: Date | null;
     /**
-     * The textedLeads property
+     * Texted leads.
      */
     textedLeads?: number | null;
 }
@@ -2071,7 +2071,7 @@ export type ConsentVerificationStatus = (typeof ConsentVerificationStatusObject)
  */
 export interface ConversationPage extends AdditionalDataHolder, Parsable {
     /**
-     * The continuationToken property
+     * Continuation token.
      */
     continuationToken?: string | null;
     /**
@@ -2079,7 +2079,7 @@ export interface ConversationPage extends AdditionalDataHolder, Parsable {
      */
     eligibilityRefreshAfter?: string | null;
     /**
-     * The items property
+     * Items.
      */
     items?: ConversationResponse[] | null;
     /**
@@ -2091,7 +2091,7 @@ export interface ConversationPage extends AdditionalDataHolder, Parsable {
      */
     needsReplyIds?: string[] | null;
     /**
-     * The pageSize property
+     * Page size.
      */
     pageSize?: number | null;
     /**
@@ -2103,7 +2103,7 @@ export interface ConversationPage extends AdditionalDataHolder, Parsable {
      */
     selectedConversation?: ConversationPage_selectedConversation | null;
     /**
-     * The totalCount property
+     * Total count.
      */
     totalCount?: number | null;
 }
@@ -2193,7 +2193,7 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
      */
     inboxAction?: number | null;
     /**
-     * The inboxActionAssignedAt property
+     * Timestamp for inbox action assigned on the conversation.
      */
     inboxActionAssignedAt?: Date | null;
     /**
@@ -2213,7 +2213,7 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
      */
     isUnread?: boolean | null;
     /**
-     * The lastAgentReplyAt property
+     * Timestamp for last agent reply on the conversation.
      */
     lastAgentReplyAt?: Date | null;
     /**
@@ -2285,15 +2285,15 @@ export interface ConversationResponse extends AdditionalDataHolder, Parsable {
      */
     priorityCallAction?: number | null;
     /**
-     * The priorityCallAt property
+     * Timestamp for priority call on the conversation.
      */
     priorityCallAt?: Date | null;
     /**
-     * The priorityLabel property
+     * Priority label.
      */
     priorityLabel?: string | null;
     /**
-     * The priorityPreview property
+     * Priority preview.
      */
     priorityPreview?: string | null;
     /**
@@ -13132,23 +13132,23 @@ export interface LeadMetadata extends AdditionalDataHolder, Parsable {
      */
     leadpingConsentCheckedAt?: Date | null;
     /**
-     * The marketId property
+     * Identifier of the market.
      */
     marketId?: string | null;
     /**
-     * The marketIntakeId property
+     * Identifier of the market intake.
      */
     marketIntakeId?: string | null;
     /**
-     * The marketName property
+     * Market name.
      */
     marketName?: string | null;
     /**
-     * The marketPoolId property
+     * Identifier of the market pool.
      */
     marketPoolId?: string | null;
     /**
-     * The marketPoolName property
+     * Market pool name.
      */
     marketPoolName?: string | null;
     /**
@@ -14245,19 +14245,19 @@ export interface MessageMediaAttachment extends AdditionalDataHolder, Parsable {
  */
 export interface MessageTemplate extends AdditionalDataHolder, Parsable {
     /**
-     * The body property
+     * Body for the message template.
      */
     body?: string | null;
     /**
-     * The enabled property
+     * Whether the message template is enabled.
      */
     enabled?: boolean | null;
     /**
-     * The id property
+     * Identifier for the message template.
      */
     id?: string | null;
     /**
-     * The name property
+     * Name for the message template.
      */
     name?: string | null;
 }
@@ -14266,15 +14266,15 @@ export interface MessageTemplate extends AdditionalDataHolder, Parsable {
  */
 export interface MessageTemplateRequest extends AdditionalDataHolder, Parsable {
     /**
-     * The body property
+     * Body for the message template.
      */
     body?: string | null;
     /**
-     * The enabled property
+     * Whether the message template is enabled.
      */
     enabled?: boolean | null;
     /**
-     * The name property
+     * Name for the message template.
      */
     name?: string | null;
 }
@@ -15112,7 +15112,7 @@ export interface OrganizationInvitationTableRow extends AdditionalDataHolder, Pa
  */
 export interface OrganizationInvitationTokenRequest extends AdditionalDataHolder, Parsable {
     /**
-     * The token property
+     * Token.
      */
     token?: string | null;
 }
@@ -17368,15 +17368,15 @@ export interface PhoneNumberTrafficTrendPoint extends AdditionalDataHolder, Pars
  */
 export interface PossibleDuplicateLead extends AdditionalDataHolder, Parsable {
     /**
-     * The leadId property
+     * Identifier of the lead.
      */
     leadId?: string | null;
     /**
-     * The receivedAt property
+     * When the possible duplicate lead was received.
      */
     receivedAt?: Date | null;
     /**
-     * The sourceName property
+     * Source name.
      */
     sourceName?: string | null;
 }
@@ -23693,7 +23693,7 @@ export interface SmsEventTableRow extends AdditionalDataHolder, Parsable {
      */
     lead?: IdNamePair | null;
     /**
-     * The leadAvatarUrl property
+     * Lead avatar URL.
      */
     leadAvatarUrl?: string | null;
     /**
@@ -24060,19 +24060,19 @@ export interface SourceMetricsResponse extends AdditionalDataHolder, Parsable {
  */
 export interface SourceMetricsRow extends AdditionalDataHolder, Parsable {
     /**
-     * The converted property
+     * Converted.
      */
     converted?: number | null;
     /**
-     * The errors property
+     * Errors.
      */
     errors?: number | null;
     /**
-     * The leads property
+     * Leads.
      */
     leads?: number | null;
     /**
-     * The name property
+     * Name for the lead metrics row.
      */
     name?: string | null;
     /**
@@ -24080,7 +24080,7 @@ export interface SourceMetricsRow extends AdditionalDataHolder, Parsable {
      */
     outcomes?: CustomerLeadOutcomes | null;
     /**
-     * The sourceId property
+     * Identifier of the source.
      */
     sourceId?: string | null;
 }
@@ -24497,11 +24497,11 @@ export interface SpendLimitsResponse extends AdditionalDataHolder, Parsable {
      */
     textingUsed?: number | null;
     /**
-     * The timeZoneId property
+     * Time zone identifier used to interpret local times.
      */
     timeZoneId?: string | null;
     /**
-     * The weeklyResetsAt property
+     * Timestamp for weekly resets on the spend limits.
      */
     weeklyResetsAt?: Date | null;
 }
@@ -25667,7 +25667,7 @@ export type UserDataExportStatuses = (typeof UserDataExportStatusesObject)[keyof
  */
 export interface UserMetricsRow extends AdditionalDataHolder, Parsable {
     /**
-     * The name property
+     * Name for the lead metrics row.
      */
     name?: string | null;
     /**
@@ -25679,7 +25679,7 @@ export interface UserMetricsRow extends AdditionalDataHolder, Parsable {
      */
     performance?: CommunicationPerformance | null;
     /**
-     * The userId property
+     * Identifier of the user.
      */
     userId?: string | null;
 }
@@ -25688,7 +25688,7 @@ export interface UserMetricsRow extends AdditionalDataHolder, Parsable {
  */
 export interface UserNotificationPreferences extends AdditionalDataHolder, Parsable {
     /**
-     * The accountSmsAlertsEnabled property
+     * Indicates account SMS alerts enabled for the user notification preferences.
      */
     accountSmsAlertsEnabled?: boolean | null;
     /**
