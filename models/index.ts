@@ -7760,6 +7760,7 @@ export function deserializeIntoEventTableRow(eventTableRow: Partial<EventTableRo
         "actorUserId": n => { eventTableRow.actorUserId = n.getStringValue(); },
         "automationName": n => { eventTableRow.automationName = n.getStringValue(); },
         "automationRunId": n => { eventTableRow.automationRunId = n.getStringValue(); },
+        "automationTextFailure": n => { eventTableRow.automationTextFailure = n.getStringValue(); },
         "billableAmount": n => { eventTableRow.billableAmount = n.getNumberValue(); },
         "billingStatus": n => { eventTableRow.billingStatus = n.getStringValue(); },
         "blockedAt": n => { eventTableRow.blockedAt = n.getDateValue(); },
@@ -12163,6 +12164,10 @@ export interface EventTableRow extends AdditionalDataHolder, Parsable {
      * Automation run ID opened from this automation event.
      */
     automationRunId?: string | null;
+    /**
+     * Customer-visible reason a text step failed in the associated automation run.
+     */
+    automationTextFailure?: string | null;
     /**
      * Monetary amount billed for this Leadping communication or transaction.
      */
@@ -19277,6 +19282,7 @@ export function serializeEventTableRow(writer: SerializationWriter, eventTableRo
     writer.writeStringValue("actorUserId", eventTableRow.actorUserId);
     writer.writeStringValue("automationName", eventTableRow.automationName);
     writer.writeStringValue("automationRunId", eventTableRow.automationRunId);
+    writer.writeStringValue("automationTextFailure", eventTableRow.automationTextFailure);
     writer.writeNumberValue("billableAmount", eventTableRow.billableAmount);
     writer.writeStringValue("billingStatus", eventTableRow.billingStatus);
     writer.writeDateValue("blockedAt", eventTableRow.blockedAt);

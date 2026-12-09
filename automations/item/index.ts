@@ -10,6 +10,8 @@ import { LeadsRequestBuilderNavigationMetadata, LeadsRequestBuilderRequestsMetad
 // @ts-ignore
 import { MetricsRequestBuilderRequestsMetadata, type MetricsRequestBuilder } from './metrics/index.js';
 // @ts-ignore
+import { RemoveAudienceRequestBuilderRequestsMetadata, type RemoveAudienceRequestBuilder } from './removeAudience/index.js';
+// @ts-ignore
 import { RunRequestBuilderRequestsMetadata, type RunRequestBuilder } from './run/index.js';
 // @ts-ignore
 import { RunForAudienceRequestBuilderRequestsMetadata, type RunForAudienceRequestBuilder } from './runForAudience/index.js';
@@ -34,6 +36,10 @@ export interface AutomationsItemRequestBuilder extends BaseRequestBuilder<Automa
      * The metrics property
      */
     get metrics(): MetricsRequestBuilder;
+    /**
+     * The removeAudience property
+     */
+    get removeAudience(): RemoveAudienceRequestBuilder;
     /**
      * The run property
      */
@@ -121,6 +127,9 @@ export const AutomationsItemRequestBuilderNavigationMetadata: Record<Exclude<key
     },
     metrics: {
         requestsMetadata: MetricsRequestBuilderRequestsMetadata,
+    },
+    removeAudience: {
+        requestsMetadata: RemoveAudienceRequestBuilderRequestsMetadata,
     },
     run: {
         requestsMetadata: RunRequestBuilderRequestsMetadata,

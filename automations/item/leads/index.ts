@@ -4,7 +4,7 @@
 // @ts-ignore
 import { createIdNamePairFromDiscriminatorValue, createProblemDetailsFromDiscriminatorValue, type IdNamePair, type ProblemDetails } from '../../../models/index.js';
 // @ts-ignore
-import { type WithLeadItemRequestBuilder, WithLeadItemRequestBuilderNavigationMetadata } from './item/index.js';
+import { type WithLeadItemRequestBuilder, WithLeadItemRequestBuilderNavigationMetadata, WithLeadItemRequestBuilderRequestsMetadata } from './item/index.js';
 // @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
 
@@ -14,7 +14,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuilder> {
     /**
      * Gets an item from the leadping.automations.item.leads.item collection
-     * @param leadId The lead identifier.
+     * @param leadId Unique identifier of the item
      * @returns {WithLeadItemRequestBuilder}
      */
      byLeadId(leadId: string) : WithLeadItemRequestBuilder;
@@ -60,6 +60,7 @@ export const LeadsRequestBuilderUriTemplate = "{+baseurl}/automations/{id}/leads
  */
 export const LeadsRequestBuilderNavigationMetadata: Record<Exclude<keyof LeadsRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
     byLeadId: {
+        requestsMetadata: WithLeadItemRequestBuilderRequestsMetadata,
         navigationMetadata: WithLeadItemRequestBuilderNavigationMetadata,
         pathParametersMappings: ["leadId"],
     },
