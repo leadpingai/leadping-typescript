@@ -634,6 +634,31 @@ export interface AutomationConsoleResponse extends AdditionalDataHolder, Parsabl
     runs?: AutomationWorkflowRunResponse[] | null;
 }
 /**
+ * Contact details and current lead status for an enrolled lead.
+ */
+export interface AutomationEnrolledLead extends AdditionalDataHolder, Parsable {
+    /**
+     * The email property
+     */
+    email?: string | null;
+    /**
+     * The id property
+     */
+    id?: string | null;
+    /**
+     * The name property
+     */
+    name?: string | null;
+    /**
+     * The phone property
+     */
+    phone?: string | null;
+    /**
+     * The status property
+     */
+    status?: string | null;
+}
+/**
  * Active leads in the current organization, optionally limited to one assignee, as of the selection time.
  */
 export interface AutomationLeadAudience extends AdditionalDataHolder, Parsable {
@@ -2558,6 +2583,15 @@ export function createAutomationConnectionFromDiscriminatorValue(parseNode: Pars
 // @ts-ignore
 export function createAutomationConsoleResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoAutomationConsoleResponse;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {AutomationEnrolledLead}
+ */
+// @ts-ignore
+export function createAutomationEnrolledLeadFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoAutomationEnrolledLead;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -6489,6 +6523,21 @@ export function deserializeIntoAutomationConsoleResponse(automationConsoleRespon
 }
 /**
  * The deserialization information for the current model
+ * @param AutomationEnrolledLead The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoAutomationEnrolledLead(automationEnrolledLead: Partial<AutomationEnrolledLead> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "email": n => { automationEnrolledLead.email = n.getStringValue(); },
+        "id": n => { automationEnrolledLead.id = n.getStringValue(); },
+        "name": n => { automationEnrolledLead.name = n.getStringValue(); },
+        "phone": n => { automationEnrolledLead.phone = n.getStringValue(); },
+        "status": n => { automationEnrolledLead.status = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param AutomationLeadAudience The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -8942,6 +8991,7 @@ export function deserializeIntoMessageTemplate(messageTemplate: Partial<MessageT
 // @ts-ignore
 export function deserializeIntoMessageTemplateMetricsRow(messageTemplateMetricsRow: Partial<MessageTemplateMetricsRow> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "medianReplyMinutes": n => { messageTemplateMetricsRow.medianReplyMinutes = n.getNumberValue(); },
         "name": n => { messageTemplateMetricsRow.name = n.getStringValue(); },
         "replied": n => { messageTemplateMetricsRow.replied = n.getNumberValue(); },
         "sent": n => { messageTemplateMetricsRow.sent = n.getNumberValue(); },
@@ -14353,6 +14403,10 @@ export interface MessageTemplate extends AdditionalDataHolder, Parsable {
  */
 export interface MessageTemplateMetricsRow extends AdditionalDataHolder, Parsable {
     /**
+     * Median minutes from an accepted send to its first attributed reply, or null for no replies.
+     */
+    medianReplyMinutes?: number | null;
+    /**
      * The current template name or its recorded name for a deleted template.
      */
     name?: string | null;
@@ -18033,6 +18087,22 @@ export function serializeAutomationConsoleResponse(writer: SerializationWriter, 
 }
 /**
  * Serializes information the current object
+ * @param AutomationEnrolledLead The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeAutomationEnrolledLead(writer: SerializationWriter, automationEnrolledLead: Partial<AutomationEnrolledLead> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!automationEnrolledLead || isSerializingDerivedType) { return; }
+    writer.writeStringValue("email", automationEnrolledLead.email);
+    writer.writeStringValue("id", automationEnrolledLead.id);
+    writer.writeStringValue("name", automationEnrolledLead.name);
+    writer.writeStringValue("phone", automationEnrolledLead.phone);
+    writer.writeStringValue("status", automationEnrolledLead.status);
+    writer.writeAdditionalData(automationEnrolledLead.additionalData);
+}
+/**
+ * Serializes information the current object
  * @param AutomationLeadAudience The instance to serialize from.
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
@@ -20585,6 +20655,7 @@ export function serializeMessageTemplate(writer: SerializationWriter, messageTem
 // @ts-ignore
 export function serializeMessageTemplateMetricsRow(writer: SerializationWriter, messageTemplateMetricsRow: Partial<MessageTemplateMetricsRow> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!messageTemplateMetricsRow || isSerializingDerivedType) { return; }
+    writer.writeNumberValue("medianReplyMinutes", messageTemplateMetricsRow.medianReplyMinutes);
     writer.writeStringValue("name", messageTemplateMetricsRow.name);
     writer.writeNumberValue("replied", messageTemplateMetricsRow.replied);
     writer.writeNumberValue("sent", messageTemplateMetricsRow.sent);
