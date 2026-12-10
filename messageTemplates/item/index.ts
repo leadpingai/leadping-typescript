@@ -18,8 +18,20 @@ export interface MessageTemplatesItemRequestBuilder extends BaseRequestBuilder<M
      * @throws {ProblemDetails} error when the service returns a 403 status code
      * @throws {ProblemDetails} error when the service returns a 404 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<boolean | undefined>;
+    /**
+     * Use the template identifier returned by the organization’s template list.
+     * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
+     * @returns {Promise<MessageTemplate>}
+     * @throws {ProblemDetails} error when the service returns a 401 status code
+     * @throws {ProblemDetails} error when the service returns a 403 status code
+     * @throws {ProblemDetails} error when the service returns a 404 status code
+     * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
+     */
+     get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<MessageTemplate | undefined>;
     /**
      * Update a Leadping message template by ID. Change its name or message text, or enable or disable the template for use in your organization.
      * @param body The editable fields of an organization message template.
@@ -31,6 +43,7 @@ export interface MessageTemplatesItemRequestBuilder extends BaseRequestBuilder<M
      * @throws {ProblemDetails} error when the service returns a 404 status code
      * @throws {ProblemDetails} error when the service returns a 415 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      put(body: MessageTemplateRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<MessageTemplate | undefined>;
     /**
@@ -39,6 +52,12 @@ export interface MessageTemplatesItemRequestBuilder extends BaseRequestBuilder<M
      * @returns {RequestInformation}
      */
      toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
+    /**
+     * Use the template identifier returned by the organization’s template list.
+     * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
+     * @returns {RequestInformation}
+     */
+     toGetRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
      * Update a Leadping message template by ID. Change its name or message text, or enable or disable the template for use in your organization.
      * @param body The editable fields of an organization message template.
@@ -63,9 +82,23 @@ export const MessageTemplatesItemRequestBuilderRequestsMetadata: RequestsMetadat
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             404: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "sendPrimitive",
         responseBodyFactory:  "boolean",
+    },
+    get: {
+        uriTemplate: MessageTemplatesItemRequestBuilderUriTemplate,
+        responseBodyContentType: "application/json",
+        errorMappings: {
+            401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            404: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+        },
+        adapterMethodName: "send",
+        responseBodyFactory:  createMessageTemplateFromDiscriminatorValue,
     },
     put: {
         uriTemplate: MessageTemplatesItemRequestBuilderUriTemplate,
@@ -77,6 +110,7 @@ export const MessageTemplatesItemRequestBuilderRequestsMetadata: RequestsMetadat
             404: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             415: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "send",
         responseBodyFactory:  createMessageTemplateFromDiscriminatorValue,

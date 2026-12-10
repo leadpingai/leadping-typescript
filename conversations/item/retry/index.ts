@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
 export interface RetryRequestBuilder extends BaseRequestBuilder<RetryRequestBuilder> {
     /**
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-     * @param body The request body
+     * @param body Schedules or clears a call retry for a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<boolean>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -21,11 +21,12 @@ export interface RetryRequestBuilder extends BaseRequestBuilder<RetryRequestBuil
      * @throws {ProblemDetails} error when the service returns a 409 status code
      * @throws {ProblemDetails} error when the service returns a 415 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      post(body: CallRetryRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<boolean | undefined>;
     /**
      * Set the next manual call time for a Leadping conversation. The update applies only if the retry time still matches the one you last saw.
-     * @param body The request body
+     * @param body Schedules or clears a call retry for a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
@@ -49,6 +50,7 @@ export const RetryRequestBuilderRequestsMetadata: RequestsMetadata = {
             409: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             415: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "sendPrimitive",
         responseBodyFactory:  "boolean",

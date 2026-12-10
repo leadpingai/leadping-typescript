@@ -11,27 +11,39 @@ import { type BaseRequestBuilder, type DateOnly, type Parsable, type ParsableFac
  */
 export interface MetricsRequestBuilder extends BaseRequestBuilder<MetricsRequestBuilder> {
     /**
-     * Daily execution metrics grouped by date in the requested time zone.
+     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<AutomationMetricsDay[]>}
+     * @throws {ProblemDetails} error when the service returns a 400 status code
      * @throws {ProblemDetails} error when the service returns a 401 status code
      * @throws {ProblemDetails} error when the service returns a 403 status code
+     * @throws {ProblemDetails} error when the service returns a 404 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      get(requestConfiguration?: RequestConfiguration<MetricsRequestBuilderGetQueryParameters> | undefined) : Promise<AutomationMetricsDay[] | undefined>;
     /**
-     * Daily execution metrics grouped by date in the requested time zone.
+     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<MetricsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Daily execution metrics grouped by date in the requested time zone.
+ * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
  */
 export interface MetricsRequestBuilderGetQueryParameters {
+    /**
+     * The last local reporting date.
+     */
     end?: DateOnly;
+    /**
+     * The first local reporting date.
+     */
     start?: DateOnly;
+    /**
+     * The time zone used to group runs into calendar days.
+     */
     timeZoneId?: string;
 }
 /**
@@ -44,11 +56,14 @@ export const MetricsRequestBuilderUriTemplate = "{+baseurl}/automations/{id}/met
 export const MetricsRequestBuilderRequestsMetadata: RequestsMetadata = {
     get: {
         uriTemplate: MetricsRequestBuilderUriTemplate,
-        responseBodyContentType: "text/plain;q=0.9",
+        responseBodyContentType: "application/json",
         errorMappings: {
+            400: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            404: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "sendCollection",
         responseBodyFactory:  createAutomationMetricsDayFromDiscriminatorValue,

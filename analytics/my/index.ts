@@ -6,6 +6,8 @@ import { createCustomerAnalyticsResponseFromDiscriminatorValue, createProblemDet
 // @ts-ignore
 import { ExportRequestBuilderRequestsMetadata, type ExportRequestBuilder } from './exportEscaped/index.js';
 // @ts-ignore
+import { MessageTemplatesRequestBuilderRequestsMetadata, type MessageTemplatesRequestBuilder } from './messageTemplates/index.js';
+// @ts-ignore
 import { SourcesRequestBuilderNavigationMetadata, type SourcesRequestBuilder } from './sources/index.js';
 // @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
@@ -18,6 +20,10 @@ export interface MyRequestBuilder extends BaseRequestBuilder<MyRequestBuilder> {
      * The export property
      */
     get exportEscaped(): ExportRequestBuilder;
+    /**
+     * The messageTemplates property
+     */
+    get messageTemplates(): MessageTemplatesRequestBuilder;
     /**
      * The sources property
      */
@@ -68,6 +74,9 @@ export const MyRequestBuilderUriTemplate = "{+baseurl}/analytics/my{?days*,endAt
 export const MyRequestBuilderNavigationMetadata: Record<Exclude<keyof MyRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
     exportEscaped: {
         requestsMetadata: ExportRequestBuilderRequestsMetadata,
+    },
+    messageTemplates: {
+        requestsMetadata: MessageTemplatesRequestBuilderRequestsMetadata,
     },
     sources: {
         navigationMetadata: SourcesRequestBuilderNavigationMetadata,

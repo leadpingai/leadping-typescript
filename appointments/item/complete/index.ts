@@ -22,6 +22,7 @@ export interface CompleteRequestBuilder extends BaseRequestBuilder<CompleteReque
      * @throws {ProblemDetails} error when the service returns a 409 status code
      * @throws {ProblemDetails} error when the service returns a 415 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      post(body: AppointmentActionRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<AppointmentResponse | undefined>;
     /**
@@ -51,6 +52,7 @@ export const CompleteRequestBuilderRequestsMetadata: RequestsMetadata = {
             409: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             415: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "send",
         responseBodyFactory:  createAppointmentResponseFromDiscriminatorValue,

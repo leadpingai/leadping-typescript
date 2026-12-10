@@ -25,6 +25,7 @@ export interface MessageTemplatesRequestBuilder extends BaseRequestBuilder<Messa
      * @throws {ProblemDetails} error when the service returns a 401 status code
      * @throws {ProblemDetails} error when the service returns a 403 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<MessageTemplate[] | undefined>;
     /**
@@ -37,6 +38,7 @@ export interface MessageTemplatesRequestBuilder extends BaseRequestBuilder<Messa
      * @throws {ProblemDetails} error when the service returns a 403 status code
      * @throws {ProblemDetails} error when the service returns a 415 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      post(body: MessageTemplateRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<MessageTemplate | undefined>;
     /**
@@ -77,6 +79,7 @@ export const MessageTemplatesRequestBuilderRequestsMetadata: RequestsMetadata = 
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "sendCollection",
         responseBodyFactory:  createMessageTemplateFromDiscriminatorValue,
@@ -90,6 +93,7 @@ export const MessageTemplatesRequestBuilderRequestsMetadata: RequestsMetadata = 
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             415: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "send",
         responseBodyFactory:  createMessageTemplateFromDiscriminatorValue,

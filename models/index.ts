@@ -343,7 +343,7 @@ export interface AppointmentResponse extends AdditionalDataHolder, Parsable {
      */
     id?: string | null;
     /**
-     * The isDemo property
+     * Whether the appointment belongs to demo data.
      */
     isDemo?: boolean | null;
     /**
@@ -477,6 +477,10 @@ export interface AutomationActionRunRecord extends AdditionalDataHolder, Parsabl
      * Unique Leadping identifier for this automation action run record.
      */
     id?: string | null;
+    /**
+     * Organization message template used for this SMS.
+     */
+    messageTemplateId?: string | null;
     /**
      * UTC timestamp when Leadping will retry this automation action run record.
      */
@@ -1939,6 +1943,9 @@ export interface CallEventTableRow extends AdditionalDataHolder, Parsable {
 }
 export type CallEventTableRow_outboundSource = (typeof CallEventTableRow_outboundSourceObject)[keyof typeof CallEventTableRow_outboundSourceObject];
 export type CallEventTableRow_status = (typeof CallEventTableRow_statusObject)[keyof typeof CallEventTableRow_statusObject];
+/**
+ * Schedules or clears a call retry for a conversation.
+ */
 export interface CallRetryRequest extends AdditionalDataHolder, Parsable {
     /**
      * The prior retry time observed by the rep.
@@ -1958,6 +1965,9 @@ export interface ChangeBillingPlanRequest extends AdditionalDataHolder, Parsable
      */
     billingPlan?: BillingPlan | null;
 }
+/**
+ * Supplies the name of the new, disabled copy of an automation.
+ */
 export interface CloneAutomationRequest extends AdditionalDataHolder, Parsable {
     /**
      * The name of the new automation.
@@ -3799,6 +3809,15 @@ export function createMessageMediaAttachmentFromDiscriminatorValue(parseNode: Pa
 // @ts-ignore
 export function createMessageTemplateFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoMessageTemplate;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {MessageTemplateMetricsRow}
+ */
+// @ts-ignore
+export function createMessageTemplateMetricsRowFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoMessageTemplateMetricsRow;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -6365,6 +6384,7 @@ export function deserializeIntoAutomationActionRunRecord(automationActionRunReco
         "failedAt": n => { automationActionRunRecord.failedAt = n.getDateValue(); },
         "failureCode": n => { automationActionRunRecord.failureCode = n.getStringValue(); },
         "id": n => { automationActionRunRecord.id = n.getStringValue(); },
+        "messageTemplateId": n => { automationActionRunRecord.messageTemplateId = n.getStringValue(); },
         "nextRetryAt": n => { automationActionRunRecord.nextRetryAt = n.getDateValue(); },
         "order": n => { automationActionRunRecord.order = n.getNumberValue(); },
         "processingAttempts": n => { automationActionRunRecord.processingAttempts = n.getNumberValue(); },
@@ -8907,9 +8927,25 @@ export function deserializeIntoMessageMediaAttachment(messageMediaAttachment: Pa
 export function deserializeIntoMessageTemplate(messageTemplate: Partial<MessageTemplate> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "body": n => { messageTemplate.body = n.getStringValue(); },
+        "createdAt": n => { messageTemplate.createdAt = n.getDateValue(); },
         "enabled": n => { messageTemplate.enabled = n.getBooleanValue(); },
         "id": n => { messageTemplate.id = n.getStringValue(); },
         "name": n => { messageTemplate.name = n.getStringValue(); },
+        "updatedAt": n => { messageTemplate.updatedAt = n.getDateValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param MessageTemplateMetricsRow The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoMessageTemplateMetricsRow(messageTemplateMetricsRow: Partial<MessageTemplateMetricsRow> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "name": n => { messageTemplateMetricsRow.name = n.getStringValue(); },
+        "replied": n => { messageTemplateMetricsRow.replied = n.getNumberValue(); },
+        "sent": n => { messageTemplateMetricsRow.sent = n.getNumberValue(); },
+        "templateId": n => { messageTemplateMetricsRow.templateId = n.getStringValue(); },
     }
 }
 /**
@@ -10685,6 +10721,7 @@ export function deserializeIntoSendSmsRequest(sendSmsRequest: Partial<SendSmsReq
         "conversationId": n => { sendSmsRequest.conversationId = n.getStringValue(); },
         "fromPhoneNumberId": n => { sendSmsRequest.fromPhoneNumberId = n.getStringValue(); },
         "mediaUrls": n => { sendSmsRequest.mediaUrls = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "messageTemplateId": n => { sendSmsRequest.messageTemplateId = n.getStringValue(); },
         "outboundIdempotencyKey": n => { sendSmsRequest.outboundIdempotencyKey = n.getStringValue(); },
         "replyVersion": n => { sendSmsRequest.replyVersion = n.getNumberValue(); },
         "scheduledFor": n => { sendSmsRequest.scheduledFor = n.getDateValue(); },
@@ -14291,6 +14328,10 @@ export interface MessageTemplate extends AdditionalDataHolder, Parsable {
      */
     body?: string | null;
     /**
+     * UTC time when this template was created.
+     */
+    createdAt?: Date | null;
+    /**
      * Whether the message template is enabled.
      */
     enabled?: boolean | null;
@@ -14302,6 +14343,31 @@ export interface MessageTemplate extends AdditionalDataHolder, Parsable {
      * Name for the message template.
      */
     name?: string | null;
+    /**
+     * UTC time of the most recent change to the name, message, or enabled state.
+     */
+    updatedAt?: Date | null;
+}
+/**
+ * Provider-accepted sends and attributed prospect replies for one template.
+ */
+export interface MessageTemplateMetricsRow extends AdditionalDataHolder, Parsable {
+    /**
+     * The current template name or its recorded name for a deleted template.
+     */
+    name?: string | null;
+    /**
+     * Sends followed by a prospect reply within seven days and before another accepted send.
+     */
+    replied?: number | null;
+    /**
+     * Provider-accepted template sends during the reporting period.
+     */
+    sent?: number | null;
+    /**
+     * The identifier of the message template used for the send.
+     */
+    templateId?: string | null;
 }
 /**
  * The editable fields of an organization message template.
@@ -17543,6 +17609,10 @@ export interface SendSmsRequest extends AdditionalDataHolder, Parsable {
      */
     mediaUrls?: string[] | null;
     /**
+     * Last message template inserted into the outgoing draft.
+     */
+    messageTemplateId?: string | null;
+    /**
      * Idempotency key used to prevent duplicate outbound delivery.
      */
     outboundIdempotencyKey?: string | null;
@@ -17852,6 +17922,7 @@ export function serializeAutomationActionRunRecord(writer: SerializationWriter, 
     writer.writeDateValue("failedAt", automationActionRunRecord.failedAt);
     writer.writeStringValue("failureCode", automationActionRunRecord.failureCode);
     writer.writeStringValue("id", automationActionRunRecord.id);
+    writer.writeStringValue("messageTemplateId", automationActionRunRecord.messageTemplateId);
     writer.writeDateValue("nextRetryAt", automationActionRunRecord.nextRetryAt);
     writer.writeNumberValue("order", automationActionRunRecord.order);
     writer.writeNumberValue("processingAttempts", automationActionRunRecord.processingAttempts);
@@ -20498,10 +20569,27 @@ export function serializeMessageMediaAttachment(writer: SerializationWriter, mes
 export function serializeMessageTemplate(writer: SerializationWriter, messageTemplate: Partial<MessageTemplate> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!messageTemplate || isSerializingDerivedType) { return; }
     writer.writeStringValue("body", messageTemplate.body);
+    writer.writeDateValue("createdAt", messageTemplate.createdAt);
     writer.writeBooleanValue("enabled", messageTemplate.enabled);
     writer.writeStringValue("id", messageTemplate.id);
     writer.writeStringValue("name", messageTemplate.name);
+    writer.writeDateValue("updatedAt", messageTemplate.updatedAt);
     writer.writeAdditionalData(messageTemplate.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param MessageTemplateMetricsRow The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeMessageTemplateMetricsRow(writer: SerializationWriter, messageTemplateMetricsRow: Partial<MessageTemplateMetricsRow> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!messageTemplateMetricsRow || isSerializingDerivedType) { return; }
+    writer.writeStringValue("name", messageTemplateMetricsRow.name);
+    writer.writeNumberValue("replied", messageTemplateMetricsRow.replied);
+    writer.writeNumberValue("sent", messageTemplateMetricsRow.sent);
+    writer.writeStringValue("templateId", messageTemplateMetricsRow.templateId);
+    writer.writeAdditionalData(messageTemplateMetricsRow.additionalData);
 }
 /**
  * Serializes information the current object
@@ -22355,6 +22443,7 @@ export function serializeSendSmsRequest(writer: SerializationWriter, sendSmsRequ
     writer.writeStringValue("conversationId", sendSmsRequest.conversationId);
     writer.writeStringValue("fromPhoneNumberId", sendSmsRequest.fromPhoneNumberId);
     writer.writeCollectionOfPrimitiveValues<string>("mediaUrls", sendSmsRequest.mediaUrls);
+    writer.writeStringValue("messageTemplateId", sendSmsRequest.messageTemplateId);
     writer.writeStringValue("outboundIdempotencyKey", sendSmsRequest.outboundIdempotencyKey);
     writer.writeNumberValue("replyVersion", sendSmsRequest.replyVersion);
     writer.writeDateValue("scheduledFor", sendSmsRequest.scheduledFor);

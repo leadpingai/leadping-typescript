@@ -18,6 +18,7 @@ export interface BookedTimesRequestBuilder extends BaseRequestBuilder<BookedTime
      * @throws {ProblemDetails} error when the service returns a 403 status code
      * @throws {ProblemDetails} error when the service returns a 404 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      get(requestConfiguration?: RequestConfiguration<BookedTimesRequestBuilderGetQueryParameters> | undefined) : Promise<AppointmentInterval[] | undefined>;
     /**
@@ -60,6 +61,7 @@ export const BookedTimesRequestBuilderRequestsMetadata: RequestsMetadata = {
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             404: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "sendCollection",
         responseBodyFactory:  createAppointmentIntervalFromDiscriminatorValue,

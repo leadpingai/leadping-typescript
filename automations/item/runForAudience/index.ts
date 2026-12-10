@@ -20,6 +20,7 @@ export interface RunForAudienceRequestBuilder extends BaseRequestBuilder<RunForA
      * @throws {ProblemDetails} error when the service returns a 403 status code
      * @throws {ProblemDetails} error when the service returns a 415 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      post(body: AutomationAudienceRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<boolean | undefined>;
     /**
@@ -47,6 +48,7 @@ export const RunForAudienceRequestBuilderRequestsMetadata: RequestsMetadata = {
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             415: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "sendPrimitive",
         responseBodyFactory:  "boolean",

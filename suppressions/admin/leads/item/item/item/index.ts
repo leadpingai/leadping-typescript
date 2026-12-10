@@ -18,6 +18,7 @@ export interface WithOptedInItemRequestBuilder extends BaseRequestBuilder<WithOp
      * @throws {ProblemDetails} error when the service returns a 401 status code
      * @throws {ProblemDetails} error when the service returns a 403 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
+     * @throws {ProblemDetails} error when the service returns a 500 status code
      */
      post(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<SuppressionCheckResult | undefined>;
     /**
@@ -43,6 +44,7 @@ export const WithOptedInItemRequestBuilderRequestsMetadata: RequestsMetadata = {
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
+            500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
         adapterMethodName: "send",
         responseBodyFactory:  createSuppressionCheckResultFromDiscriminatorValue,
