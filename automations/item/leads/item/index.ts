@@ -17,7 +17,7 @@ export interface WithLeadItemRequestBuilder extends BaseRequestBuilder<WithLeadI
      */
     get run(): RunRequestBuilder;
     /**
-     * Removes a selected lead from this automation.
+     * Cancels this lead's open runs for the selected automation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<boolean>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -26,7 +26,7 @@ export interface WithLeadItemRequestBuilder extends BaseRequestBuilder<WithLeadI
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<boolean | undefined>;
     /**
-     * Removes a selected lead from this automation.
+     * Cancels this lead's open runs for the selected automation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

@@ -14,12 +14,12 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuilder> {
     /**
      * Gets an item from the leadping.automations.item.leads.item collection
-     * @param leadId Unique identifier of the item
+     * @param leadId The enrolled lead identifier.
      * @returns {WithLeadItemRequestBuilder}
      */
      byLeadId(leadId: string) : WithLeadItemRequestBuilder;
     /**
-     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<boolean>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -39,7 +39,7 @@ export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuil
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<IdNamePair[] | undefined>;
     /**
-     * Removes all enrolled leads from this automation by cancelling their open runs.
+     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

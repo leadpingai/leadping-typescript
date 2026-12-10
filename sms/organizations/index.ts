@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface OrganizationsRequestBuilder extends BaseRequestBuilder<OrganizationsRequestBuilder> {
     /**
      * Gets an item from the leadping.sms.organizations.item collection
-     * @param organizationId Unique identifier of the item
+     * @param organizationId The organization whose scheduled messages should be cancelled.
      * @returns {WithOrganizationItemRequestBuilder}
      */
      byOrganizationId(organizationId: string) : WithOrganizationItemRequestBuilder;

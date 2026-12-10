@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface WithSourceItemRequestBuilder extends BaseRequestBuilder<WithSourceItemRequestBuilder> {
     /**
-     * Get dashboard metrics for one source in the current organization.
+     * Returns the organization's dashboard metrics filtered to the selected lead source and date range.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<MetricsDashboardResponse>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -20,17 +20,23 @@ export interface WithSourceItemRequestBuilder extends BaseRequestBuilder<WithSou
      */
      get(requestConfiguration?: RequestConfiguration<WithSourceItemRequestBuilderGetQueryParameters> | undefined) : Promise<MetricsDashboardResponse | undefined>;
     /**
-     * Get dashboard metrics for one source in the current organization.
+     * Returns the organization's dashboard metrics filtered to the selected lead source and date range.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<WithSourceItemRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Get dashboard metrics for one source in the current organization.
+ * Returns the organization's dashboard metrics filtered to the selected lead source and date range.
  */
 export interface WithSourceItemRequestBuilderGetQueryParameters {
+    /**
+     * Optional end of the reporting period.
+     */
     endAt?: Date;
+    /**
+     * Optional start of the reporting period.
+     */
     startAt?: Date;
 }
 /**

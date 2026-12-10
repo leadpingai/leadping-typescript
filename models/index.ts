@@ -5045,6 +5045,15 @@ export function createSuppressionEntryResponseFromDiscriminatorValue(parseNode: 
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {SuppressionUpsertResponse}
+ */
+// @ts-ignore
+export function createSuppressionUpsertResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoSuppressionUpsertResponse;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {TagRequest}
  */
 // @ts-ignore
@@ -10925,6 +10934,7 @@ export function deserializeIntoSourceResponse(sourceResponse: Partial<SourceResp
         "id": n => { sourceResponse.id = n.getStringValue(); },
         "isDemo": n => { sourceResponse.isDemo = n.getBooleanValue(); },
         "lastLeadReceivedAt": n => { sourceResponse.lastLeadReceivedAt = n.getDateValue(); },
+        "marketId": n => { sourceResponse.marketId = n.getStringValue(); },
         "modifiedAt": n => { sourceResponse.modifiedAt = n.getDateValue(); },
         "modifiedByUser": n => { sourceResponse.modifiedByUser = n.getObjectValue<SourceResponse_modifiedByUser>(createSourceResponse_modifiedByUserFromDiscriminatorValue); },
         "name": n => { sourceResponse.name = n.getStringValue(); },
@@ -11246,6 +11256,33 @@ export function deserializeIntoSuppressionEntryResponse(suppressionEntryResponse
         "source": n => { suppressionEntryResponse.source = n.getStringValue(); },
         "status": n => { suppressionEntryResponse.status = n.getStringValue(); },
         "suppressedAt": n => { suppressionEntryResponse.suppressedAt = n.getDateValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param SuppressionUpsertResponse The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoSuppressionUpsertResponse(suppressionUpsertResponse: Partial<SuppressionUpsertResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "audit": n => { suppressionUpsertResponse.audit = n.getCollectionOfObjectValues<SuppressionEntryAudit>(createSuppressionEntryAuditFromDiscriminatorValue); },
+        "channel": n => { suppressionUpsertResponse.channel = n.getStringValue(); },
+        "created": n => { suppressionUpsertResponse.created = n.getBooleanValue(); },
+        "id": n => { suppressionUpsertResponse.id = n.getStringValue(); },
+        "isDemo": n => { suppressionUpsertResponse.isDemo = n.getBooleanValue(); },
+        "leadAvatarUrl": n => { suppressionUpsertResponse.leadAvatarUrl = n.getStringValue(); },
+        "leadEmail": n => { suppressionUpsertResponse.leadEmail = n.getStringValue(); },
+        "leadName": n => { suppressionUpsertResponse.leadName = n.getStringValue(); },
+        "normalizedEmail": n => { suppressionUpsertResponse.normalizedEmail = n.getStringValue(); },
+        "normalizedPhoneNumber": n => { suppressionUpsertResponse.normalizedPhoneNumber = n.getStringValue(); },
+        "organizationId": n => { suppressionUpsertResponse.organizationId = n.getStringValue(); },
+        "reason": n => { suppressionUpsertResponse.reason = n.getStringValue(); },
+        "recipientIdentifier": n => { suppressionUpsertResponse.recipientIdentifier = n.getStringValue(); },
+        "releasedAt": n => { suppressionUpsertResponse.releasedAt = n.getDateValue(); },
+        "source": n => { suppressionUpsertResponse.source = n.getStringValue(); },
+        "status": n => { suppressionUpsertResponse.status = n.getStringValue(); },
+        "suppressedAt": n => { suppressionUpsertResponse.suppressedAt = n.getDateValue(); },
     }
 }
 /**
@@ -22576,6 +22613,7 @@ export function serializeSourceResponse(writer: SerializationWriter, sourceRespo
     writer.writeStringValue("id", sourceResponse.id);
     writer.writeBooleanValue("isDemo", sourceResponse.isDemo);
     writer.writeDateValue("lastLeadReceivedAt", sourceResponse.lastLeadReceivedAt);
+    writer.writeStringValue("marketId", sourceResponse.marketId);
     writer.writeDateValue("modifiedAt", sourceResponse.modifiedAt);
     writer.writeObjectValue<SourceResponse_modifiedByUser>("modifiedByUser", sourceResponse.modifiedByUser, serializeSourceResponse_modifiedByUser);
     writer.writeStringValue("name", sourceResponse.name);
@@ -22909,6 +22947,34 @@ export function serializeSuppressionEntryResponse(writer: SerializationWriter, s
     writer.writeStringValue("status", suppressionEntryResponse.status);
     writer.writeDateValue("suppressedAt", suppressionEntryResponse.suppressedAt);
     writer.writeAdditionalData(suppressionEntryResponse.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param SuppressionUpsertResponse The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeSuppressionUpsertResponse(writer: SerializationWriter, suppressionUpsertResponse: Partial<SuppressionUpsertResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!suppressionUpsertResponse || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfObjectValues<SuppressionEntryAudit>("audit", suppressionUpsertResponse.audit, serializeSuppressionEntryAudit);
+    writer.writeStringValue("channel", suppressionUpsertResponse.channel);
+    writer.writeBooleanValue("created", suppressionUpsertResponse.created);
+    writer.writeStringValue("id", suppressionUpsertResponse.id);
+    writer.writeBooleanValue("isDemo", suppressionUpsertResponse.isDemo);
+    writer.writeStringValue("leadAvatarUrl", suppressionUpsertResponse.leadAvatarUrl);
+    writer.writeStringValue("leadEmail", suppressionUpsertResponse.leadEmail);
+    writer.writeStringValue("leadName", suppressionUpsertResponse.leadName);
+    writer.writeStringValue("normalizedEmail", suppressionUpsertResponse.normalizedEmail);
+    writer.writeStringValue("normalizedPhoneNumber", suppressionUpsertResponse.normalizedPhoneNumber);
+    writer.writeStringValue("organizationId", suppressionUpsertResponse.organizationId);
+    writer.writeStringValue("reason", suppressionUpsertResponse.reason);
+    writer.writeStringValue("recipientIdentifier", suppressionUpsertResponse.recipientIdentifier);
+    writer.writeDateValue("releasedAt", suppressionUpsertResponse.releasedAt);
+    writer.writeStringValue("source", suppressionUpsertResponse.source);
+    writer.writeStringValue("status", suppressionUpsertResponse.status);
+    writer.writeDateValue("suppressedAt", suppressionUpsertResponse.suppressedAt);
+    writer.writeAdditionalData(suppressionUpsertResponse.additionalData);
 }
 /**
  * Serializes information the current object
@@ -24216,6 +24282,10 @@ export interface SourceResponse extends AdditionalDataHolder, Parsable {
      */
     lastLeadReceivedAt?: Date | null;
     /**
+     * Destination market for new submissions when attached.
+     */
+    marketId?: string | null;
+    /**
      * UTC timestamp when the resource was last modified, or null when it has not been updated.
      */
     modifiedAt?: Date | null;
@@ -24747,6 +24817,79 @@ export interface SuppressionEntryResponse extends AdditionalDataHolder, Parsable
      * Communication channel affected by the suppression, such as SMS, voice, email, or all channels.
      */
     channel?: string | null;
+    /**
+     * Unique Leadping identifier for the suppression entry.
+     */
+    id?: string | null;
+    /**
+     * Whether this record belongs to demo data.
+     */
+    isDemo?: boolean | null;
+    /**
+     * The associated lead's profile image URL, when available.
+     */
+    leadAvatarUrl?: string | null;
+    /**
+     * The associated lead's email address, used for Gravatar fallback.
+     */
+    leadEmail?: string | null;
+    /**
+     * Display name of the associated lead, when available.
+     */
+    leadName?: string | null;
+    /**
+     * Suppressed email address normalized for matching.
+     */
+    normalizedEmail?: string | null;
+    /**
+     * Suppressed phone number normalized to a consistent format.
+     */
+    normalizedPhoneNumber?: string | null;
+    /**
+     * Identifier of the organization that owns the suppression entry.
+     */
+    organizationId?: string | null;
+    /**
+     * Human-readable reason the recipient was suppressed or subsequently released.
+     */
+    reason?: string | null;
+    /**
+     * Provider or customer identifier used to recognize the suppressed recipient.
+     */
+    recipientIdentifier?: string | null;
+    /**
+     * UTC timestamp when the suppression was released, or null while it remains active.
+     */
+    releasedAt?: Date | null;
+    /**
+     * System or workflow that created the suppression.
+     */
+    source?: string | null;
+    /**
+     * Current lifecycle state, such as active or released.
+     */
+    status?: string | null;
+    /**
+     * UTC timestamp when the suppression became active.
+     */
+    suppressedAt?: Date | null;
+}
+/**
+ * The stored recipient suppression and the outcome of this write.
+ */
+export interface SuppressionUpsertResponse extends AdditionalDataHolder, Parsable {
+    /**
+     * Chronological audit history of suppression and release changes.
+     */
+    audit?: SuppressionEntryAudit[] | null;
+    /**
+     * Communication channel affected by the suppression, such as SMS, voice, email, or all channels.
+     */
+    channel?: string | null;
+    /**
+     * True when this request created the entry. False when a matching entry already existed.
+     */
+    created?: boolean | null;
     /**
      * Unique Leadping identifier for the suppression entry.
      */

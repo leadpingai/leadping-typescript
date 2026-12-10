@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type 
 export interface SourcesRequestBuilder extends BaseRequestBuilder<SourcesRequestBuilder> {
     /**
      * Gets an item from the leadping.analytics.my.sources.item collection
-     * @param sourceId Unique identifier of the item
+     * @param sourceId The lead source to report on.
      * @returns {WithSourceItemRequestBuilder}
      */
      bySourceId(sourceId: string) : WithSourceItemRequestBuilder;

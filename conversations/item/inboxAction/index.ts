@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface InboxActionRequestBuilder extends BaseRequestBuilder<InboxActionRequestBuilder> {
     /**
-     * Assign an inbox action at the observed conversation reply version.
+     * Returns false if the conversation's reply version has changed since the caller read it.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<boolean>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -20,17 +20,23 @@ export interface InboxActionRequestBuilder extends BaseRequestBuilder<InboxActio
      */
      post(requestConfiguration?: RequestConfiguration<InboxActionRequestBuilderPostQueryParameters> | undefined) : Promise<boolean | undefined>;
     /**
-     * Assign an inbox action at the observed conversation reply version.
+     * Returns false if the conversation's reply version has changed since the caller read it.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toPostRequestInformation(requestConfiguration?: RequestConfiguration<InboxActionRequestBuilderPostQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Assign an inbox action at the observed conversation reply version.
+ * Returns false if the conversation's reply version has changed since the caller read it.
  */
 export interface InboxActionRequestBuilderPostQueryParameters {
+    /**
+     * The inbox action to assign.
+     */
     action?: string;
+    /**
+     * The reply version observed when the action was selected.
+     */
     replyVersion?: number;
 }
 /**
