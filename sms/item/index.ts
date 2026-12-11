@@ -4,6 +4,8 @@
 // @ts-ignore
 import { CancelRequestBuilderRequestsMetadata, type CancelRequestBuilder } from './cancel/index.js';
 // @ts-ignore
+import { RewriteRequestBuilderRequestsMetadata, type RewriteRequestBuilder } from './rewrite/index.js';
+// @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata } from '@microsoft/kiota-abstractions';
 
 /**
@@ -14,6 +16,10 @@ export interface WithSmsEventItemRequestBuilder extends BaseRequestBuilder<WithS
      * The cancel property
      */
     get cancel(): CancelRequestBuilder;
+    /**
+     * The rewrite property
+     */
+    get rewrite(): RewriteRequestBuilder;
 }
 /**
  * Uri template for the request builder.
@@ -25,6 +31,9 @@ export const WithSmsEventItemRequestBuilderUriTemplate = "{+baseurl}/sms/{smsEve
 export const WithSmsEventItemRequestBuilderNavigationMetadata: Record<Exclude<keyof WithSmsEventItemRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
     cancel: {
         requestsMetadata: CancelRequestBuilderRequestsMetadata,
+    },
+    rewrite: {
+        requestsMetadata: RewriteRequestBuilderRequestsMetadata,
     },
 };
 /* tslint:enable */

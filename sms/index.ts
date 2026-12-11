@@ -30,7 +30,7 @@ export interface SmsRequestBuilder extends BaseRequestBuilder<SmsRequestBuilder>
     get send(): SendRequestBuilder;
     /**
      * Gets an item from the leadping.sms.item collection
-     * @param smsEventId The SMS event identifier.
+     * @param smsEventId Unique identifier of the item
      * @returns {WithSmsEventItemRequestBuilder}
      */
      bySmsEventId(smsEventId: string) : WithSmsEventItemRequestBuilder;

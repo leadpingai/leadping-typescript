@@ -4,6 +4,8 @@
 // @ts-ignore
 import { ApiKeysRequestBuilderNavigationMetadata, type ApiKeysRequestBuilder } from './apiKeys/index.js';
 // @ts-ignore
+import { OrganizationsItemRequestBuilderNavigationMetadata, type OrganizationsItemRequestBuilder } from './item/index.js';
+// @ts-ignore
 import { MeRequestBuilderNavigationMetadata, MeRequestBuilderRequestsMetadata, type MeRequestBuilder } from './me/index.js';
 // @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata } from '@microsoft/kiota-abstractions';
@@ -20,6 +22,12 @@ export interface OrganizationsRequestBuilder extends BaseRequestBuilder<Organiza
      * The me property
      */
     get me(): MeRequestBuilder;
+    /**
+     * Gets an item from the leadping.organizations.item collection
+     * @param id Unique identifier of the item
+     * @returns {OrganizationsItemRequestBuilder}
+     */
+     byId(id: string) : OrganizationsItemRequestBuilder;
 }
 /**
  * Uri template for the request builder.
@@ -29,6 +37,10 @@ export const OrganizationsRequestBuilderUriTemplate = "{+baseurl}/organizations"
  * Metadata for all the navigation properties in the request builder.
  */
 export const OrganizationsRequestBuilderNavigationMetadata: Record<Exclude<keyof OrganizationsRequestBuilder, KeysToExcludeForNavigationMetadata>, NavigationMetadata> = {
+    byId: {
+        navigationMetadata: OrganizationsItemRequestBuilderNavigationMetadata,
+        pathParametersMappings: ["id"],
+    },
     apiKeys: {
         navigationMetadata: ApiKeysRequestBuilderNavigationMetadata,
     },

@@ -1858,9 +1858,21 @@ export interface CallEventTableRow extends AdditionalDataHolder, Parsable {
      */
     billingStatus?: string | null;
     /**
+     * The callAnalysis property
+     */
+    callAnalysis?: string | null;
+    /**
      * Caller ID phone number presented during the outbound call.
      */
     callerId?: string | null;
+    /**
+     * The callRecordingFileId property
+     */
+    callRecordingFileId?: string | null;
+    /**
+     * The callTranscriptionEnabled property
+     */
+    callTranscriptionEnabled?: boolean | null;
     /**
      * Ordered diagnostic entries recorded while Leadping processed this call.
      */
@@ -1946,6 +1958,18 @@ export interface CallEventTableRow extends AdditionalDataHolder, Parsable {
      */
     toPhoneNumber?: string | null;
     /**
+     * The transcript property
+     */
+    transcript?: string | null;
+    /**
+     * The transcriptTurns property
+     */
+    transcriptTurns?: CallTranscriptTurn[] | null;
+    /**
+     * The transcriptUnavailable property
+     */
+    transcriptUnavailable?: boolean | null;
+    /**
      * User summary connected to this call event table row.
      */
     user?: string | null;
@@ -1980,6 +2004,27 @@ export interface CallRetryRequest extends AdditionalDataHolder, Parsable {
      * When to offer this call again. Clear to remove the retry.
      */
     retryAt?: Date | null;
+}
+/**
+ * A consecutive run of finalized speech from one call audio track.
+ */
+export interface CallTranscriptTurn extends AdditionalDataHolder, Parsable {
+    /**
+     * The id property
+     */
+    id?: string | null;
+    /**
+     * The offset property
+     */
+    offset?: string | null;
+    /**
+     * The speakerNumber property
+     */
+    speakerNumber?: number | null;
+    /**
+     * The text property
+     */
+    text?: string | null;
 }
 /**
  * Defines the input used for change billing plan.
@@ -2916,6 +2961,15 @@ export function createCallEventTableRowFromDiscriminatorValue(parseNode: ParseNo
 // @ts-ignore
 export function createCallRetryRequestFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoCallRetryRequest;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {CallTranscriptTurn}
+ */
+// @ts-ignore
+export function createCallTranscriptTurnFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoCallTranscriptTurn;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -3996,6 +4050,15 @@ export function createOrganizationBillingState_dunningFromDiscriminatorValue(par
 // @ts-ignore
 export function createOrganizationBillingStateFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoOrganizationBillingState;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {OrganizationCallingSettings}
+ */
+// @ts-ignore
+export function createOrganizationCallingSettingsFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoOrganizationCallingSettings;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -5229,6 +5292,15 @@ export function createTransactionTableRow_organizationFromDiscriminatorValue(par
 // @ts-ignore
 export function createTransactionTableRowFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoTransactionTableRow;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {UpdateCallingSettingsRequest}
+ */
+// @ts-ignore
+export function createUpdateCallingSettingsRequestFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoUpdateCallingSettingsRequest;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -7147,7 +7219,10 @@ export function deserializeIntoCallEventTableRow(callEventTableRow: Partial<Call
         "billableAmount": n => { callEventTableRow.billableAmount = n.getNumberValue(); },
         "billableSeconds": n => { callEventTableRow.billableSeconds = n.getNumberValue(); },
         "billingStatus": n => { callEventTableRow.billingStatus = n.getStringValue(); },
+        "callAnalysis": n => { callEventTableRow.callAnalysis = n.getStringValue(); },
         "callerId": n => { callEventTableRow.callerId = n.getStringValue(); },
+        "callRecordingFileId": n => { callEventTableRow.callRecordingFileId = n.getStringValue(); },
+        "callTranscriptionEnabled": n => { callEventTableRow.callTranscriptionEnabled = n.getBooleanValue(); },
         "consoleEntries": n => { callEventTableRow.consoleEntries = n.getCollectionOfObjectValues<CommunicationConsoleEntry>(createCommunicationConsoleEntryFromDiscriminatorValue); },
         "conversationId": n => { callEventTableRow.conversationId = n.getStringValue(); },
         "createdAt": n => { callEventTableRow.createdAt = n.getDateValue(); },
@@ -7169,6 +7244,9 @@ export function deserializeIntoCallEventTableRow(callEventTableRow: Partial<Call
         "status": n => { callEventTableRow.status = n.getEnumValue<CallEventTableRow_status>(CallEventTableRow_statusObject); },
         "statusReason": n => { callEventTableRow.statusReason = n.getStringValue(); },
         "toPhoneNumber": n => { callEventTableRow.toPhoneNumber = n.getStringValue(); },
+        "transcript": n => { callEventTableRow.transcript = n.getStringValue(); },
+        "transcriptTurns": n => { callEventTableRow.transcriptTurns = n.getCollectionOfObjectValues<CallTranscriptTurn>(createCallTranscriptTurnFromDiscriminatorValue); },
+        "transcriptUnavailable": n => { callEventTableRow.transcriptUnavailable = n.getBooleanValue(); },
         "user": n => { callEventTableRow.user = n.getStringValue(); },
         "userEmail": n => { callEventTableRow.userEmail = n.getStringValue(); },
         "userId": n => { callEventTableRow.userId = n.getStringValue(); },
@@ -7186,6 +7264,20 @@ export function deserializeIntoCallRetryRequest(callRetryRequest: Partial<CallRe
     return {
         "expectedRetryAt": n => { callRetryRequest.expectedRetryAt = n.getDateValue(); },
         "retryAt": n => { callRetryRequest.retryAt = n.getDateValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param CallTranscriptTurn The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoCallTranscriptTurn(callTranscriptTurn: Partial<CallTranscriptTurn> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "id": n => { callTranscriptTurn.id = n.getStringValue(); },
+        "offset": n => { callTranscriptTurn.offset = n.getStringValue(); },
+        "speakerNumber": n => { callTranscriptTurn.speakerNumber = n.getNumberValue(); },
+        "text": n => { callTranscriptTurn.text = n.getStringValue(); },
     }
 }
 /**
@@ -7842,6 +7934,7 @@ export function deserializeIntoEventTableRow(eventTableRow: Partial<EventTableRo
         "billableAmount": n => { eventTableRow.billableAmount = n.getNumberValue(); },
         "billingStatus": n => { eventTableRow.billingStatus = n.getStringValue(); },
         "blockedAt": n => { eventTableRow.blockedAt = n.getDateValue(); },
+        "callRecordingFileId": n => { eventTableRow.callRecordingFileId = n.getStringValue(); },
         "campaignId": n => { eventTableRow.campaignId = n.getStringValue(); },
         "canceledAt": n => { eventTableRow.canceledAt = n.getDateValue(); },
         "cancelReason": n => { eventTableRow.cancelReason = n.getStringValue(); },
@@ -9283,6 +9376,19 @@ export function deserializeIntoOrganizationBillingState_dunning(organizationBill
 }
 /**
  * The deserialization information for the current model
+ * @param OrganizationCallingSettings The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoOrganizationCallingSettings(organizationCallingSettings: Partial<OrganizationCallingSettings> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "aiSummarization": n => { organizationCallingSettings.aiSummarization = n.getBooleanValue(); },
+        "callRecording": n => { organizationCallingSettings.callRecording = n.getBooleanValue(); },
+        "callTranscription": n => { organizationCallingSettings.callTranscription = n.getBooleanValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param OrganizationCompliancePolicy The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -9547,6 +9653,7 @@ export function deserializeIntoOrganizationResponse(organizationResponse: Partia
         "billingState": n => { organizationResponse.billingState = n.getObjectValue<OrganizationResponse_billingState>(createOrganizationResponse_billingStateFromDiscriminatorValue); },
         "billingTaxId": n => { organizationResponse.billingTaxId = n.getStringValue(); },
         "calledLeadStatusId": n => { organizationResponse.calledLeadStatusId = n.getStringValue(); },
+        "callingSettings": n => { organizationResponse.callingSettings = n.getObjectValue<OrganizationCallingSettings>(createOrganizationCallingSettingsFromDiscriminatorValue); },
         "compliancePolicy": n => { organizationResponse.compliancePolicy = n.getObjectValue<OrganizationResponse_compliancePolicy>(createOrganizationResponse_compliancePolicyFromDiscriminatorValue); },
         "createdAt": n => { organizationResponse.createdAt = n.getDateValue(); },
         "description": n => { organizationResponse.description = n.getStringValue(); },
@@ -11637,6 +11744,19 @@ export function deserializeIntoTransactionTableRow_organization(transactionTable
 }
 /**
  * The deserialization information for the current model
+ * @param UpdateCallingSettingsRequest The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoUpdateCallingSettingsRequest(updateCallingSettingsRequest: Partial<UpdateCallingSettingsRequest> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "aiSummarization": n => { updateCallingSettingsRequest.aiSummarization = n.getBooleanValue(); },
+        "callRecording": n => { updateCallingSettingsRequest.callRecording = n.getBooleanValue(); },
+        "callTranscription": n => { updateCallingSettingsRequest.callTranscription = n.getBooleanValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param UsageCounterLine The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -11864,6 +11984,7 @@ export function deserializeIntoUserNotificationPreferences(userNotificationPrefe
         "quietHoursQueueEnabled": n => { userNotificationPreferences.quietHoursQueueEnabled = n.getBooleanValue(); },
         "quietHoursStart": n => { userNotificationPreferences.quietHoursStart = n.getTimeOnlyValue(); },
         "quietHoursTimeZoneId": n => { userNotificationPreferences.quietHoursTimeZoneId = n.getStringValue(); },
+        "showLiveCaptions": n => { userNotificationPreferences.showLiveCaptions = n.getBooleanValue(); },
         "smsConsentCertificate": n => { userNotificationPreferences.smsConsentCertificate = n.getObjectValue<UserNotificationPreferences_smsConsentCertificate>(createUserNotificationPreferences_smsConsentCertificateFromDiscriminatorValue); },
         "smsConsentOptedIn": n => { userNotificationPreferences.smsConsentOptedIn = n.getBooleanValue(); },
         "smsConsentUpdatedAt": n => { userNotificationPreferences.smsConsentUpdatedAt = n.getDateValue(); },
@@ -12304,6 +12425,10 @@ export interface EventTableRow extends AdditionalDataHolder, Parsable {
      * UTC timestamp when Leadping blocked this communication.
      */
     blockedAt?: Date | null;
+    /**
+     * Archived conversation audio available through the protected files endpoint.
+     */
+    callRecordingFileId?: string | null;
     /**
      * Messaging campaign identifier associated with this event timeline table row.
      */
@@ -15028,6 +15153,23 @@ export interface OrganizationBillingState_dunning extends OrganizationDunningInf
 }
 export type OrganizationBillingState_pendingBillingPlan = (typeof OrganizationBillingState_pendingBillingPlanObject)[keyof typeof OrganizationBillingState_pendingBillingPlanObject];
 /**
+ * Organization preferences for call processing.
+ */
+export interface OrganizationCallingSettings extends AdditionalDataHolder, Parsable {
+    /**
+     * Generating AI summaries of completed calls.
+     */
+    aiSummarization?: boolean | null;
+    /**
+     * Recording calls for playback.
+     */
+    callRecording?: boolean | null;
+    /**
+     * Transcribing calls live and retaining the transcript after hangup.
+     */
+    callTranscription?: boolean | null;
+}
+/**
  * Describes organization compliance policy data used in Leadping API requests and responses.
  */
 export interface OrganizationCompliancePolicy extends AdditionalDataHolder, Parsable {
@@ -15602,6 +15744,10 @@ export interface OrganizationResponse extends AdditionalDataHolder, Parsable {
      * Destination status for outbound call attempts. Null uses the built-in Called status.
      */
     calledLeadStatusId?: string | null;
+    /**
+     * Organization preferences for call processing.
+     */
+    callingSettings?: OrganizationCallingSettings | null;
     /**
      * Describes organization compliance policy data used in Leadping API requests and responses.
      */
@@ -18739,7 +18885,10 @@ export function serializeCallEventTableRow(writer: SerializationWriter, callEven
     writer.writeNumberValue("billableAmount", callEventTableRow.billableAmount);
     writer.writeNumberValue("billableSeconds", callEventTableRow.billableSeconds);
     writer.writeStringValue("billingStatus", callEventTableRow.billingStatus);
+    writer.writeStringValue("callAnalysis", callEventTableRow.callAnalysis);
     writer.writeStringValue("callerId", callEventTableRow.callerId);
+    writer.writeStringValue("callRecordingFileId", callEventTableRow.callRecordingFileId);
+    writer.writeBooleanValue("callTranscriptionEnabled", callEventTableRow.callTranscriptionEnabled);
     writer.writeCollectionOfObjectValues<CommunicationConsoleEntry>("consoleEntries", callEventTableRow.consoleEntries, serializeCommunicationConsoleEntry);
     writer.writeStringValue("conversationId", callEventTableRow.conversationId);
     writer.writeDateValue("createdAt", callEventTableRow.createdAt);
@@ -18761,6 +18910,9 @@ export function serializeCallEventTableRow(writer: SerializationWriter, callEven
     writer.writeEnumValue<CallEventTableRow_status>("status", callEventTableRow.status);
     writer.writeStringValue("statusReason", callEventTableRow.statusReason);
     writer.writeStringValue("toPhoneNumber", callEventTableRow.toPhoneNumber);
+    writer.writeStringValue("transcript", callEventTableRow.transcript);
+    writer.writeCollectionOfObjectValues<CallTranscriptTurn>("transcriptTurns", callEventTableRow.transcriptTurns, serializeCallTranscriptTurn);
+    writer.writeBooleanValue("transcriptUnavailable", callEventTableRow.transcriptUnavailable);
     writer.writeStringValue("user", callEventTableRow.user);
     writer.writeStringValue("userEmail", callEventTableRow.userEmail);
     writer.writeStringValue("userId", callEventTableRow.userId);
@@ -18780,6 +18932,21 @@ export function serializeCallRetryRequest(writer: SerializationWriter, callRetry
     writer.writeDateValue("expectedRetryAt", callRetryRequest.expectedRetryAt);
     writer.writeDateValue("retryAt", callRetryRequest.retryAt);
     writer.writeAdditionalData(callRetryRequest.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param CallTranscriptTurn The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeCallTranscriptTurn(writer: SerializationWriter, callTranscriptTurn: Partial<CallTranscriptTurn> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!callTranscriptTurn || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", callTranscriptTurn.id);
+    writer.writeStringValue("offset", callTranscriptTurn.offset);
+    writer.writeNumberValue("speakerNumber", callTranscriptTurn.speakerNumber);
+    writer.writeStringValue("text", callTranscriptTurn.text);
+    writer.writeAdditionalData(callTranscriptTurn.additionalData);
 }
 /**
  * Serializes information the current object
@@ -19464,6 +19631,7 @@ export function serializeEventTableRow(writer: SerializationWriter, eventTableRo
     writer.writeNumberValue("billableAmount", eventTableRow.billableAmount);
     writer.writeStringValue("billingStatus", eventTableRow.billingStatus);
     writer.writeDateValue("blockedAt", eventTableRow.blockedAt);
+    writer.writeStringValue("callRecordingFileId", eventTableRow.callRecordingFileId);
     writer.writeStringValue("campaignId", eventTableRow.campaignId);
     writer.writeDateValue("canceledAt", eventTableRow.canceledAt);
     writer.writeStringValue("cancelReason", eventTableRow.cancelReason);
@@ -20961,6 +21129,20 @@ export function serializeOrganizationBillingState_dunning(writer: SerializationW
 /**
  * Serializes information the current object
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param OrganizationCallingSettings The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeOrganizationCallingSettings(writer: SerializationWriter, organizationCallingSettings: Partial<OrganizationCallingSettings> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!organizationCallingSettings || isSerializingDerivedType) { return; }
+    writer.writeBooleanValue("aiSummarization", organizationCallingSettings.aiSummarization);
+    writer.writeBooleanValue("callRecording", organizationCallingSettings.callRecording);
+    writer.writeBooleanValue("callTranscription", organizationCallingSettings.callTranscription);
+    writer.writeAdditionalData(organizationCallingSettings.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param OrganizationCompliancePolicy The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
@@ -21236,6 +21418,7 @@ export function serializeOrganizationResponse(writer: SerializationWriter, organ
     writer.writeObjectValue<OrganizationResponse_billingState>("billingState", organizationResponse.billingState, serializeOrganizationResponse_billingState);
     writer.writeStringValue("billingTaxId", organizationResponse.billingTaxId);
     writer.writeStringValue("calledLeadStatusId", organizationResponse.calledLeadStatusId);
+    writer.writeObjectValue<OrganizationCallingSettings>("callingSettings", organizationResponse.callingSettings, serializeOrganizationCallingSettings);
     writer.writeObjectValue<OrganizationResponse_compliancePolicy>("compliancePolicy", organizationResponse.compliancePolicy, serializeOrganizationResponse_compliancePolicy);
     writer.writeDateValue("createdAt", organizationResponse.createdAt);
     writer.writeStringValue("description", organizationResponse.description);
@@ -23411,6 +23594,20 @@ export function serializeTransactionTableRow_organization(writer: SerializationW
 /**
  * Serializes information the current object
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param UpdateCallingSettingsRequest The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeUpdateCallingSettingsRequest(writer: SerializationWriter, updateCallingSettingsRequest: Partial<UpdateCallingSettingsRequest> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!updateCallingSettingsRequest || isSerializingDerivedType) { return; }
+    writer.writeBooleanValue("aiSummarization", updateCallingSettingsRequest.aiSummarization);
+    writer.writeBooleanValue("callRecording", updateCallingSettingsRequest.callRecording);
+    writer.writeBooleanValue("callTranscription", updateCallingSettingsRequest.callTranscription);
+    writer.writeAdditionalData(updateCallingSettingsRequest.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param UsageCounterLine The instance to serialize from.
  * @param writer Serialization writer to use to serialize this model
  */
@@ -23647,6 +23844,7 @@ export function serializeUserNotificationPreferences(writer: SerializationWriter
     writer.writeBooleanValue("quietHoursQueueEnabled", userNotificationPreferences.quietHoursQueueEnabled);
     writer.writeTimeOnlyValue("quietHoursStart", userNotificationPreferences.quietHoursStart);
     writer.writeStringValue("quietHoursTimeZoneId", userNotificationPreferences.quietHoursTimeZoneId);
+    writer.writeBooleanValue("showLiveCaptions", userNotificationPreferences.showLiveCaptions);
     writer.writeObjectValue<UserNotificationPreferences_smsConsentCertificate>("smsConsentCertificate", userNotificationPreferences.smsConsentCertificate, serializeUserNotificationPreferences_smsConsentCertificate);
     writer.writeBooleanValue("smsConsentOptedIn", userNotificationPreferences.smsConsentOptedIn);
     writer.writeDateValue("smsConsentUpdatedAt", userNotificationPreferences.smsConsentUpdatedAt);
@@ -25657,6 +25855,23 @@ export interface TransactionTableRow_lead extends IdNamePair, Parsable {
 export interface TransactionTableRow_organization extends IdNamePair, Parsable {
 }
 export type TransactionType = (typeof TransactionTypeObject)[keyof typeof TransactionTypeObject];
+/**
+ * Updates the supplied calling preferences and preserves omitted values.
+ */
+export interface UpdateCallingSettingsRequest extends AdditionalDataHolder, Parsable {
+    /**
+     * Generating AI summaries of completed calls.
+     */
+    aiSummarization?: boolean | null;
+    /**
+     * Recording calls for playback.
+     */
+    callRecording?: boolean | null;
+    /**
+     * Transcribing calls live and retaining the transcript after hangup.
+     */
+    callTranscription?: boolean | null;
+}
 export type UsageChannel = (typeof UsageChannelObject)[keyof typeof UsageChannelObject];
 /**
  * Describes one named usage total displayed in organization billing and activity summaries.
@@ -26117,6 +26332,10 @@ export interface UserNotificationPreferences extends AdditionalDataHolder, Parsa
      */
     quietHoursTimeZoneId?: string | null;
     /**
+     * Show live captions by default when this user views a transcribed call.
+     */
+    showLiveCaptions?: boolean | null;
+    /**
      * Describes Leadping Consent certificate data used in Leadping API requests and responses.
      */
     smsConsentCertificate?: UserNotificationPreferences_smsConsentCertificate | null;
@@ -26491,6 +26710,9 @@ export const BillableUnitObject = {
     Mms_message: "mms_message",
     Email_message: "email_message",
     Voice_minute: "voice_minute",
+    Call_analysis: "call_analysis",
+    Call_recording_minute: "call_recording_minute",
+    Call_transcription_minute: "call_transcription_minute",
     Call_attempt: "call_attempt",
     Phone_number_month: "phone_number_month",
     Warmup_sms_segment: "warmup_sms_segment",
@@ -27534,6 +27756,9 @@ export const TransactionResponse_billableUnitObject = {
     Mms_message: "mms_message",
     Email_message: "email_message",
     Voice_minute: "voice_minute",
+    Call_analysis: "call_analysis",
+    Call_recording_minute: "call_recording_minute",
+    Call_transcription_minute: "call_transcription_minute",
     Call_attempt: "call_attempt",
     Phone_number_month: "phone_number_month",
     Warmup_sms_segment: "warmup_sms_segment",
@@ -27587,6 +27812,9 @@ export const TransactionTableRow_billableUnitObject = {
     Mms_message: "mms_message",
     Email_message: "email_message",
     Voice_minute: "voice_minute",
+    Call_analysis: "call_analysis",
+    Call_recording_minute: "call_recording_minute",
+    Call_transcription_minute: "call_transcription_minute",
     Call_attempt: "call_attempt",
     Phone_number_month: "phone_number_month",
     Warmup_sms_segment: "warmup_sms_segment",
