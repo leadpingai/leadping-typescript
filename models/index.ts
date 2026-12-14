@@ -7929,6 +7929,7 @@ export function deserializeIntoEventTableRow(eventTableRow: Partial<EventTableRo
         "actorLeadId": n => { eventTableRow.actorLeadId = n.getStringValue(); },
         "actorUserId": n => { eventTableRow.actorUserId = n.getStringValue(); },
         "automationName": n => { eventTableRow.automationName = n.getStringValue(); },
+        "automationOutcome": n => { eventTableRow.automationOutcome = n.getStringValue(); },
         "automationRunId": n => { eventTableRow.automationRunId = n.getStringValue(); },
         "automationTextFailure": n => { eventTableRow.automationTextFailure = n.getStringValue(); },
         "billableAmount": n => { eventTableRow.billableAmount = n.getNumberValue(); },
@@ -7957,6 +7958,7 @@ export function deserializeIntoEventTableRow(eventTableRow: Partial<EventTableRo
         "isAutomated": n => { eventTableRow.isAutomated = n.getBooleanValue(); },
         "isBudgetDelayed": n => { eventTableRow.isBudgetDelayed = n.getBooleanValue(); },
         "isDemo": n => { eventTableRow.isDemo = n.getBooleanValue(); },
+        "isDuplicateSubmission": n => { eventTableRow.isDuplicateSubmission = n.getBooleanValue(); },
         "leadId": n => { eventTableRow.leadId = n.getStringValue(); },
         "media": n => { eventTableRow.media = n.getCollectionOfObjectValues<MessageMediaAttachment>(createMessageMediaAttachmentFromDiscriminatorValue); },
         "nextRetryAt": n => { eventTableRow.nextRetryAt = n.getDateValue(); },
@@ -12406,6 +12408,10 @@ export interface EventTableRow extends AdditionalDataHolder, Parsable {
      */
     automationName?: string | null;
     /**
+     * Customer-visible outcome of the associated automation run.
+     */
+    automationOutcome?: string | null;
+    /**
      * Automation run ID opened from this automation event.
      */
     automationRunId?: string | null;
@@ -12517,6 +12523,10 @@ export interface EventTableRow extends AdditionalDataHolder, Parsable {
      * Whether this record belongs to demo data.
      */
     isDemo?: boolean | null;
+    /**
+     * Whether another submission matched this existing lead.
+     */
+    isDuplicateSubmission?: boolean | null;
     /**
      * Lead ID associated with this timeline event.
      */
@@ -12926,7 +12936,7 @@ export interface LeadContact extends AdditionalDataHolder, Parsable {
      */
     streetAddress?: LeadContact_streetAddress | null;
     /**
-     * IANA or Windows time zone identifier used for local scheduling and reporting.
+     * IANA time zone identifier used for local scheduling and reporting.
      */
     timeZoneId?: string | null;
 }
@@ -17150,7 +17160,7 @@ export interface PhoneNumberLocation extends AdditionalDataHolder, Parsable {
      */
     state?: string | null;
     /**
-     * IANA or Windows time zone identifier used for local scheduling and reporting.
+     * IANA time zone identifier used for local scheduling and reporting.
      */
     timeZoneId?: string | null;
     /**
@@ -19626,6 +19636,7 @@ export function serializeEventTableRow(writer: SerializationWriter, eventTableRo
     writer.writeStringValue("actorLeadId", eventTableRow.actorLeadId);
     writer.writeStringValue("actorUserId", eventTableRow.actorUserId);
     writer.writeStringValue("automationName", eventTableRow.automationName);
+    writer.writeStringValue("automationOutcome", eventTableRow.automationOutcome);
     writer.writeStringValue("automationRunId", eventTableRow.automationRunId);
     writer.writeStringValue("automationTextFailure", eventTableRow.automationTextFailure);
     writer.writeNumberValue("billableAmount", eventTableRow.billableAmount);
@@ -19654,6 +19665,7 @@ export function serializeEventTableRow(writer: SerializationWriter, eventTableRo
     writer.writeBooleanValue("isAutomated", eventTableRow.isAutomated);
     writer.writeBooleanValue("isBudgetDelayed", eventTableRow.isBudgetDelayed);
     writer.writeBooleanValue("isDemo", eventTableRow.isDemo);
+    writer.writeBooleanValue("isDuplicateSubmission", eventTableRow.isDuplicateSubmission);
     writer.writeStringValue("leadId", eventTableRow.leadId);
     writer.writeCollectionOfObjectValues<MessageMediaAttachment>("media", eventTableRow.media, serializeMessageMediaAttachment);
     writer.writeDateValue("nextRetryAt", eventTableRow.nextRetryAt);
@@ -27378,6 +27390,11 @@ export const OutboundDeliverySourceObject = {
  * Defines durable outbound delivery request statuses.
  */
 export const OutboundDeliveryStatusObject = {
+    Delayed: "delayed",
+    Delivered: "delivered",
+    Bounced: "bounced",
+    Suppressed: "suppressed",
+    Complained: "complained",
     Pending: "pending",
     Scheduled: "scheduled",
     Reserved: "reserved",
