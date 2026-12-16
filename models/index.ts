@@ -8856,6 +8856,7 @@ export function deserializeIntoLeadResponse(leadResponse: Partial<LeadResponse> 
         "archiveReason": n => { leadResponse.archiveReason = n.getNumberValue(); },
         "assignedTo": n => { leadResponse.assignedTo = n.getObjectValue<LeadResponse_assignedTo>(createLeadResponse_assignedToFromDiscriminatorValue); },
         "assignedToUserId": n => { leadResponse.assignedToUserId = n.getStringValue(); },
+        "automationNames": n => { leadResponse.automationNames = n.getCollectionOfPrimitiveValues<string>("string"); },
         "company": n => { leadResponse.company = n.getObjectValue<LeadResponse_company>(createLeadResponse_companyFromDiscriminatorValue); },
         "contact": n => { leadResponse.contact = n.getObjectValue<LeadContact>(createLeadContactFromDiscriminatorValue); },
         "contactPreferences": n => { leadResponse.contactPreferences = n.getObjectValue<LeadResponse_contactPreferences>(createLeadResponse_contactPreferencesFromDiscriminatorValue); },
@@ -8865,6 +8866,7 @@ export function deserializeIntoLeadResponse(leadResponse: Partial<LeadResponse> 
         "deletedAt": n => { leadResponse.deletedAt = n.getDateValue(); },
         "deletedByUserId": n => { leadResponse.deletedByUserId = n.getStringValue(); },
         "enabled": n => { leadResponse.enabled = n.getBooleanValue(); },
+        "hasFileAttestation": n => { leadResponse.hasFileAttestation = n.getBooleanValue(); },
         "hasSourceSmsConsent": n => { leadResponse.hasSourceSmsConsent = n.getBooleanValue(); },
         "id": n => { leadResponse.id = n.getStringValue(); },
         "inquiry": n => { leadResponse.inquiry = n.getObjectValue<LeadResponse_inquiry>(createLeadResponse_inquiryFromDiscriminatorValue); },
@@ -9160,6 +9162,7 @@ export function deserializeIntoLeadTableRow(leadTableRow: Partial<LeadTableRow> 
         "archiveReason": n => { leadTableRow.archiveReason = n.getNumberValue(); },
         "assignedTo": n => { leadTableRow.assignedTo = n.getObjectValue<LeadTableRow_assignedTo>(createLeadTableRow_assignedToFromDiscriminatorValue); },
         "assignedToUserId": n => { leadTableRow.assignedToUserId = n.getStringValue(); },
+        "automationNames": n => { leadTableRow.automationNames = n.getCollectionOfPrimitiveValues<string>("string"); },
         "avatarUrl": n => { leadTableRow.avatarUrl = n.getStringValue(); },
         "createdAt": n => { leadTableRow.createdAt = n.getDateValue(); },
         "currentLeadStatus": n => { leadTableRow.currentLeadStatus = n.getObjectValue<LeadTableRow_currentLeadStatus>(createLeadTableRow_currentLeadStatusFromDiscriminatorValue); },
@@ -13971,6 +13974,10 @@ export interface LeadResponse extends AdditionalDataHolder, Parsable {
      */
     assignedToUserId?: string | null;
     /**
+     * Names of the distinct automations in which this lead is currently enrolled.
+     */
+    automationNames?: string[] | null;
+    /**
      * Business information for the company represented by a lead contact.
      */
     company?: LeadResponse_company | null;
@@ -14006,6 +14013,10 @@ export interface LeadResponse extends AdditionalDataHolder, Parsable {
      * Whether the lead is enabled.
      */
     enabled?: boolean | null;
+    /**
+     * Whether the uploader attested to automated quote texts for this phone.
+     */
+    hasFileAttestation?: boolean | null;
     /**
      * Whether the source provides consent for manual quote calls and manual or automated quote texts to this recipient.
      */
@@ -14563,6 +14574,10 @@ export interface LeadTableRow extends AdditionalDataHolder, Parsable {
      * Leadping user currently responsible for this lead, or null when unassigned.
      */
     assignedToUserId?: string | null;
+    /**
+     * Names of the automations in which this lead is currently enrolled.
+     */
+    automationNames?: string[] | null;
     /**
      * Optional profile image URL explicitly associated with the lead.
      */
@@ -20694,6 +20709,7 @@ export function serializeLeadResponse(writer: SerializationWriter, leadResponse:
     writer.writeNumberValue("archiveReason", leadResponse.archiveReason);
     writer.writeObjectValue<LeadResponse_assignedTo>("assignedTo", leadResponse.assignedTo, serializeLeadResponse_assignedTo);
     writer.writeStringValue("assignedToUserId", leadResponse.assignedToUserId);
+    writer.writeCollectionOfPrimitiveValues<string>("automationNames", leadResponse.automationNames);
     writer.writeObjectValue<LeadResponse_company>("company", leadResponse.company, serializeLeadResponse_company);
     writer.writeObjectValue<LeadContact>("contact", leadResponse.contact, serializeLeadContact);
     writer.writeObjectValue<LeadResponse_contactPreferences>("contactPreferences", leadResponse.contactPreferences, serializeLeadResponse_contactPreferences);
@@ -20703,6 +20719,7 @@ export function serializeLeadResponse(writer: SerializationWriter, leadResponse:
     writer.writeDateValue("deletedAt", leadResponse.deletedAt);
     writer.writeStringValue("deletedByUserId", leadResponse.deletedByUserId);
     writer.writeBooleanValue("enabled", leadResponse.enabled);
+    writer.writeBooleanValue("hasFileAttestation", leadResponse.hasFileAttestation);
     writer.writeBooleanValue("hasSourceSmsConsent", leadResponse.hasSourceSmsConsent);
     writer.writeStringValue("id", leadResponse.id);
     writer.writeObjectValue<LeadResponse_inquiry>("inquiry", leadResponse.inquiry, serializeLeadResponse_inquiry);
@@ -21006,6 +21023,7 @@ export function serializeLeadTableRow(writer: SerializationWriter, leadTableRow:
     writer.writeNumberValue("archiveReason", leadTableRow.archiveReason);
     writer.writeObjectValue<LeadTableRow_assignedTo>("assignedTo", leadTableRow.assignedTo, serializeLeadTableRow_assignedTo);
     writer.writeStringValue("assignedToUserId", leadTableRow.assignedToUserId);
+    writer.writeCollectionOfPrimitiveValues<string>("automationNames", leadTableRow.automationNames);
     writer.writeStringValue("avatarUrl", leadTableRow.avatarUrl);
     writer.writeDateValue("createdAt", leadTableRow.createdAt);
     writer.writeObjectValue<LeadTableRow_currentLeadStatus>("currentLeadStatus", leadTableRow.currentLeadStatus, serializeLeadTableRow_currentLeadStatus);
@@ -27150,6 +27168,7 @@ export const CallEventTableRow_statusObject = {
  */
 export const ConsentVerificationStatusObject = {
     Verified: "Verified",
+    SourceAttested: "SourceAttested",
     Unverified: "Unverified",
     Quarantined: "Quarantined",
 } as const;
