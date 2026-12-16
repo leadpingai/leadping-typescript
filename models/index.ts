@@ -8871,6 +8871,7 @@ export function deserializeIntoLeadResponse(leadResponse: Partial<LeadResponse> 
         "deletedAt": n => { leadResponse.deletedAt = n.getDateValue(); },
         "deletedByUserId": n => { leadResponse.deletedByUserId = n.getStringValue(); },
         "enabled": n => { leadResponse.enabled = n.getBooleanValue(); },
+        "hasAdminSourceConsent": n => { leadResponse.hasAdminSourceConsent = n.getBooleanValue(); },
         "hasFileAttestation": n => { leadResponse.hasFileAttestation = n.getBooleanValue(); },
         "hasSourceSmsConsent": n => { leadResponse.hasSourceSmsConsent = n.getBooleanValue(); },
         "id": n => { leadResponse.id = n.getStringValue(); },
@@ -14018,6 +14019,10 @@ export interface LeadResponse extends AdditionalDataHolder, Parsable {
      * Whether the lead is enabled.
      */
     enabled?: boolean | null;
+    /**
+     * Whether a platform admin approved source consent specifically for this lead and phone.
+     */
+    hasAdminSourceConsent?: boolean | null;
     /**
      * Whether the uploader attested to automated quote texts for this phone.
      */
@@ -20725,6 +20730,7 @@ export function serializeLeadResponse(writer: SerializationWriter, leadResponse:
     writer.writeDateValue("deletedAt", leadResponse.deletedAt);
     writer.writeStringValue("deletedByUserId", leadResponse.deletedByUserId);
     writer.writeBooleanValue("enabled", leadResponse.enabled);
+    writer.writeBooleanValue("hasAdminSourceConsent", leadResponse.hasAdminSourceConsent);
     writer.writeBooleanValue("hasFileAttestation", leadResponse.hasFileAttestation);
     writer.writeBooleanValue("hasSourceSmsConsent", leadResponse.hasSourceSmsConsent);
     writer.writeStringValue("id", leadResponse.id);
@@ -27174,6 +27180,7 @@ export const CallEventTableRow_statusObject = {
  */
 export const ConsentVerificationStatusObject = {
     Verified: "Verified",
+    SourceConsent: "Source consent",
     SourceAttested: "SourceAttested",
     Unverified: "Unverified",
     Quarantined: "Quarantined",
