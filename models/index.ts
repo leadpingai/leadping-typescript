@@ -100,6 +100,10 @@ export interface AdminDemoPreferences extends AdditionalDataHolder, Parsable {
      * Whether platform admin controls appear when viewing an organization.
      */
     showOrganizationAdminControls?: boolean | null;
+    /**
+     * Whether financial metrics appear on the platform overview.
+     */
+    showOverviewFinancials?: boolean | null;
 }
 /**
  * Compares a metric with the preceding period and reports its absolute and percentage change.
@@ -6433,6 +6437,7 @@ export function deserializeIntoAdminDemoPreferences(adminDemoPreferences: Partia
         "showDemoData": n => { adminDemoPreferences.showDemoData = n.getBooleanValue(); },
         "showDemoMarkers": n => { adminDemoPreferences.showDemoMarkers = n.getBooleanValue(); },
         "showOrganizationAdminControls": n => { adminDemoPreferences.showOrganizationAdminControls = n.getBooleanValue(); },
+        "showOverviewFinancials": n => { adminDemoPreferences.showOverviewFinancials = n.getBooleanValue(); },
     }
 }
 /**
@@ -18176,6 +18181,7 @@ export function serializeAdminDemoPreferences(writer: SerializationWriter, admin
     writer.writeBooleanValue("showDemoData", adminDemoPreferences.showDemoData);
     writer.writeBooleanValue("showDemoMarkers", adminDemoPreferences.showDemoMarkers);
     writer.writeBooleanValue("showOrganizationAdminControls", adminDemoPreferences.showOrganizationAdminControls);
+    writer.writeBooleanValue("showOverviewFinancials", adminDemoPreferences.showOverviewFinancials);
     writer.writeAdditionalData(adminDemoPreferences.additionalData);
 }
 /**
