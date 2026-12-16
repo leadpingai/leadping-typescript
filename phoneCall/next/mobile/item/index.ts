@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface WithRequestItemRequestBuilder extends BaseRequestBuilder<WithRequestItemRequestBuilder> {
     /**
-     * Applies the supplied inbox filters and uses the mobile dialing flow.
+     * Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<PhoneCallResponse>}
@@ -24,7 +24,7 @@ export interface WithRequestItemRequestBuilder extends BaseRequestBuilder<WithRe
      */
      post(body: RequestDataOptions, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<PhoneCallResponse | undefined>;
     /**
-     * Applies the supplied inbox filters and uses the mobile dialing flow.
+     * Applies the supplied inbox filters to select the next eligible conversation and starts the mobile dialing flow.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

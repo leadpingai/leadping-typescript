@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface CloneRequestBuilder extends BaseRequestBuilder<CloneRequestBuilder> {
     /**
-     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * Create a disabled copy of an automation in the same organization. Use the Location header to review the copy before enabling it.
      * @param body Supplies the name of the new, disabled copy of an automation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<AutomationResponse>}
@@ -25,7 +25,7 @@ export interface CloneRequestBuilder extends BaseRequestBuilder<CloneRequestBuil
      */
      post(body: CloneAutomationRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<AutomationResponse | undefined>;
     /**
-     * The Location header identifies the new workflow. Enable it separately when it is ready to run.
+     * Create a disabled copy of an automation in the same organization. Use the Location header to review the copy before enabling it.
      * @param body Supplies the name of the new, disabled copy of an automation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

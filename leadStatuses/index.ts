@@ -30,7 +30,7 @@ export interface LeadStatusesRequestBuilder extends BaseRequestBuilder<LeadStatu
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<LeadStatusResponse[] | undefined>;
     /**
-     * Creates a reusable lead status for the current organization to categorize, organize, and track leads consistently throughout its sales and follow-up workflow.
+     * Create a reusable lead status for your organization so team members can categorize leads and track their progress through follow-up.
      * @param body Defines the editable values used to create or update a lead status.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<LeadStatusResponse>}
@@ -50,7 +50,7 @@ export interface LeadStatusesRequestBuilder extends BaseRequestBuilder<LeadStatu
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Creates a reusable lead status for the current organization to categorize, organize, and track leads consistently throughout its sales and follow-up workflow.
+     * Create a reusable lead status for your organization so team members can categorize leads and track their progress through follow-up.
      * @param body Defines the editable values used to create or update a lead status.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

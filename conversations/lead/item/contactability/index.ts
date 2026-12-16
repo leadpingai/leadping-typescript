@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface ContactabilityRequestBuilder extends BaseRequestBuilder<ContactabilityRequestBuilder> {
     /**
-     * Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+     * Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<LeadContactabilityResponse>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,7 +23,7 @@ export interface ContactabilityRequestBuilder extends BaseRequestBuilder<Contact
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<LeadContactabilityResponse | undefined>;
     /**
-     * Evaluates current contact hours, suppression, and consent rules for the lead without initiating contact.
+     * Check whether you can manually call or text a lead under current contact hours, suppression and consent rules without contacting the lead.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

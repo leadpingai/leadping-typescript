@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface DownloadRequestBuilder extends BaseRequestBuilder<DownloadRequestBuilder> {
     /**
-     * Validates an export download token and redirects to the generated file when the current-user report is ready.
+     * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<UserDataExportDownloadResponse>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -24,14 +24,14 @@ export interface DownloadRequestBuilder extends BaseRequestBuilder<DownloadReque
      */
      get(requestConfiguration?: RequestConfiguration<DownloadRequestBuilderGetQueryParameters> | undefined) : Promise<UserDataExportDownloadResponse | undefined>;
     /**
-     * Validates an export download token and redirects to the generated file when the current-user report is ready.
+     * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<DownloadRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Validates an export download token and redirects to the generated file when the current-user report is ready.
+ * Use the download token to retrieve your data export. Leadping validates the token and redirects you to the file when the report is ready.
  */
 export interface DownloadRequestBuilderGetQueryParameters {
     /**

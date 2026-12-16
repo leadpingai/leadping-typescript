@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface PreviewRequestBuilder extends BaseRequestBuilder<PreviewRequestBuilder> {
     /**
-     * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+     * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
      * @param body Defines the fields clients can send when working with automation preview.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<AutomationPreviewResponse>}
@@ -25,7 +25,7 @@ export interface PreviewRequestBuilder extends BaseRequestBuilder<PreviewRequest
      */
      post(body: AutomationPreviewRequest, requestConfiguration?: RequestConfiguration<PreviewRequestBuilderPostQueryParameters> | undefined) : Promise<AutomationPreviewResponse | undefined>;
     /**
-     * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+     * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
      * @param body Defines the fields clients can send when working with automation preview.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
@@ -33,7 +33,7 @@ export interface PreviewRequestBuilder extends BaseRequestBuilder<PreviewRequest
      toPostRequestInformation(body: AutomationPreviewRequest, requestConfiguration?: RequestConfiguration<PreviewRequestBuilderPostQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Preview matched automation steps and messages for a sample lead without creating follow-up events, or use validate_only to check the automation configuration.
+ * Preview matching steps and messages for a sample lead without creating follow-up events, or use validate_only to check the configuration.
  */
 export interface PreviewRequestBuilderPostQueryParameters {
     /**

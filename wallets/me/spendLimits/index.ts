@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface SpendLimitsRequestBuilder extends BaseRequestBuilder<SpendLimitsRequestBuilder> {
     /**
-     * Returns organization and channel budgets and usage in the current UTC periods.
+     * Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<SpendLimitsResponse>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -36,7 +36,7 @@ export interface SpendLimitsRequestBuilder extends BaseRequestBuilder<SpendLimit
      */
      put(body: SpendLimitsRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<SpendLimitsResponse | undefined>;
     /**
-     * Returns organization and channel budgets and usage in the current UTC periods.
+     * Returns spending limits and current usage for the organization and each channel, measured over the applicable UTC periods.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

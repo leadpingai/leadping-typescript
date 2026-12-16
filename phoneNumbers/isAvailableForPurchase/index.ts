@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface IsAvailableForPurchaseRequestBuilder extends BaseRequestBuilder<IsAvailableForPurchaseRequestBuilder> {
     /**
-     * Checks whether a phone number can be purchased for the current organization before creating or assigning it.
+     * Check whether the current organization can purchase a specific phone number before you try to add it to the organization.
      * @param body Defines the phone number and capability requirements Leadping should verify before purchase or assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<PhoneNumberAvailabilityResponse>}
@@ -25,7 +25,7 @@ export interface IsAvailableForPurchaseRequestBuilder extends BaseRequestBuilder
      */
      post(body: PhoneNumberAvailabilityRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<PhoneNumberAvailabilityResponse | undefined>;
     /**
-     * Checks whether a phone number can be purchased for the current organization before creating or assigning it.
+     * Check whether the current organization can purchase a specific phone number before you try to add it to the organization.
      * @param body Defines the phone number and capability requirements Leadping should verify before purchase or assignment.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

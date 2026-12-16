@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface RewriteRequestBuilder extends BaseRequestBuilder<RewriteRequestBuilder> {
     /**
-     * Draft a revision of a carrier-filtered outbound message.
+     * Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<string>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -20,7 +20,7 @@ export interface RewriteRequestBuilder extends BaseRequestBuilder<RewriteRequest
      */
      post(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<string | undefined>;
     /**
-     * Draft a revision of a carrier-filtered outbound message.
+     * Get a suggested rewrite of an outbound SMS that the carrier filtered. Review and edit the draft before sending a new message.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

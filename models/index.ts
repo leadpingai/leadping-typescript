@@ -265,6 +265,10 @@ export interface AppointmentInterval extends AdditionalDataHolder, Parsable {
      */
     endAt?: Date | null;
     /**
+     * The external property
+     */
+    external?: boolean | null;
+    /**
      * Timestamp for start on the appointment interval.
      */
     startAt?: Date | null;
@@ -297,6 +301,10 @@ export interface AppointmentRequest extends AdditionalDataHolder, Parsable {
      * Notes.
      */
     notes?: string | null;
+    /**
+     * Confirms a manual booking despite an external calendar conflict.
+     */
+    overrideGoogleBusy?: boolean | null;
     /**
      * Timestamp for start on the appointment.
      */
@@ -728,6 +736,27 @@ export interface AutomationMetricsDay extends AdditionalDataHolder, Parsable {
      * Total seconds.
      */
     totalSeconds?: number | null;
+}
+/**
+ * Distinct leads reached by one automation in each period.
+ */
+export interface AutomationMetricsRow extends AdditionalDataHolder, Parsable {
+    /**
+     * The automationId property
+     */
+    automationId?: string | null;
+    /**
+     * Name for the lead metrics row.
+     */
+    name?: string | null;
+    /**
+     * Current outcomes for non-deleted, non-demo leads created in the selected period.
+     */
+    outcomes?: CustomerLeadOutcomes | null;
+    /**
+     * Current outcomes for non-deleted, non-demo leads created in the selected period.
+     */
+    previousOutcomes?: CustomerLeadOutcomes | null;
 }
 /**
  * Result schema for the Leadping API automation preview action result returned by lookup and validation endpoints.
@@ -1649,7 +1678,7 @@ export type BillableUnit = (typeof BillableUnitObject)[keyof typeof BillableUnit
 export type BillingPaymentMethodType = (typeof BillingPaymentMethodTypeObject)[keyof typeof BillingPaymentMethodTypeObject];
 export type BillingPlan = (typeof BillingPlanObject)[keyof typeof BillingPlanObject];
 /**
- * Represents a blog article response.
+ * Published article content, author, publication dates and search metadata.
  */
 export interface BlogArticleResponse extends AdditionalDataHolder, Parsable {
     /**
@@ -1815,6 +1844,52 @@ export interface BrowserCallApproval extends AdditionalDataHolder, Parsable {
      * Maximum permitted duration of the call, in seconds.
      */
     maximumDurationSeconds?: number | null;
+}
+/**
+ * A Google calendar available to the user and whether it accepts new appointments.
+ */
+export interface CalendarChoice extends AdditionalDataHolder, Parsable {
+    /**
+     * The id property
+     */
+    id?: string | null;
+    /**
+     * The name property
+     */
+    name?: string | null;
+    /**
+     * The writable property
+     */
+    writable?: boolean | null;
+}
+/**
+ * Google Calendar connection status, appointment destination and calendars checked for scheduling conflicts.
+ */
+export interface CalendarSettings extends AdditionalDataHolder, Parsable {
+    /**
+     * The calendars property
+     */
+    calendars?: CalendarChoice[] | null;
+    /**
+     * The check property
+     */
+    check?: string[] | null;
+    /**
+     * The configured property
+     */
+    configured?: boolean | null;
+    /**
+     * The connected property
+     */
+    connected?: boolean | null;
+    /**
+     * The destination property
+     */
+    destination?: string | null;
+    /**
+     * The needsAttention property
+     */
+    needsAttention?: boolean | null;
 }
 /**
  * Describes a restriction on starting a call, including the calendar reset when applicable.
@@ -2027,7 +2102,7 @@ export interface CallTranscriptTurn extends AdditionalDataHolder, Parsable {
     text?: string | null;
 }
 /**
- * Defines the input used for change billing plan.
+ * Identifies the billing plan to apply to the organization.
  */
 export interface ChangeBillingPlanRequest extends AdditionalDataHolder, Parsable {
     /**
@@ -2128,7 +2203,7 @@ export interface CommunicationPerformancePoint extends AdditionalDataHolder, Par
     textedLeads?: number | null;
 }
 /**
- * Defines the input used for compliance update.
+ * Compliance settings to apply and the source of the update.
  */
 export interface ComplianceUpdateRequest extends AdditionalDataHolder, Parsable {
     /**
@@ -2668,6 +2743,15 @@ export function createAutomationMetricsDayFromDiscriminatorValue(parseNode: Pars
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {AutomationMetricsRow}
+ */
+// @ts-ignore
+export function createAutomationMetricsRowFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoAutomationMetricsRow;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {AutomationPreviewActionResult}
  */
 // @ts-ignore
@@ -2934,6 +3018,24 @@ export function createBlogSocialPostFromDiscriminatorValue(parseNode: ParseNode 
 // @ts-ignore
 export function createBrowserCallApprovalFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoBrowserCallApproval;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {CalendarChoice}
+ */
+// @ts-ignore
+export function createCalendarChoiceFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoCalendarChoice;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {CalendarSettings}
+ */
+// @ts-ignore
+export function createCalendarSettingsFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoCalendarSettings;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -3935,7 +4037,7 @@ export function createMobileDevicePreferencesFromDiscriminatorValue(parseNode: P
     return deserializeIntoMobileDevicePreferences;
 }
 /**
- * Defines the input used for create note.
+ * Text to record when adding a note to a conversation.
  */
 export interface CreateNoteRequest extends AdditionalDataHolder, Parsable {
     /**
@@ -3960,6 +4062,15 @@ export function createNotificationResponseFromDiscriminatorValue(parseNode: Pars
 // @ts-ignore
 export function createNotificationTableRowFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
     return deserializeIntoNotificationTableRow;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {OAuthAuthorizationResponse}
+ */
+// @ts-ignore
+export function createOAuthAuthorizationResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoOAuthAuthorizationResponse;
 }
 /**
  * Creates a new instance of the appropriate class based on discriminator value
@@ -5620,6 +5731,10 @@ export interface CustomerAnalyticsResponse extends AdditionalDataHolder, Parsabl
      */
     automationHealth?: CustomerAutomationHealth | null;
     /**
+     * Lead cohorts grouped by automation run during each intake period.
+     */
+    automationMetrics?: AutomationMetricsRow[] | null;
+    /**
      * Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
      */
     communicationUsage?: CustomerCommunicationUsage | null;
@@ -5651,6 +5766,10 @@ export interface CustomerAnalyticsResponse extends AdditionalDataHolder, Parsabl
      * Period totals and daily or weekly communication trends.
      */
     performance?: CommunicationPerformance | null;
+    /**
+     * Current outcomes for non-deleted, non-demo leads created in the selected period.
+     */
+    previousOutcomes?: CustomerLeadOutcomes | null;
     /**
      * Defines the inclusive reporting window and comparison window used to calculate Leadping analytics.
      */
@@ -6024,13 +6143,37 @@ export interface CustomerFailingAutomation extends AdditionalDataHolder, Parsabl
  */
 export interface CustomerLeadOutcomes extends AdditionalDataHolder, Parsable {
     /**
+     * All bookings, including repeat appointments.
+     */
+    appointmentsBooked?: number | null;
+    /**
+     * Distinct leads with at least one booking.
+     */
+    bookedLeads?: number | null;
+    /**
+     * Cancelled appointments.
+     */
+    cancelledAppointments?: number | null;
+    /**
+     * Appointments explicitly marked complete.
+     */
+    completedAppointments?: number | null;
+    /**
      * Distinct leads with a prospect reply or answered call since creation, through generation time.
      */
     contactedLeads?: number | null;
     /**
+     * Leads with a booking at or after first contact.
+     */
+    contactedThenBookedLeads?: number | null;
+    /**
      * Leads whose current status category is Converted.
      */
     convertedLeads?: number | null;
+    /**
+     * Median minutes from intake to first booking among booked leads.
+     */
+    medianBookingMinutes?: number | null;
     /**
      * Median time to the first manual SMS send attempt or placed outbound call, among attempted leads only.
      */
@@ -6039,6 +6182,14 @@ export interface CustomerLeadOutcomes extends AdditionalDataHolder, Parsable {
      * Enabled, unarchived open or qualified leads with an overdue incomplete follow-up, or neither a manual attempt nor contact.
      */
     needsFollowUpLeads?: number | null;
+    /**
+     * Appointments explicitly marked as no-shows.
+     */
+    noShowAppointments?: number | null;
+    /**
+     * Leads currently marked qualified.
+     */
+    qualifiedLeads?: number | null;
     /**
      * Number of non-deleted, non-demo leads created in the selected period.
      */
@@ -6393,6 +6544,7 @@ export function deserializeIntoAppointmentActivity(appointmentActivity: Partial<
 export function deserializeIntoAppointmentInterval(appointmentInterval: Partial<AppointmentInterval> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "endAt": n => { appointmentInterval.endAt = n.getDateValue(); },
+        "external": n => { appointmentInterval.external = n.getBooleanValue(); },
         "startAt": n => { appointmentInterval.startAt = n.getDateValue(); },
     }
 }
@@ -6410,6 +6562,7 @@ export function deserializeIntoAppointmentRequest(appointmentRequest: Partial<Ap
         "expectedRevision": n => { appointmentRequest.expectedRevision = n.getNumberValue(); },
         "leadId": n => { appointmentRequest.leadId = n.getStringValue(); },
         "notes": n => { appointmentRequest.notes = n.getStringValue(); },
+        "overrideGoogleBusy": n => { appointmentRequest.overrideGoogleBusy = n.getBooleanValue(); },
         "startAt": n => { appointmentRequest.startAt = n.getDateValue(); },
         "timeZoneId": n => { appointmentRequest.timeZoneId = n.getStringValue(); },
         "title": n => { appointmentRequest.title = n.getStringValue(); },
@@ -6650,6 +6803,20 @@ export function deserializeIntoAutomationMetricsDay(automationMetricsDay: Partia
         "measuredRuns": n => { automationMetricsDay.measuredRuns = n.getNumberValue(); },
         "runs": n => { automationMetricsDay.runs = n.getNumberValue(); },
         "totalSeconds": n => { automationMetricsDay.totalSeconds = n.getNumberValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param AutomationMetricsRow The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoAutomationMetricsRow(automationMetricsRow: Partial<AutomationMetricsRow> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "automationId": n => { automationMetricsRow.automationId = n.getStringValue(); },
+        "name": n => { automationMetricsRow.name = n.getStringValue(); },
+        "outcomes": n => { automationMetricsRow.outcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
+        "previousOutcomes": n => { automationMetricsRow.previousOutcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
     }
 }
 /**
@@ -7195,6 +7362,35 @@ export function deserializeIntoBrowserCallApproval(browserCallApproval: Partial<
 }
 /**
  * The deserialization information for the current model
+ * @param CalendarChoice The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoCalendarChoice(calendarChoice: Partial<CalendarChoice> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "id": n => { calendarChoice.id = n.getStringValue(); },
+        "name": n => { calendarChoice.name = n.getStringValue(); },
+        "writable": n => { calendarChoice.writable = n.getBooleanValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param CalendarSettings The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoCalendarSettings(calendarSettings: Partial<CalendarSettings> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "calendars": n => { calendarSettings.calendars = n.getCollectionOfObjectValues<CalendarChoice>(createCalendarChoiceFromDiscriminatorValue); },
+        "check": n => { calendarSettings.check = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "configured": n => { calendarSettings.configured = n.getBooleanValue(); },
+        "connected": n => { calendarSettings.connected = n.getBooleanValue(); },
+        "destination": n => { calendarSettings.destination = n.getStringValue(); },
+        "needsAttention": n => { calendarSettings.needsAttention = n.getBooleanValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
  * @param CallBudgetResponse The instance to deserialize into.
  * @returns {Record<string, (node: ParseNode) => void>}
  */
@@ -7565,6 +7761,7 @@ export function deserializeIntoCustomerAnalyticsResponse(customerAnalyticsRespon
     return {
         "activationHealth": n => { customerAnalyticsResponse.activationHealth = n.getObjectValue<CustomerActivationHealth>(createCustomerActivationHealthFromDiscriminatorValue); },
         "automationHealth": n => { customerAnalyticsResponse.automationHealth = n.getObjectValue<CustomerAutomationHealth>(createCustomerAutomationHealthFromDiscriminatorValue); },
+        "automationMetrics": n => { customerAnalyticsResponse.automationMetrics = n.getCollectionOfObjectValues<AutomationMetricsRow>(createAutomationMetricsRowFromDiscriminatorValue); },
         "communicationUsage": n => { customerAnalyticsResponse.communicationUsage = n.getObjectValue<CustomerCommunicationUsage>(createCustomerCommunicationUsageFromDiscriminatorValue); },
         "generatedAt": n => { customerAnalyticsResponse.generatedAt = n.getDateValue(); },
         "includesDemoData": n => { customerAnalyticsResponse.includesDemoData = n.getBooleanValue(); },
@@ -7573,6 +7770,7 @@ export function deserializeIntoCustomerAnalyticsResponse(customerAnalyticsRespon
         "leadTrend": n => { customerAnalyticsResponse.leadTrend = n.getObjectValue<CustomerLeadTrend>(createCustomerLeadTrendFromDiscriminatorValue); },
         "needsAttention": n => { customerAnalyticsResponse.needsAttention = n.getCollectionOfObjectValues<CustomerNeedsAttentionItem>(createCustomerNeedsAttentionItemFromDiscriminatorValue); },
         "performance": n => { customerAnalyticsResponse.performance = n.getObjectValue<CommunicationPerformance>(createCommunicationPerformanceFromDiscriminatorValue); },
+        "previousOutcomes": n => { customerAnalyticsResponse.previousOutcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
         "range": n => { customerAnalyticsResponse.range = n.getObjectValue<AnalyticsDateRange>(createAnalyticsDateRangeFromDiscriminatorValue); },
         "responseMetrics": n => { customerAnalyticsResponse.responseMetrics = n.getObjectValue<CustomerResponseMetrics>(createCustomerResponseMetricsFromDiscriminatorValue); },
         "sourceMetrics": n => { customerAnalyticsResponse.sourceMetrics = n.getCollectionOfObjectValues<SourceMetricsRow>(createSourceMetricsRowFromDiscriminatorValue); },
@@ -7737,10 +7935,18 @@ export function deserializeIntoCustomerFailingAutomation(customerFailingAutomati
 // @ts-ignore
 export function deserializeIntoCustomerLeadOutcomes(customerLeadOutcomes: Partial<CustomerLeadOutcomes> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
+        "appointmentsBooked": n => { customerLeadOutcomes.appointmentsBooked = n.getNumberValue(); },
+        "bookedLeads": n => { customerLeadOutcomes.bookedLeads = n.getNumberValue(); },
+        "cancelledAppointments": n => { customerLeadOutcomes.cancelledAppointments = n.getNumberValue(); },
+        "completedAppointments": n => { customerLeadOutcomes.completedAppointments = n.getNumberValue(); },
         "contactedLeads": n => { customerLeadOutcomes.contactedLeads = n.getNumberValue(); },
+        "contactedThenBookedLeads": n => { customerLeadOutcomes.contactedThenBookedLeads = n.getNumberValue(); },
         "convertedLeads": n => { customerLeadOutcomes.convertedLeads = n.getNumberValue(); },
+        "medianBookingMinutes": n => { customerLeadOutcomes.medianBookingMinutes = n.getNumberValue(); },
         "medianFirstAttemptMinutes": n => { customerLeadOutcomes.medianFirstAttemptMinutes = n.getNumberValue(); },
         "needsFollowUpLeads": n => { customerLeadOutcomes.needsFollowUpLeads = n.getNumberValue(); },
+        "noShowAppointments": n => { customerLeadOutcomes.noShowAppointments = n.getNumberValue(); },
+        "qualifiedLeads": n => { customerLeadOutcomes.qualifiedLeads = n.getNumberValue(); },
         "totalLeads": n => { customerLeadOutcomes.totalLeads = n.getNumberValue(); },
     }
 }
@@ -8852,9 +9058,11 @@ export function deserializeIntoLeadStatusChangeRequest(leadStatusChangeRequest: 
         "expectedCurrentStatusId": n => { leadStatusChangeRequest.expectedCurrentStatusId = n.getStringValue(); },
         "expectedRevision": n => { leadStatusChangeRequest.expectedRevision = n.getNumberValue(); },
         "followUpStatus": n => { leadStatusChangeRequest.followUpStatus = n.getStringValue(); },
+        "fyc": n => { leadStatusChangeRequest.fyc = n.getNumberValue(); },
         "leadStatusId": n => { leadStatusChangeRequest.leadStatusId = n.getStringValue(); },
         "notes": n => { leadStatusChangeRequest.notes = n.getStringValue(); },
         "outcome": n => { leadStatusChangeRequest.outcome = n.getStringValue(); },
+        "premium": n => { leadStatusChangeRequest.premium = n.getNumberValue(); },
         "reason": n => { leadStatusChangeRequest.reason = n.getStringValue(); },
         "taskDueAt": n => { leadStatusChangeRequest.taskDueAt = n.getDateValue(); },
         "type": n => { leadStatusChangeRequest.type = n.getStringValue(); },
@@ -9115,10 +9323,12 @@ export function deserializeIntoMessageTemplateRequest(messageTemplateRequest: Pa
 export function deserializeIntoMetricsDashboardResponse(metricsDashboardResponse: Partial<MetricsDashboardResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "automationHealth": n => { metricsDashboardResponse.automationHealth = n.getObjectValue<CustomerAutomationHealth>(createCustomerAutomationHealthFromDiscriminatorValue); },
+        "automationMetrics": n => { metricsDashboardResponse.automationMetrics = n.getCollectionOfObjectValues<AutomationMetricsRow>(createAutomationMetricsRowFromDiscriminatorValue); },
         "communicationUsage": n => { metricsDashboardResponse.communicationUsage = n.getObjectValue<CustomerCommunicationUsage>(createCustomerCommunicationUsageFromDiscriminatorValue); },
         "includesDemoData": n => { metricsDashboardResponse.includesDemoData = n.getBooleanValue(); },
         "leadOutcomes": n => { metricsDashboardResponse.leadOutcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
         "leadTrend": n => { metricsDashboardResponse.leadTrend = n.getObjectValue<CustomerLeadTrend>(createCustomerLeadTrendFromDiscriminatorValue); },
+        "previousOutcomes": n => { metricsDashboardResponse.previousOutcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
         "sourceName": n => { metricsDashboardResponse.sourceName = n.getStringValue(); },
     }
 }
@@ -9188,6 +9398,17 @@ export function deserializeIntoNotificationTableRow(notificationTableRow: Partia
         "relatedEntityId": n => { notificationTableRow.relatedEntityId = n.getStringValue(); },
         "relatedEntityType": n => { notificationTableRow.relatedEntityType = n.getStringValue(); },
         "type": n => { notificationTableRow.type = n.getEnumValue<NotificationType>(NotificationTypeObject); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param OAuthAuthorizationResponse The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoOAuthAuthorizationResponse(oAuthAuthorizationResponse: Partial<OAuthAuthorizationResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "authorizationUrl": n => { oAuthAuthorizationResponse.authorizationUrl = n.getStringValue(); },
     }
 }
 /**
@@ -11080,6 +11301,7 @@ export function deserializeIntoSourceMetricsRow(sourceMetricsRow: Partial<Source
         "leads": n => { sourceMetricsRow.leads = n.getNumberValue(); },
         "name": n => { sourceMetricsRow.name = n.getStringValue(); },
         "outcomes": n => { sourceMetricsRow.outcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
+        "previousOutcomes": n => { sourceMetricsRow.previousOutcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
         "sourceId": n => { sourceMetricsRow.sourceId = n.getStringValue(); },
     }
 }
@@ -11199,6 +11421,7 @@ export function deserializeIntoSourceTableRow(sourceTableRow: Partial<SourceTabl
         "apiKeyTotalUses": n => { sourceTableRow.apiKeyTotalUses = n.getNumberValue(); },
         "automaticConsentValidation": n => { sourceTableRow.automaticConsentValidation = n.getBooleanValue(); },
         "automaticPhoneLookup": n => { sourceTableRow.automaticPhoneLookup = n.getBooleanValue(); },
+        "canImportLeads": n => { sourceTableRow.canImportLeads = n.getBooleanValue(); },
         "complianceApproved": n => { sourceTableRow.complianceApproved = n.getBooleanValue(); },
         "costPerLead": n => { sourceTableRow.costPerLead = n.getNumberValue(); },
         "createdAt": n => { sourceTableRow.createdAt = n.getDateValue(); },
@@ -11210,6 +11433,7 @@ export function deserializeIntoSourceTableRow(sourceTableRow: Partial<SourceTabl
         "firstLeadReceivedAt": n => { sourceTableRow.firstLeadReceivedAt = n.getDateValue(); },
         "id": n => { sourceTableRow.id = n.getStringValue(); },
         "isDemo": n => { sourceTableRow.isDemo = n.getBooleanValue(); },
+        "isFileUploadSource": n => { sourceTableRow.isFileUploadSource = n.getBooleanValue(); },
         "lastLeadReceivedAt": n => { sourceTableRow.lastLeadReceivedAt = n.getDateValue(); },
         "modifiedAt": n => { sourceTableRow.modifiedAt = n.getDateValue(); },
         "modifiedByUser": n => { sourceTableRow.modifiedByUser = n.getObjectValue<SourceTableRow_modifiedByUser>(createSourceTableRow_modifiedByUserFromDiscriminatorValue); },
@@ -11945,6 +12169,7 @@ export function deserializeIntoUserMetricsRow(userMetricsRow: Partial<UserMetric
         "name": n => { userMetricsRow.name = n.getStringValue(); },
         "outcomes": n => { userMetricsRow.outcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
         "performance": n => { userMetricsRow.performance = n.getObjectValue<CommunicationPerformance>(createCommunicationPerformanceFromDiscriminatorValue); },
+        "previousOutcomes": n => { userMetricsRow.previousOutcomes = n.getObjectValue<CustomerLeadOutcomes>(createCustomerLeadOutcomesFromDiscriminatorValue); },
         "userId": n => { userMetricsRow.userId = n.getStringValue(); },
     }
 }
@@ -12879,7 +13104,7 @@ export interface LeadCallbackWindow extends AdditionalDataHolder, Parsable {
     start?: TimeOnly | null;
 }
 /**
- * Business represented by a lead contact.
+ * Business information for the company represented by a lead contact.
  */
 export interface LeadCompany extends AdditionalDataHolder, Parsable {
     /**
@@ -13037,7 +13262,7 @@ export interface LeadFollowUpUpdateRequest extends AdditionalDataHolder, Parsabl
     expectedStatusId?: string | null;
 }
 /**
- * The service or purchase requested by a lead.
+ * Details of the service or purchase requested by a lead.
  */
 export interface LeadInquiry extends AdditionalDataHolder, Parsable {
     /**
@@ -13103,7 +13328,7 @@ export interface LeadIntakeRequest extends AdditionalDataHolder, Parsable {
      */
     city?: string | null;
     /**
-     * Business represented by a lead contact.
+     * Business information for the company represented by a lead contact.
      */
     company?: LeadIntakeRequest_company | null;
     /**
@@ -13163,7 +13388,7 @@ export interface LeadIntakeRequest extends AdditionalDataHolder, Parsable {
      */
     idempotencyKey?: string | null;
     /**
-     * The service or purchase requested by a lead.
+     * Details of the service or purchase requested by a lead.
      */
     inquiry?: LeadIntakeRequest_inquiry | null;
     /**
@@ -13272,7 +13497,7 @@ export interface LeadIntakeRequest extends AdditionalDataHolder, Parsable {
     zip?: string | null;
 }
 /**
- * Business represented by a lead contact.
+ * Business information for the company represented by a lead contact.
  */
 export interface LeadIntakeRequest_company extends LeadCompany, Parsable {
 }
@@ -13288,7 +13513,7 @@ export interface LeadIntakeRequest_contactPreferences extends LeadContactPrefere
 export interface LeadIntakeRequest_customFields extends AdditionalDataHolder, Parsable {
 }
 /**
- * The service or purchase requested by a lead.
+ * Details of the service or purchase requested by a lead.
  */
 export interface LeadIntakeRequest_inquiry extends LeadInquiry, Parsable {
 }
@@ -13639,7 +13864,7 @@ export type LeadQualification_maritalStatus = (typeof LeadQualification_maritalS
  */
 export interface LeadRequest extends AdditionalDataHolder, Parsable {
     /**
-     * Business represented by a lead contact.
+     * Business information for the company represented by a lead contact.
      */
     company?: LeadRequest_company | null;
     /**
@@ -13663,7 +13888,7 @@ export interface LeadRequest extends AdditionalDataHolder, Parsable {
      */
     id?: string | null;
     /**
-     * The service or purchase requested by a lead.
+     * Details of the service or purchase requested by a lead.
      */
     inquiry?: LeadRequest_inquiry | null;
     /**
@@ -13688,7 +13913,7 @@ export interface LeadRequest extends AdditionalDataHolder, Parsable {
     tagNames?: string[] | null;
 }
 /**
- * Business represented by a lead contact.
+ * Business information for the company represented by a lead contact.
  */
 export interface LeadRequest_company extends LeadCompany, Parsable {
 }
@@ -13703,7 +13928,7 @@ export interface LeadRequest_contactPreferences extends LeadContactPreferences, 
 export interface LeadRequest_customFields extends AdditionalDataHolder, Parsable {
 }
 /**
- * The service or purchase requested by a lead.
+ * Details of the service or purchase requested by a lead.
  */
 export interface LeadRequest_inquiry extends LeadInquiry, Parsable {
 }
@@ -13718,7 +13943,7 @@ export interface LeadRequest_profile extends LeadProfile, Parsable {
 export interface LeadRequest_serviceAddress extends Parsable, StreetAddress {
 }
 /**
- * Describes lead data returned by Leadping.
+ * Lead contact details, source attribution and current workflow status.
  */
 export interface LeadResponse extends AdditionalDataHolder, Parsable {
     /**
@@ -13746,7 +13971,7 @@ export interface LeadResponse extends AdditionalDataHolder, Parsable {
      */
     assignedToUserId?: string | null;
     /**
-     * Business represented by a lead contact.
+     * Business information for the company represented by a lead contact.
      */
     company?: LeadResponse_company | null;
     /**
@@ -13790,7 +14015,7 @@ export interface LeadResponse extends AdditionalDataHolder, Parsable {
      */
     id?: string | null;
     /**
-     * The service or purchase requested by a lead.
+     * Details of the service or purchase requested by a lead.
      */
     inquiry?: LeadResponse_inquiry | null;
     /**
@@ -13848,7 +14073,7 @@ export interface LeadResponse extends AdditionalDataHolder, Parsable {
 export interface LeadResponse_assignedTo extends IdNamePair, Parsable {
 }
 /**
- * Business represented by a lead contact.
+ * Business information for the company represented by a lead contact.
  */
 export interface LeadResponse_company extends LeadCompany, Parsable {
 }
@@ -13868,7 +14093,7 @@ export interface LeadResponse_currentLeadStatus extends CurrentLeadStatusSummary
 export interface LeadResponse_customFields extends AdditionalDataHolder, Parsable {
 }
 /**
- * The service or purchase requested by a lead.
+ * Details of the service or purchase requested by a lead.
  */
 export interface LeadResponse_inquiry extends LeadInquiry, Parsable {
 }
@@ -14067,6 +14292,10 @@ export interface LeadStatusChangeRequest extends AdditionalDataHolder, Parsable 
      */
     followUpStatus?: string | null;
     /**
+     * Optional first-year commission in USD for the sale.
+     */
+    fyc?: number | null;
+    /**
      * Configured organization status ID, independent of its display name and history entry ID.
      */
     leadStatusId?: string | null;
@@ -14078,6 +14307,10 @@ export interface LeadStatusChangeRequest extends AdditionalDataHolder, Parsable 
      * Result of the interaction or workflow step that caused the status change.
      */
     outcome?: string | null;
+    /**
+     * USD premium required when marking the lead Sold.
+     */
+    premium?: number | null;
     /**
      * The reason this lead status change was changed.
      */
@@ -14476,7 +14709,7 @@ export interface ManualDialRequest extends AdditionalDataHolder, Parsable {
     phoneNumber?: string | null;
 }
 /**
- * Media attached to an SMS/MMS conversation event.
+ * Media file attached to a message in an SMS or MMS conversation.
  */
 export interface MessageMediaAttachment extends AdditionalDataHolder, Parsable {
     /**
@@ -14584,6 +14817,10 @@ export interface MetricsDashboardResponse extends AdditionalDataHolder, Parsable
      */
     automationHealth?: CustomerAutomationHealth | null;
     /**
+     * Lead cohorts grouped by automation run during each intake period.
+     */
+    automationMetrics?: AutomationMetricsRow[] | null;
+    /**
      * Aggregates an organization's SMS, MMS, and calling activity, delivery outcomes, and billable usage over time.
      */
     communicationUsage?: CustomerCommunicationUsage | null;
@@ -14599,6 +14836,10 @@ export interface MetricsDashboardResponse extends AdditionalDataHolder, Parsable
      * Measures lead creation, qualification, and conversion activity within one reporting time bucket.
      */
     leadTrend?: CustomerLeadTrend | null;
+    /**
+     * Current outcomes for non-deleted, non-demo leads created in the selected period.
+     */
+    previousOutcomes?: CustomerLeadOutcomes | null;
     /**
      * Name of the source when the report covers a single source.
      */
@@ -14773,6 +15014,15 @@ export interface NotificationTableRow extends AdditionalDataHolder, Parsable {
     type?: NotificationType | null;
 }
 export type NotificationType = (typeof NotificationTypeObject)[keyof typeof NotificationTypeObject];
+/**
+ * Provides the provider authorization URL and state needed to continue a secure OAuth connection flow from Leadping.
+ */
+export interface OAuthAuthorizationResponse extends AdditionalDataHolder, Parsable {
+    /**
+     * OAuth authorization URL that the user should open to connect the integration.
+     */
+    authorizationUrl?: string | null;
+}
 /**
  * Defines one field and direction used to order an API query result set.
  */
@@ -14988,7 +15238,7 @@ export interface OrganizationApiKeyIssueResponse extends AdditionalDataHolder, P
     secret?: string | null;
 }
 /**
- * A page of safe organization API-key previews.
+ * A page of organization API key previews that omit secret key material.
  */
 export interface OrganizationApiKeyListResponse extends AdditionalDataHolder, Parsable {
     /**
@@ -15163,7 +15413,7 @@ export interface OrganizationBillingState_dunning extends OrganizationDunningInf
 }
 export type OrganizationBillingState_pendingBillingPlan = (typeof OrganizationBillingState_pendingBillingPlanObject)[keyof typeof OrganizationBillingState_pendingBillingPlanObject];
 /**
- * Organization preferences for call processing.
+ * Organization preferences for call recording, transcription and AI summaries.
  */
 export interface OrganizationCallingSettings extends AdditionalDataHolder, Parsable {
     /**
@@ -15755,7 +16005,7 @@ export interface OrganizationResponse extends AdditionalDataHolder, Parsable {
      */
     calledLeadStatusId?: string | null;
     /**
-     * Organization preferences for call processing.
+     * Organization preferences for call recording, transcription and AI summaries.
      */
     callingSettings?: OrganizationCallingSettings | null;
     /**
@@ -18030,6 +18280,7 @@ export function serializeAppointmentActivity(writer: SerializationWriter, appoin
 export function serializeAppointmentInterval(writer: SerializationWriter, appointmentInterval: Partial<AppointmentInterval> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!appointmentInterval || isSerializingDerivedType) { return; }
     writer.writeDateValue("endAt", appointmentInterval.endAt);
+    writer.writeBooleanValue("external", appointmentInterval.external);
     writer.writeDateValue("startAt", appointmentInterval.startAt);
     writer.writeAdditionalData(appointmentInterval.additionalData);
 }
@@ -18048,6 +18299,7 @@ export function serializeAppointmentRequest(writer: SerializationWriter, appoint
     writer.writeNumberValue("expectedRevision", appointmentRequest.expectedRevision);
     writer.writeStringValue("leadId", appointmentRequest.leadId);
     writer.writeStringValue("notes", appointmentRequest.notes);
+    writer.writeBooleanValue("overrideGoogleBusy", appointmentRequest.overrideGoogleBusy);
     writer.writeDateValue("startAt", appointmentRequest.startAt);
     writer.writeStringValue("timeZoneId", appointmentRequest.timeZoneId);
     writer.writeStringValue("title", appointmentRequest.title);
@@ -18303,6 +18555,21 @@ export function serializeAutomationMetricsDay(writer: SerializationWriter, autom
     writer.writeNumberValue("runs", automationMetricsDay.runs);
     writer.writeNumberValue("totalSeconds", automationMetricsDay.totalSeconds);
     writer.writeAdditionalData(automationMetricsDay.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param AutomationMetricsRow The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeAutomationMetricsRow(writer: SerializationWriter, automationMetricsRow: Partial<AutomationMetricsRow> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!automationMetricsRow || isSerializingDerivedType) { return; }
+    writer.writeStringValue("automationId", automationMetricsRow.automationId);
+    writer.writeStringValue("name", automationMetricsRow.name);
+    writer.writeObjectValue<CustomerLeadOutcomes>("outcomes", automationMetricsRow.outcomes, serializeCustomerLeadOutcomes);
+    writer.writeObjectValue<CustomerLeadOutcomes>("previousOutcomes", automationMetricsRow.previousOutcomes, serializeCustomerLeadOutcomes);
+    writer.writeAdditionalData(automationMetricsRow.additionalData);
 }
 /**
  * Serializes information the current object
@@ -18869,6 +19136,37 @@ export function serializeBrowserCallApproval(writer: SerializationWriter, browse
 }
 /**
  * Serializes information the current object
+ * @param CalendarChoice The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeCalendarChoice(writer: SerializationWriter, calendarChoice: Partial<CalendarChoice> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!calendarChoice || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", calendarChoice.id);
+    writer.writeStringValue("name", calendarChoice.name);
+    writer.writeBooleanValue("writable", calendarChoice.writable);
+    writer.writeAdditionalData(calendarChoice.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param CalendarSettings The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeCalendarSettings(writer: SerializationWriter, calendarSettings: Partial<CalendarSettings> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!calendarSettings || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfObjectValues<CalendarChoice>("calendars", calendarSettings.calendars, serializeCalendarChoice);
+    writer.writeCollectionOfPrimitiveValues<string>("check", calendarSettings.check);
+    writer.writeBooleanValue("configured", calendarSettings.configured);
+    writer.writeBooleanValue("connected", calendarSettings.connected);
+    writer.writeStringValue("destination", calendarSettings.destination);
+    writer.writeBooleanValue("needsAttention", calendarSettings.needsAttention);
+    writer.writeAdditionalData(calendarSettings.additionalData);
+}
+/**
+ * Serializes information the current object
  * @param CallBudgetResponse The instance to serialize from.
  * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
  * @param writer Serialization writer to use to serialize this model
@@ -19257,6 +19555,7 @@ export function serializeCustomerAnalyticsResponse(writer: SerializationWriter, 
     if (!customerAnalyticsResponse || isSerializingDerivedType) { return; }
     writer.writeObjectValue<CustomerActivationHealth>("activationHealth", customerAnalyticsResponse.activationHealth, serializeCustomerActivationHealth);
     writer.writeObjectValue<CustomerAutomationHealth>("automationHealth", customerAnalyticsResponse.automationHealth, serializeCustomerAutomationHealth);
+    writer.writeCollectionOfObjectValues<AutomationMetricsRow>("automationMetrics", customerAnalyticsResponse.automationMetrics, serializeAutomationMetricsRow);
     writer.writeObjectValue<CustomerCommunicationUsage>("communicationUsage", customerAnalyticsResponse.communicationUsage, serializeCustomerCommunicationUsage);
     writer.writeDateValue("generatedAt", customerAnalyticsResponse.generatedAt);
     writer.writeBooleanValue("includesDemoData", customerAnalyticsResponse.includesDemoData);
@@ -19265,6 +19564,7 @@ export function serializeCustomerAnalyticsResponse(writer: SerializationWriter, 
     writer.writeObjectValue<CustomerLeadTrend>("leadTrend", customerAnalyticsResponse.leadTrend, serializeCustomerLeadTrend);
     writer.writeCollectionOfObjectValues<CustomerNeedsAttentionItem>("needsAttention", customerAnalyticsResponse.needsAttention, serializeCustomerNeedsAttentionItem);
     writer.writeObjectValue<CommunicationPerformance>("performance", customerAnalyticsResponse.performance, serializeCommunicationPerformance);
+    writer.writeObjectValue<CustomerLeadOutcomes>("previousOutcomes", customerAnalyticsResponse.previousOutcomes, serializeCustomerLeadOutcomes);
     writer.writeObjectValue<AnalyticsDateRange>("range", customerAnalyticsResponse.range, serializeAnalyticsDateRange);
     writer.writeObjectValue<CustomerResponseMetrics>("responseMetrics", customerAnalyticsResponse.responseMetrics, serializeCustomerResponseMetrics);
     writer.writeCollectionOfObjectValues<SourceMetricsRow>("sourceMetrics", customerAnalyticsResponse.sourceMetrics, serializeSourceMetricsRow);
@@ -19436,10 +19736,18 @@ export function serializeCustomerFailingAutomation(writer: SerializationWriter, 
 // @ts-ignore
 export function serializeCustomerLeadOutcomes(writer: SerializationWriter, customerLeadOutcomes: Partial<CustomerLeadOutcomes> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!customerLeadOutcomes || isSerializingDerivedType) { return; }
+    writer.writeNumberValue("appointmentsBooked", customerLeadOutcomes.appointmentsBooked);
+    writer.writeNumberValue("bookedLeads", customerLeadOutcomes.bookedLeads);
+    writer.writeNumberValue("cancelledAppointments", customerLeadOutcomes.cancelledAppointments);
+    writer.writeNumberValue("completedAppointments", customerLeadOutcomes.completedAppointments);
     writer.writeNumberValue("contactedLeads", customerLeadOutcomes.contactedLeads);
+    writer.writeNumberValue("contactedThenBookedLeads", customerLeadOutcomes.contactedThenBookedLeads);
     writer.writeNumberValue("convertedLeads", customerLeadOutcomes.convertedLeads);
+    writer.writeNumberValue("medianBookingMinutes", customerLeadOutcomes.medianBookingMinutes);
     writer.writeNumberValue("medianFirstAttemptMinutes", customerLeadOutcomes.medianFirstAttemptMinutes);
     writer.writeNumberValue("needsFollowUpLeads", customerLeadOutcomes.needsFollowUpLeads);
+    writer.writeNumberValue("noShowAppointments", customerLeadOutcomes.noShowAppointments);
+    writer.writeNumberValue("qualifiedLeads", customerLeadOutcomes.qualifiedLeads);
     writer.writeNumberValue("totalLeads", customerLeadOutcomes.totalLeads);
     writer.writeAdditionalData(customerLeadOutcomes.additionalData);
 }
@@ -20592,9 +20900,11 @@ export function serializeLeadStatusChangeRequest(writer: SerializationWriter, le
     writer.writeStringValue("expectedCurrentStatusId", leadStatusChangeRequest.expectedCurrentStatusId);
     writer.writeNumberValue("expectedRevision", leadStatusChangeRequest.expectedRevision);
     writer.writeStringValue("followUpStatus", leadStatusChangeRequest.followUpStatus);
+    writer.writeNumberValue("fyc", leadStatusChangeRequest.fyc);
     writer.writeStringValue("leadStatusId", leadStatusChangeRequest.leadStatusId);
     writer.writeStringValue("notes", leadStatusChangeRequest.notes);
     writer.writeStringValue("outcome", leadStatusChangeRequest.outcome);
+    writer.writeNumberValue("premium", leadStatusChangeRequest.premium);
     writer.writeStringValue("reason", leadStatusChangeRequest.reason);
     writer.writeDateValue("taskDueAt", leadStatusChangeRequest.taskDueAt);
     writer.writeStringValue("type", leadStatusChangeRequest.type);
@@ -20866,10 +21176,12 @@ export function serializeMessageTemplateRequest(writer: SerializationWriter, mes
 export function serializeMetricsDashboardResponse(writer: SerializationWriter, metricsDashboardResponse: Partial<MetricsDashboardResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!metricsDashboardResponse || isSerializingDerivedType) { return; }
     writer.writeObjectValue<CustomerAutomationHealth>("automationHealth", metricsDashboardResponse.automationHealth, serializeCustomerAutomationHealth);
+    writer.writeCollectionOfObjectValues<AutomationMetricsRow>("automationMetrics", metricsDashboardResponse.automationMetrics, serializeAutomationMetricsRow);
     writer.writeObjectValue<CustomerCommunicationUsage>("communicationUsage", metricsDashboardResponse.communicationUsage, serializeCustomerCommunicationUsage);
     writer.writeBooleanValue("includesDemoData", metricsDashboardResponse.includesDemoData);
     writer.writeObjectValue<CustomerLeadOutcomes>("leadOutcomes", metricsDashboardResponse.leadOutcomes, serializeCustomerLeadOutcomes);
     writer.writeObjectValue<CustomerLeadTrend>("leadTrend", metricsDashboardResponse.leadTrend, serializeCustomerLeadTrend);
+    writer.writeObjectValue<CustomerLeadOutcomes>("previousOutcomes", metricsDashboardResponse.previousOutcomes, serializeCustomerLeadOutcomes);
     writer.writeStringValue("sourceName", metricsDashboardResponse.sourceName);
     writer.writeAdditionalData(metricsDashboardResponse.additionalData);
 }
@@ -20943,6 +21255,18 @@ export function serializeNotificationTableRow(writer: SerializationWriter, notif
     writer.writeStringValue("relatedEntityType", notificationTableRow.relatedEntityType);
     writer.writeEnumValue<NotificationType>("type", notificationTableRow.type);
     writer.writeAdditionalData(notificationTableRow.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param OAuthAuthorizationResponse The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeOAuthAuthorizationResponse(writer: SerializationWriter, oAuthAuthorizationResponse: Partial<OAuthAuthorizationResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!oAuthAuthorizationResponse || isSerializingDerivedType) { return; }
+    writer.writeStringValue("authorizationUrl", oAuthAuthorizationResponse.authorizationUrl);
+    writer.writeAdditionalData(oAuthAuthorizationResponse.additionalData);
 }
 /**
  * Serializes information the current object
@@ -22916,6 +23240,7 @@ export function serializeSourceMetricsRow(writer: SerializationWriter, sourceMet
     writer.writeNumberValue("leads", sourceMetricsRow.leads);
     writer.writeStringValue("name", sourceMetricsRow.name);
     writer.writeObjectValue<CustomerLeadOutcomes>("outcomes", sourceMetricsRow.outcomes, serializeCustomerLeadOutcomes);
+    writer.writeObjectValue<CustomerLeadOutcomes>("previousOutcomes", sourceMetricsRow.previousOutcomes, serializeCustomerLeadOutcomes);
     writer.writeStringValue("sourceId", sourceMetricsRow.sourceId);
     writer.writeAdditionalData(sourceMetricsRow.additionalData);
 }
@@ -23038,6 +23363,7 @@ export function serializeSourceTableRow(writer: SerializationWriter, sourceTable
     writer.writeNumberValue("apiKeyTotalUses", sourceTableRow.apiKeyTotalUses);
     writer.writeBooleanValue("automaticConsentValidation", sourceTableRow.automaticConsentValidation);
     writer.writeBooleanValue("automaticPhoneLookup", sourceTableRow.automaticPhoneLookup);
+    writer.writeBooleanValue("canImportLeads", sourceTableRow.canImportLeads);
     writer.writeBooleanValue("complianceApproved", sourceTableRow.complianceApproved);
     writer.writeNumberValue("costPerLead", sourceTableRow.costPerLead);
     writer.writeDateValue("createdAt", sourceTableRow.createdAt);
@@ -23049,6 +23375,7 @@ export function serializeSourceTableRow(writer: SerializationWriter, sourceTable
     writer.writeDateValue("firstLeadReceivedAt", sourceTableRow.firstLeadReceivedAt);
     writer.writeStringValue("id", sourceTableRow.id);
     writer.writeBooleanValue("isDemo", sourceTableRow.isDemo);
+    writer.writeBooleanValue("isFileUploadSource", sourceTableRow.isFileUploadSource);
     writer.writeDateValue("lastLeadReceivedAt", sourceTableRow.lastLeadReceivedAt);
     writer.writeDateValue("modifiedAt", sourceTableRow.modifiedAt);
     writer.writeObjectValue<SourceTableRow_modifiedByUser>("modifiedByUser", sourceTableRow.modifiedByUser, serializeSourceTableRow_modifiedByUser);
@@ -23814,6 +24141,7 @@ export function serializeUserMetricsRow(writer: SerializationWriter, userMetrics
     writer.writeStringValue("name", userMetricsRow.name);
     writer.writeObjectValue<CustomerLeadOutcomes>("outcomes", userMetricsRow.outcomes, serializeCustomerLeadOutcomes);
     writer.writeObjectValue<CommunicationPerformance>("performance", userMetricsRow.performance, serializeCommunicationPerformance);
+    writer.writeObjectValue<CustomerLeadOutcomes>("previousOutcomes", userMetricsRow.previousOutcomes, serializeCustomerLeadOutcomes);
     writer.writeStringValue("userId", userMetricsRow.userId);
     writer.writeAdditionalData(userMetricsRow.additionalData);
 }
@@ -24464,7 +24792,7 @@ export interface SourceCredentialIssueResponse extends AdditionalDataHolder, Par
      */
     secret?: string | null;
     /**
-     * Describes lead source data returned by Leadping.
+     * Lead source configuration and identifying information for attribution.
      */
     source?: SourceResponse | null;
 }
@@ -24522,6 +24850,10 @@ export interface SourceMetricsRow extends AdditionalDataHolder, Parsable {
      */
     outcomes?: CustomerLeadOutcomes | null;
     /**
+     * Current outcomes for non-deleted, non-demo leads created in the selected period.
+     */
+    previousOutcomes?: CustomerLeadOutcomes | null;
+    /**
      * Identifier of the source.
      */
     sourceId?: string | null;
@@ -24572,7 +24904,7 @@ export interface SourceRequest extends AdditionalDataHolder, Parsable {
     requiresTrustedForm?: boolean | null;
 }
 /**
- * Describes lead source data returned by Leadping.
+ * Lead source configuration and identifying information for attribution.
  */
 export interface SourceResponse extends AdditionalDataHolder, Parsable {
     /**
@@ -24737,6 +25069,10 @@ export interface SourceTableRow extends AdditionalDataHolder, Parsable {
      */
     automaticPhoneLookup?: boolean | null;
     /**
+     * Whether this source is eligible for lead file imports.
+     */
+    canImportLeads?: boolean | null;
+    /**
      * Indicates whether the organization or sender passed compliance review.
      */
     complianceApproved?: boolean | null;
@@ -24780,6 +25116,10 @@ export interface SourceTableRow extends AdditionalDataHolder, Parsable {
      * Whether this record belongs to demo data.
      */
     isDemo?: boolean | null;
+    /**
+     * Whether this is the organization's default file upload source.
+     */
+    isFileUploadSource?: boolean | null;
     /**
      * UTC timestamp when this source most recently delivered a lead to Leadping.
      */
@@ -25339,7 +25679,7 @@ export interface TagRequest extends AdditionalDataHolder, Parsable {
     name?: string | null;
 }
 /**
- * Describes tag data returned by Leadping.
+ * Identifies a tag used to categorize leads within an organization.
  */
 export interface TagResponse extends AdditionalDataHolder, Parsable {
     /**
@@ -26215,6 +26555,10 @@ export interface UserMetricsRow extends AdditionalDataHolder, Parsable {
      */
     performance?: CommunicationPerformance | null;
     /**
+     * Current outcomes for non-deleted, non-demo leads created in the selected period.
+     */
+    previousOutcomes?: CustomerLeadOutcomes | null;
+    /**
      * Identifier of the user.
      */
     userId?: string | null;
@@ -26436,7 +26780,7 @@ export interface UserRequest extends AdditionalDataHolder, Parsable {
 export interface UserRequest_notificationPreferences extends Parsable, UserNotificationPreferences {
 }
 /**
- * Describes user data returned by Leadping.
+ * User profile and account preferences returned by Leadping.
  */
 export interface UserResponse extends AdditionalDataHolder, Parsable {
     /**

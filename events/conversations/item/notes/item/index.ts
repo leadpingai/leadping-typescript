@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
 export interface WithEventItemRequestBuilder extends BaseRequestBuilder<WithEventItemRequestBuilder> {
     /**
      * Edit an internal note you authored in Leadping. Submit the revised note text and use the returned event row to display the updated entry in the timeline.
-     * @param body Defines the input used for create note.
+     * @param body Text to record when adding a note to a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<EventTableRow>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -25,7 +25,7 @@ export interface WithEventItemRequestBuilder extends BaseRequestBuilder<WithEven
      put(body: CreateNoteRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<EventTableRow | undefined>;
     /**
      * Edit an internal note you authored in Leadping. Submit the revised note text and use the returned event row to display the updated entry in the timeline.
-     * @param body Defines the input used for create note.
+     * @param body Text to record when adding a note to a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

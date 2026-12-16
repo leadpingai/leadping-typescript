@@ -18,7 +18,7 @@ export interface ApiKeysRequestBuilder extends BaseRequestBuilder<ApiKeysRequest
     get my(): MyRequestBuilder;
     /**
      * Gets an item from the leadping.organizations.apiKeys.item collection
-     * @param id The API key ID.
+     * @param id Identifier of the organization API key to preview.
      * @returns {ApiKeysItemRequestBuilder}
      */
      byId(id: string) : ApiKeysItemRequestBuilder;

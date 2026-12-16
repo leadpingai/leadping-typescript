@@ -33,7 +33,7 @@ export interface MyRequestBuilder extends BaseRequestBuilder<MyRequestBuilder> {
  */
 export interface MyRequestBuilderGetQueryParameters {
     /**
-     * The period end.
+     * End of the usage reporting period.
      */
     periodEnd?: Date;
     /**

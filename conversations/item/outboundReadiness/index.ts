@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface OutboundReadinessRequestBuilder extends BaseRequestBuilder<OutboundReadinessRequestBuilder> {
     /**
-     * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+     * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<OutgoingNumberSelectionResponse>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,14 +23,14 @@ export interface OutboundReadinessRequestBuilder extends BaseRequestBuilder<Outb
      */
      get(requestConfiguration?: RequestConfiguration<OutboundReadinessRequestBuilderGetQueryParameters> | undefined) : Promise<OutgoingNumberSelectionResponse | undefined>;
     /**
-     * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+     * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<OutboundReadinessRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Checks outbound sender readiness for an accessible conversation without sending a message or placing a call.
+ * Check whether the outbound sender is ready for SMS and calls in a conversation you can access, without sending a message or placing a call.
  */
 export interface OutboundReadinessRequestBuilderGetQueryParameters {
     /**

@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface CallingRequestBuilder extends BaseRequestBuilder<CallingRequestBuilder> {
     /**
-     * Update organization calling preferences.
+     * Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
      * @param body Updates the supplied calling preferences and preserves omitted values.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<OrganizationCallingSettings>}
@@ -21,7 +21,7 @@ export interface CallingRequestBuilder extends BaseRequestBuilder<CallingRequest
      */
      put(body: UpdateCallingSettingsRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<OrganizationCallingSettings | undefined>;
     /**
-     * Update organization calling preferences.
+     * Updates call recording, transcription and AI summary preferences for the organization. Omitted settings keep their current values.
      * @param body Updates the supplied calling preferences and preserves omitted values.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

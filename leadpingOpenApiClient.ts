@@ -18,6 +18,8 @@ import { EventsRequestBuilderNavigationMetadata, type EventsRequestBuilder } fro
 // @ts-ignore
 import { FeedbackRequestBuilderRequestsMetadata, type FeedbackRequestBuilder } from './feedback/index.js';
 // @ts-ignore
+import { GoogleCalendarRequestBuilderNavigationMetadata, GoogleCalendarRequestBuilderRequestsMetadata, type GoogleCalendarRequestBuilder } from './googleCalendar/index.js';
+// @ts-ignore
 import { InvitationsRequestBuilderNavigationMetadata, InvitationsRequestBuilderRequestsMetadata, type InvitationsRequestBuilder } from './invitations/index.js';
 // @ts-ignore
 import { LeadsRequestBuilderNavigationMetadata, LeadsRequestBuilderRequestsMetadata, type LeadsRequestBuilder } from './leads/index.js';
@@ -143,6 +145,10 @@ export interface LeadpingOpenApiClient extends BaseRequestBuilder<LeadpingOpenAp
      */
     get feedback(): FeedbackRequestBuilder;
     /**
+     * The googleCalendar property
+     */
+    get googleCalendar(): GoogleCalendarRequestBuilder;
+    /**
      * The invitations property
      */
     get invitations(): InvitationsRequestBuilder;
@@ -265,6 +271,10 @@ export const LeadpingOpenApiClientNavigationMetadata: Record<Exclude<keyof Leadp
     },
     feedback: {
         requestsMetadata: FeedbackRequestBuilderRequestsMetadata,
+    },
+    googleCalendar: {
+        requestsMetadata: GoogleCalendarRequestBuilderRequestsMetadata,
+        navigationMetadata: GoogleCalendarRequestBuilderNavigationMetadata,
     },
     invitations: {
         requestsMetadata: InvitationsRequestBuilderRequestsMetadata,

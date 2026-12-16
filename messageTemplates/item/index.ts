@@ -22,7 +22,7 @@ export interface MessageTemplatesItemRequestBuilder extends BaseRequestBuilder<M
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<boolean | undefined>;
     /**
-     * Use the template identifier returned by the organization’s template list.
+     * Retrieve one reusable message draft using the template identifier returned by the organization’s template list.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<MessageTemplate>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -53,7 +53,7 @@ export interface MessageTemplatesItemRequestBuilder extends BaseRequestBuilder<M
      */
      toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Use the template identifier returned by the organization’s template list.
+     * Retrieve one reusable message draft using the template identifier returned by the organization’s template list.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

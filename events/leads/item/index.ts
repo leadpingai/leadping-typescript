@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface WithLeadItemRequestBuilder extends BaseRequestBuilder<WithLeadItemRequestBuilder> {
     /**
-     * Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+     * Review a lead’s event history one page at a time, including communication records, routing decisions, automation activity and event changes.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<PagedResultOfEventTableRow>}
@@ -25,7 +25,7 @@ export interface WithLeadItemRequestBuilder extends BaseRequestBuilder<WithLeadI
      */
      post(body: RequestDataOptions, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<PagedResultOfEventTableRow | undefined>;
     /**
-     * Lists event records for one lead with paging, covering communication, routing, automation, and event changes.
+     * Review a lead’s event history one page at a time, including communication records, routing decisions, automation activity and event changes.
      * @param body Defines cursor pagination, sorting, search, exact-match filters, and range filters for a structured API query.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

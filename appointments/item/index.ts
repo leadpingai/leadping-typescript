@@ -10,6 +10,8 @@ import { CompleteRequestBuilderRequestsMetadata, type CompleteRequestBuilder } f
 // @ts-ignore
 import { DismissRequestBuilderRequestsMetadata, type DismissRequestBuilder } from './dismiss/index.js';
 // @ts-ignore
+import { NoShowRequestBuilderRequestsMetadata, type NoShowRequestBuilder } from './noShow/index.js';
+// @ts-ignore
 import { SnoozeRequestBuilderRequestsMetadata, type SnoozeRequestBuilder } from './snooze/index.js';
 // @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
@@ -30,6 +32,10 @@ export interface AppointmentsItemRequestBuilder extends BaseRequestBuilder<Appoi
      * The dismiss property
      */
     get dismiss(): DismissRequestBuilder;
+    /**
+     * The noShow property
+     */
+    get noShow(): NoShowRequestBuilder;
     /**
      * The snooze property
      */
@@ -90,6 +96,9 @@ export const AppointmentsItemRequestBuilderNavigationMetadata: Record<Exclude<ke
     },
     dismiss: {
         requestsMetadata: DismissRequestBuilderRequestsMetadata,
+    },
+    noShow: {
+        requestsMetadata: NoShowRequestBuilderRequestsMetadata,
     },
     snooze: {
         requestsMetadata: SnoozeRequestBuilderRequestsMetadata,

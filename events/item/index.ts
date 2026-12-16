@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface WithEventItemRequestBuilder extends BaseRequestBuilder<WithEventItemRequestBuilder> {
     /**
-     * Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+     * Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<EventTableRow>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,7 +23,7 @@ export interface WithEventItemRequestBuilder extends BaseRequestBuilder<WithEven
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<EventTableRow | undefined>;
     /**
-     * Returns one event record by ID, including event type, timestamps, related entities, and summary payload data.
+     * Retrieve a lead event by ID to inspect its type, timestamps, related entities and summary before requesting the full event payload.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

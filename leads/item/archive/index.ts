@@ -16,7 +16,7 @@ export interface ArchivePostRequestBody extends LeadArchiveRequest, Parsable {
  */
 export interface ArchiveRequestBuilder extends BaseRequestBuilder<ArchiveRequestBuilder> {
     /**
-     * Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+     * Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
      * @param body Defines the fields clients can send when working with lead archive.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<LeadResponse>}
@@ -30,7 +30,7 @@ export interface ArchiveRequestBuilder extends BaseRequestBuilder<ArchiveRequest
      */
      post(body: ArchivePostRequestBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<LeadResponse | undefined>;
     /**
-     * Archive a lead to remove it from active pipeline views while preserving communication and event history. An optional request body supplies the archive reason.
+     * Remove a lead from active pipeline views while keeping its communication and event history. Include an optional archive reason in the request body.
      * @param body Defines the fields clients can send when working with lead archive.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

@@ -19,7 +19,7 @@ export interface MessageTemplatesRequestBuilder extends BaseRequestBuilder<Messa
      */
      byId(id: string) : MessageTemplatesItemRequestBuilder;
     /**
-     * Retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+     * Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<MessageTemplate[]>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -42,7 +42,7 @@ export interface MessageTemplatesRequestBuilder extends BaseRequestBuilder<Messa
      */
      post(body: MessageTemplateRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<MessageTemplate | undefined>;
     /**
-     * Retrieve your organization’s Leadping message templates in one request. The list includes enabled templates as well as templates that are currently disabled.
+     * Retrieve all message templates for the current organization in one request, including both enabled and disabled templates.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

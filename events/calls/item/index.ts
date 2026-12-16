@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface WithCallEventItemRequestBuilder extends BaseRequestBuilder<WithCallEventItemRequestBuilder> {
     /**
-     * Returns one call event, including call metadata, provider status, related lead, and communication context.
+     * Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<CallEventTableRow>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,7 +23,7 @@ export interface WithCallEventItemRequestBuilder extends BaseRequestBuilder<With
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<CallEventTableRow | undefined>;
     /**
-     * Returns one call event, including call metadata, provider status, related lead, and communication context.
+     * Retrieve a single call event by ID to review call metadata, provider status, the associated lead and the context of the call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

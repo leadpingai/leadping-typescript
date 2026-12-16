@@ -12,7 +12,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
 export interface ComplianceRequestBuilder extends BaseRequestBuilder<ComplianceRequestBuilder> {
     /**
      * Updates current-user compliance settings used for messaging eligibility, billing readiness, and organization account setup.
-     * @param body Defines the input used for compliance update.
+     * @param body Compliance settings to apply and the source of the update.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<UserResponse>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -28,7 +28,7 @@ export interface ComplianceRequestBuilder extends BaseRequestBuilder<ComplianceR
      put(body: ComplianceUpdateRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<UserResponse | undefined>;
     /**
      * Updates current-user compliance settings used for messaging eligibility, billing readiness, and organization account setup.
-     * @param body Defines the input used for compliance update.
+     * @param body Compliance settings to apply and the source of the update.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

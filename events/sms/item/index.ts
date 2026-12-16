@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface WithSmsEventItemRequestBuilder extends BaseRequestBuilder<WithSmsEventItemRequestBuilder> {
     /**
-     * Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+     * Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<SmsEventTableRow>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,7 +23,7 @@ export interface WithSmsEventItemRequestBuilder extends BaseRequestBuilder<WithS
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<SmsEventTableRow | undefined>;
     /**
-     * Returns one SMS event, including message metadata, provider status, related lead, and delivery context.
+     * Retrieve a single SMS event by ID to review message metadata, provider status, delivery details and the lead associated with the message.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

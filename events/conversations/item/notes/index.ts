@@ -19,8 +19,8 @@ export interface NotesRequestBuilder extends BaseRequestBuilder<NotesRequestBuil
      */
      byEventId(eventId: string) : WithEventItemRequestBuilder;
     /**
-     * Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-     * @param body Defines the input used for create note.
+     * Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+     * @param body Text to record when adding a note to a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<EventTableRow>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -33,8 +33,8 @@ export interface NotesRequestBuilder extends BaseRequestBuilder<NotesRequestBuil
      */
      post(body: CreateNoteRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<EventTableRow | undefined>;
     /**
-     * Creates a note event on a conversation so users can document lead context, handoffs, and follow-up details.
-     * @param body Defines the input used for create note.
+     * Add a note to a conversation to record details about the lead, share context with another team member or document the next follow-up.
+     * @param body Text to record when adding a note to a conversation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

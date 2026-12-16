@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface BookedTimesRequestBuilder extends BaseRequestBuilder<BookedTimesRequestBuilder> {
     /**
-     * Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+     * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<AppointmentInterval[]>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -22,14 +22,14 @@ export interface BookedTimesRequestBuilder extends BaseRequestBuilder<BookedTime
      */
      get(requestConfiguration?: RequestConfiguration<BookedTimesRequestBuilderGetQueryParameters> | undefined) : Promise<AppointmentInterval[] | undefined>;
     /**
-     * Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+     * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<BookedTimesRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Look up appointment times already booked for a lead’s selected assignee in Leadping before choosing a time for a new or rescheduled callback.
+ * Returns Leadping bookings and external busy intervals for the selected assignee. External intervals contain no calendar event details.
  */
 export interface BookedTimesRequestBuilderGetQueryParameters {
     /**

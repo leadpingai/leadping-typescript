@@ -4,27 +4,99 @@
 // @ts-ignore
 import { createProblemDetailsFromDiscriminatorValue, type ProblemDetails } from '../models/index.js';
 // @ts-ignore
-import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
+import { type AdditionalDataHolder, type BaseRequestBuilder, type Parsable, type ParsableFactory, type ParseNode, type RequestConfiguration, type RequestInformation, type RequestsMetadata, type SerializationWriter } from '@microsoft/kiota-abstractions';
 
+/**
+ * JSON-RPC 2.0 envelope with the method, request ID and method parameters.
+ */
+export interface A2aPostRequestBody extends AdditionalDataHolder, Parsable {
+}
+/**
+ * JSON-RPC response containing a result or an error.
+ */
+export interface A2aPostResponse extends AdditionalDataHolder, Parsable {
+}
 /**
  * Builds and executes requests for operations under /a2a
  */
 export interface A2aRequestBuilder extends BaseRequestBuilder<A2aRequestBuilder> {
     /**
      * Send authenticated A2A JSON-RPC requests to Leadping through the API to access supported agent operations and integrate them into your agent workflows.
+     * @param body JSON-RPC 2.0 envelope with the method, request ID and method parameters.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @returns {Promise<ArrayBuffer>}
+     * @returns {Promise<A2aPostResponse>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
      * @throws {ProblemDetails} error when the service returns a 403 status code
      * @throws {ProblemDetails} error when the service returns a 429 status code
      */
-     post(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ArrayBuffer | undefined>;
+     post(body: A2aPostRequestBody, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<A2aPostResponse | undefined>;
     /**
      * Send authenticated A2A JSON-RPC requests to Leadping through the API to access supported agent operations and integrate them into your agent workflows.
+     * @param body JSON-RPC 2.0 envelope with the method, request ID and method parameters.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
-     toPostRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
+     toPostRequestInformation(body: A2aPostRequestBody, requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {A2aPostRequestBody}
+ */
+// @ts-ignore
+export function createA2aPostRequestBodyFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoA2aPostRequestBody;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {A2aPostResponse}
+ */
+// @ts-ignore
+export function createA2aPostResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoA2aPostResponse;
+}
+/**
+ * The deserialization information for the current model
+ * @param A2aPostRequestBody The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoA2aPostRequestBody(a2aPostRequestBody: Partial<A2aPostRequestBody> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param A2aPostResponse The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoA2aPostResponse(a2aPostResponse: Partial<A2aPostResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+    }
+}
+/**
+ * Serializes information the current object
+ * @param A2aPostRequestBody The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeA2aPostRequestBody(writer: SerializationWriter, a2aPostRequestBody: Partial<A2aPostRequestBody> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!a2aPostRequestBody || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(a2aPostRequestBody.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param A2aPostResponse The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeA2aPostResponse(writer: SerializationWriter, a2aPostResponse: Partial<A2aPostResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!a2aPostResponse || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(a2aPostResponse.additionalData);
 }
 /**
  * Uri template for the request builder.
@@ -36,14 +108,17 @@ export const A2aRequestBuilderUriTemplate = "{+baseurl}/a2a";
 export const A2aRequestBuilderRequestsMetadata: RequestsMetadata = {
     post: {
         uriTemplate: A2aRequestBuilderUriTemplate,
-        responseBodyContentType: "application/problem+json",
+        responseBodyContentType: "application/json",
         errorMappings: {
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             403: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
-        adapterMethodName: "sendPrimitive",
-        responseBodyFactory:  "ArrayBuffer",
+        adapterMethodName: "send",
+        responseBodyFactory:  createA2aPostResponseFromDiscriminatorValue,
+        requestBodyContentType: "application/json",
+        requestBodySerializer: serializeA2aPostRequestBody,
+        requestInformationContentSetMethod: "setContentFromParsable",
     },
 };
 /* tslint:enable */

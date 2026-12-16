@@ -4,8 +4,13 @@
 // @ts-ignore
 import { createProblemDetailsFromDiscriminatorValue, type ProblemDetails } from '../../models/index.js';
 // @ts-ignore
-import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
+import { type AdditionalDataHolder, type BaseRequestBuilder, type Parsable, type ParsableFactory, type ParseNode, type RequestConfiguration, type RequestInformation, type RequestsMetadata, type SerializationWriter } from '@microsoft/kiota-abstractions';
 
+/**
+ * A2A Agent Card with supported interfaces, capabilities and skills.
+ */
+export interface AgentCardGetResponse extends AdditionalDataHolder, Parsable {
+}
 /**
  * Builds and executes requests for operations under /.well-known/agent-card.json
  */
@@ -13,16 +18,46 @@ export interface AgentCardJsonRequestBuilder extends BaseRequestBuilder<AgentCar
     /**
      * Returns Leadping's public A2A Agent Card, including protocol capabilities, authentication requirements, input and output modes, and supported skills.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @returns {Promise<ArrayBuffer>}
+     * @returns {Promise<AgentCardGetResponse>}
      * @throws {ProblemDetails} error when the service returns a 429 status code
      */
-     get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ArrayBuffer | undefined>;
+     get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<AgentCardGetResponse | undefined>;
     /**
      * Returns Leadping's public A2A Agent Card, including protocol capabilities, authentication requirements, input and output modes, and supported skills.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {AgentCardGetResponse}
+ */
+// @ts-ignore
+export function createAgentCardGetResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoAgentCardGetResponse;
+}
+/**
+ * The deserialization information for the current model
+ * @param AgentCardGetResponse The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoAgentCardGetResponse(agentCardGetResponse: Partial<AgentCardGetResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+    }
+}
+/**
+ * Serializes information the current object
+ * @param AgentCardGetResponse The instance to serialize from.
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeAgentCardGetResponse(writer: SerializationWriter, agentCardGetResponse: Partial<AgentCardGetResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!agentCardGetResponse || isSerializingDerivedType) { return; }
+    writer.writeAdditionalData(agentCardGetResponse.additionalData);
 }
 /**
  * Uri template for the request builder.
@@ -34,12 +69,12 @@ export const AgentCardJsonRequestBuilderUriTemplate = "{+baseurl}/.well-known/ag
 export const AgentCardJsonRequestBuilderRequestsMetadata: RequestsMetadata = {
     get: {
         uriTemplate: AgentCardJsonRequestBuilderUriTemplate,
-        responseBodyContentType: "application/problem+json",
+        responseBodyContentType: "application/json",
         errorMappings: {
             429: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
-        adapterMethodName: "sendPrimitive",
-        responseBodyFactory:  "ArrayBuffer",
+        adapterMethodName: "send",
+        responseBodyFactory:  createAgentCardGetResponseFromDiscriminatorValue,
     },
 };
 /* tslint:enable */

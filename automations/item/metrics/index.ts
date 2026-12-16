@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type DateOnly, type Parsable, type ParsableFac
  */
 export interface MetricsRequestBuilder extends BaseRequestBuilder<MetricsRequestBuilder> {
     /**
-     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+     * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<AutomationMetricsDay[]>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,14 +23,14 @@ export interface MetricsRequestBuilder extends BaseRequestBuilder<MetricsRequest
      */
      get(requestConfiguration?: RequestConfiguration<MetricsRequestBuilderGetQueryParameters> | undefined) : Promise<AutomationMetricsDay[] | undefined>;
     /**
-     * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+     * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<MetricsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * The start and end dates are inclusive. Select up to 365 days in a single reporting time zone.
+ * Select up to 365 days of automation metrics in a single reporting time zone. Both the start and end dates are inclusive.
  */
 export interface MetricsRequestBuilderGetQueryParameters {
     /**

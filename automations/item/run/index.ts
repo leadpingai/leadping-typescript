@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface RunRequestBuilder extends BaseRequestBuilder<RunRequestBuilder> {
     /**
-     * Starts the specified automation through its manual trigger and returns the newly created execution record.
+     * Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<AutomationRunRecord>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,7 +23,7 @@ export interface RunRequestBuilder extends BaseRequestBuilder<RunRequestBuilder>
      */
      post(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<AutomationRunRecord | undefined>;
     /**
-     * Starts the specified automation through its manual trigger and returns the newly created execution record.
+     * Start an automation through its manual trigger and use the returned execution record to track the progress of the new run.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

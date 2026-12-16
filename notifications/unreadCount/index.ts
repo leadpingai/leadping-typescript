@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface UnreadCountRequestBuilder extends BaseRequestBuilder<UnreadCountRequestBuilder> {
     /**
-     * Returns the current user's unread notification count for badge updates and notification center state.
+     * Returns the current user's unread notification count. Use it to refresh the badge without fetching the full notification list.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<number>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,7 +23,7 @@ export interface UnreadCountRequestBuilder extends BaseRequestBuilder<UnreadCoun
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<number | undefined>;
     /**
-     * Returns the current user's unread notification count for badge updates and notification center state.
+     * Returns the current user's unread notification count. Use it to refresh the badge without fetching the full notification list.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

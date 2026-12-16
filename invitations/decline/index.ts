@@ -4,7 +4,7 @@
 // @ts-ignore
 import { createProblemDetailsFromDiscriminatorValue, serializeOrganizationInvitationTokenRequest, type OrganizationInvitationTokenRequest, type ProblemDetails } from '../../models/index.js';
 // @ts-ignore
-import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata } from '@microsoft/kiota-abstractions';
+import { createUntypedNodeFromDiscriminatorValue, type BaseRequestBuilder, type Parsable, type ParsableFactory, type RequestConfiguration, type RequestInformation, type RequestsMetadata, type UntypedNode } from '@microsoft/kiota-abstractions';
 
 /**
  * Builds and executes requests for operations under /invitations/decline
@@ -14,7 +14,7 @@ export interface DeclineRequestBuilder extends BaseRequestBuilder<DeclineRequest
      * Decline a Leadping organization invitation without signing in. Submit the token from the invitation link to identify the invite you want to decline.
      * @param body Supplies the secret invitation token from the recipient’s email link.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @returns {Promise<ArrayBuffer>}
+     * @returns {Promise<UntypedNode>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
      * @throws {ProblemDetails} error when the service returns a 404 status code
      * @throws {ProblemDetails} error when the service returns a 409 status code
@@ -23,7 +23,7 @@ export interface DeclineRequestBuilder extends BaseRequestBuilder<DeclineRequest
      * @throws {ProblemDetails} error when the service returns a 500 status code
      * @throws {ProblemDetails} error when the service returns a 503 status code
      */
-     post(body: OrganizationInvitationTokenRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<ArrayBuffer | undefined>;
+     post(body: OrganizationInvitationTokenRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<UntypedNode | undefined>;
     /**
      * Decline a Leadping organization invitation without signing in. Submit the token from the invitation link to identify the invite you want to decline.
      * @param body Supplies the secret invitation token from the recipient’s email link.
@@ -42,7 +42,7 @@ export const DeclineRequestBuilderUriTemplate = "{+baseurl}/invitations/decline"
 export const DeclineRequestBuilderRequestsMetadata: RequestsMetadata = {
     post: {
         uriTemplate: DeclineRequestBuilderUriTemplate,
-        responseBodyContentType: "application/json, application/problem+json",
+        responseBodyContentType: "application/json",
         errorMappings: {
             400: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             404: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
@@ -52,8 +52,8 @@ export const DeclineRequestBuilderRequestsMetadata: RequestsMetadata = {
             500: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             503: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
         },
-        adapterMethodName: "sendPrimitive",
-        responseBodyFactory:  "ArrayBuffer",
+        adapterMethodName: "send",
+        responseBodyFactory:  createUntypedNodeFromDiscriminatorValue,
         requestBodyContentType: "application/json",
         requestBodySerializer: serializeOrganizationInvitationTokenRequest,
         requestInformationContentSetMethod: "setContentFromParsable",

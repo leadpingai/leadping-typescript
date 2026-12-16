@@ -17,7 +17,7 @@ export interface StatusHistoryRequestBuilder extends BaseRequestBuilder<StatusHi
      */
     get exportEscaped(): ExportRequestBuilder;
     /**
-     * Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+     * Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<LeadStatusChangeResponse[]>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -29,7 +29,7 @@ export interface StatusHistoryRequestBuilder extends BaseRequestBuilder<StatusHi
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<LeadStatusChangeResponse[] | undefined>;
     /**
-     * Lists lead status change outcome history for one lead, including prior outcomes, notes, follow-up context, timestamps, and actor details used for audit review.
+     * Review status changes for one lead, including previous outcomes, notes, follow-up details, timestamps and the person who made each change.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

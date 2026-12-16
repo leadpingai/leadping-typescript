@@ -19,7 +19,7 @@ export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuil
      */
      byLeadId(leadId: string) : WithLeadItemRequestBuilder;
     /**
-     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+     * Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<boolean>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -30,7 +30,7 @@ export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuil
      */
      delete(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<boolean | undefined>;
     /**
-     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+     * Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<AutomationEnrolledLead[]>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -41,13 +41,13 @@ export interface LeadsRequestBuilder extends BaseRequestBuilder<LeadsRequestBuil
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<AutomationEnrolledLead[] | undefined>;
     /**
-     * Applies to every enrolled lead in the selected automation. Use the single-lead operation to remove one enrollment.
+     * Cancel all open runs for every lead enrolled in the selected automation. To remove just one lead, use the single-lead operation.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toDeleteRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Each entry includes the lead ID, display name, current lead status, phone number, and email address.
+     * Lists leads in the automation with their identifiers, display names, current lead statuses, phone numbers and email addresses.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

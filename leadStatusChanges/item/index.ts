@@ -80,7 +80,7 @@ export const LeadStatusChangesItemRequestBuilderUriTemplate = "{+baseurl}/lead-s
 export const LeadStatusChangesItemRequestBuilderRequestsMetadata: RequestsMetadata = {
     delete: {
         uriTemplate: LeadStatusChangesItemRequestBuilderUriTemplate,
-        responseBodyContentType: "application/json, application/problem+json",
+        responseBodyContentType: "application/problem+json",
         errorMappings: {
             400: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,
             401: createProblemDetailsFromDiscriminatorValue as ParsableFactory<Parsable>,

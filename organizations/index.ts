@@ -24,7 +24,7 @@ export interface OrganizationsRequestBuilder extends BaseRequestBuilder<Organiza
     get me(): MeRequestBuilder;
     /**
      * Gets an item from the leadping.organizations.item collection
-     * @param id Unique identifier of the item
+     * @param id Identifier of the organization whose calling preferences will change.
      * @returns {OrganizationsItemRequestBuilder}
      */
      byId(id: string) : OrganizationsItemRequestBuilder;

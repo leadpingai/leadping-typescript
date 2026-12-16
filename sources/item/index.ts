@@ -23,7 +23,7 @@ export interface SourcesItemRequestBuilder extends BaseRequestBuilder<SourcesIte
      */
     get metrics(): MetricsRequestBuilder;
     /**
-     * Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+     * Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws {ProblemDetails} error when the service returns a 400 status code
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -60,7 +60,7 @@ export interface SourcesItemRequestBuilder extends BaseRequestBuilder<SourcesIte
      */
      put(body: SourceRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<SourceResponse | undefined>;
     /**
-     * Deletes a lead source from the current organization so it can no longer accept or route newly captured leads.
+     * Delete a lead source from the current organization to stop it from accepting new leads or routing them to the sales team.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

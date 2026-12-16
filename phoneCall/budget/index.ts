@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface BudgetRequestBuilder extends BaseRequestBuilder<BudgetRequestBuilder> {
     /**
-     * Uses the current organization to determine the wallet and spending limits that apply.
+     * Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<CallBudgetResponse>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -21,7 +21,7 @@ export interface BudgetRequestBuilder extends BaseRequestBuilder<BudgetRequestBu
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<CallBudgetResponse | undefined>;
     /**
-     * Uses the current organization to determine the wallet and spending limits that apply.
+     * Checks the calling budget against the wallet and spending limits of the current organization before placing a call.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

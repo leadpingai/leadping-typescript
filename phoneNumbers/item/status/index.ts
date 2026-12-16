@@ -34,11 +34,11 @@ export interface StatusRequestBuilder extends BaseRequestBuilder<StatusRequestBu
  */
 export interface StatusRequestBuilderGetQueryParameters {
     /**
-     * The end date.
+     * End date of the reporting period.
      */
     endDate?: DateOnly;
     /**
-     * The start date.
+     * Start date of the reporting period.
      */
     startDate?: DateOnly;
     /**

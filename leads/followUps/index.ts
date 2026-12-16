@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface FollowUpsRequestBuilder extends BaseRequestBuilder<FollowUpsRequestBuilder> {
     /**
-     * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+     * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<PagedResultOfLeadFollowUpResponse>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,14 +23,14 @@ export interface FollowUpsRequestBuilder extends BaseRequestBuilder<FollowUpsReq
      */
      get(requestConfiguration?: RequestConfiguration<FollowUpsRequestBuilderGetQueryParameters> | undefined) : Promise<PagedResultOfLeadFollowUpResponse | undefined>;
     /**
-     * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+     * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<FollowUpsRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Returns a paginated list of current incomplete follow-ups with lead assignment and organization access enforced, with the option to include upcoming follow-ups.
+ * List incomplete follow-ups for leads you can access, one page at a time. You can include upcoming follow-ups alongside those already due.
  */
 export interface FollowUpsRequestBuilderGetQueryParameters {
     /**

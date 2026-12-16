@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface WithSourceItemRequestBuilder extends BaseRequestBuilder<WithSourceItemRequestBuilder> {
     /**
-     * Returns the organization's dashboard metrics filtered to the selected lead source and date range.
+     * Returns dashboard metrics for leads from a single source within the selected date range in the current organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<MetricsDashboardResponse>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,14 +23,14 @@ export interface WithSourceItemRequestBuilder extends BaseRequestBuilder<WithSou
      */
      get(requestConfiguration?: RequestConfiguration<WithSourceItemRequestBuilderGetQueryParameters> | undefined) : Promise<MetricsDashboardResponse | undefined>;
     /**
-     * Returns the organization's dashboard metrics filtered to the selected lead source and date range.
+     * Returns dashboard metrics for leads from a single source within the selected date range in the current organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<WithSourceItemRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Returns the organization's dashboard metrics filtered to the selected lead source and date range.
+ * Returns dashboard metrics for leads from a single source within the selected date range in the current organization.
  */
 export interface WithSourceItemRequestBuilderGetQueryParameters {
     /**

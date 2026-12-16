@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface RemoveAudienceRequestBuilder extends BaseRequestBuilder<RemoveAudienceRequestBuilder> {
     /**
-     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
+     * Returns 202 when the removal is queued. The background job then cancels open runs for the selected leads in this automation.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<boolean>}
@@ -25,7 +25,7 @@ export interface RemoveAudienceRequestBuilder extends BaseRequestBuilder<RemoveA
      */
      post(body: AutomationAudienceRequest, requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<boolean | undefined>;
     /**
-     * Returns 202 when the removal is queued. The background job cancels open runs for the selected leads.
+     * Returns 202 when the removal is queued. The background job then cancels open runs for the selected leads in this automation.
      * @param body Runs an automation for a server-resolved audience, omitting leads the user unchecked.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}

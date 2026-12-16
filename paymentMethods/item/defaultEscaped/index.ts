@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface DefaultRequestBuilder extends BaseRequestBuilder<DefaultRequestBuilder> {
     /**
-     * Sets a payment method as the default for the current organization's future invoices and billing activity.
+     * Choose a payment method to use by default for future invoices and other billing activity in the current organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<StripePaymentMethodResponse>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -23,7 +23,7 @@ export interface DefaultRequestBuilder extends BaseRequestBuilder<DefaultRequest
      */
      post(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<StripePaymentMethodResponse | undefined>;
     /**
-     * Sets a payment method as the default for the current organization's future invoices and billing activity.
+     * Choose a payment method to use by default for future invoices and other billing activity in the current organization.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

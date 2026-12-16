@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface WithOptedInItemRequestBuilder extends BaseRequestBuilder<WithOptedInItemRequestBuilder> {
     /**
-     * Records the opt-in or opt-out for the specified lead and channel.
+     * As a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<SuppressionCheckResult>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -22,7 +22,7 @@ export interface WithOptedInItemRequestBuilder extends BaseRequestBuilder<WithOp
      */
      post(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<SuppressionCheckResult | undefined>;
     /**
-     * Records the opt-in or opt-out for the specified lead and channel.
+     * As a platform administrator, record a lead’s opt-in or opt-out for SMS or voice calls. The change applies only to the selected channel.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

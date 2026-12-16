@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface InboxActionRequestBuilder extends BaseRequestBuilder<InboxActionRequestBuilder> {
     /**
-     * Returns false if the conversation's reply version has changed since the caller read it.
+     * Returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<boolean>}
      * @throws {ProblemDetails} error when the service returns a 400 status code
@@ -22,14 +22,14 @@ export interface InboxActionRequestBuilder extends BaseRequestBuilder<InboxActio
      */
      post(requestConfiguration?: RequestConfiguration<InboxActionRequestBuilderPostQueryParameters> | undefined) : Promise<boolean | undefined>;
     /**
-     * Returns false if the conversation's reply version has changed since the caller read it.
+     * Returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toPostRequestInformation(requestConfiguration?: RequestConfiguration<InboxActionRequestBuilderPostQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Returns false if the conversation's reply version has changed since the caller read it.
+ * Returns false if the conversation's reply version has changed since the caller read it. Refresh the conversation before retrying.
  */
 export interface InboxActionRequestBuilderPostQueryParameters {
     /**
