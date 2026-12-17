@@ -11,20 +11,20 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface CallbackRequestBuilder extends BaseRequestBuilder<CallbackRequestBuilder> {
     /**
-     * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+     * Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @throws {ProblemDetails} error when the service returns a 429 status code
      */
      get(requestConfiguration?: RequestConfiguration<CallbackRequestBuilderGetQueryParameters> | undefined) : Promise<void>;
     /**
-     * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+     * Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<CallbackRequestBuilderGetQueryParameters> | undefined) : RequestInformation;
 }
 /**
- * Validates the browser authorization state and redirects to the profile page with the connection result in the calendar query parameter.
+ * Validates the browser authorization state and redirects to Account Settings → Connections with the connection result in the calendar query parameter.
  */
 export interface CallbackRequestBuilderGetQueryParameters {
     /**

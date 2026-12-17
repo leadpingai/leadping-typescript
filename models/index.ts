@@ -1117,6 +1117,14 @@ export interface AutomationRunRecord extends AdditionalDataHolder, Parsable {
      */
     actions?: AutomationActionRunRecord[] | null;
     /**
+     * Booking that triggered this run.
+     */
+    appointmentId?: string | null;
+    /**
+     * Original start time used to detect a rescheduled booking.
+     */
+    appointmentStartAt?: Date | null;
+    /**
      * Automation ID connected to this workflow, run, or event.
      */
     automationId?: string | null;
@@ -7009,6 +7017,8 @@ export function deserializeIntoAutomationResponse_user(automationResponse_user: 
 export function deserializeIntoAutomationRunRecord(automationRunRecord: Partial<AutomationRunRecord> | undefined = {}) : Record<string, (node: ParseNode) => void> {
     return {
         "actions": n => { automationRunRecord.actions = n.getCollectionOfObjectValues<AutomationActionRunRecord>(createAutomationActionRunRecordFromDiscriminatorValue); },
+        "appointmentId": n => { automationRunRecord.appointmentId = n.getStringValue(); },
+        "appointmentStartAt": n => { automationRunRecord.appointmentStartAt = n.getDateValue(); },
         "automationId": n => { automationRunRecord.automationId = n.getStringValue(); },
         "automationLineage": n => { automationRunRecord.automationLineage = n.getObjectValue<AutomationRunRecord_automationLineage>(createAutomationRunRecord_automationLineageFromDiscriminatorValue); },
         "awaitingSmsReply": n => { automationRunRecord.awaitingSmsReply = n.getBooleanValue(); },
@@ -8143,6 +8153,7 @@ export function deserializeIntoEventTableRow(eventTableRow: Partial<EventTableRo
         "automationOutcome": n => { eventTableRow.automationOutcome = n.getStringValue(); },
         "automationRunId": n => { eventTableRow.automationRunId = n.getStringValue(); },
         "automationTextFailure": n => { eventTableRow.automationTextFailure = n.getStringValue(); },
+        "automationTextSkipped": n => { eventTableRow.automationTextSkipped = n.getBooleanValue(); },
         "billableAmount": n => { eventTableRow.billableAmount = n.getNumberValue(); },
         "billingStatus": n => { eventTableRow.billingStatus = n.getStringValue(); },
         "blockedAt": n => { eventTableRow.blockedAt = n.getDateValue(); },
@@ -12650,9 +12661,13 @@ export interface EventTableRow extends AdditionalDataHolder, Parsable {
      */
     automationRunId?: string | null;
     /**
-     * Customer-visible reason a text step failed in the associated automation run.
+     * Customer-visible reason a text step failed or was skipped in the associated automation run.
      */
     automationTextFailure?: string | null;
+    /**
+     * Whether the automated text was skipped before sending.
+     */
+    automationTextSkipped?: boolean | null;
     /**
      * Monetary amount billed for this Leadping communication or transaction.
      */
@@ -18791,6 +18806,8 @@ export function serializeAutomationResponse_user(writer: SerializationWriter, au
 export function serializeAutomationRunRecord(writer: SerializationWriter, automationRunRecord: Partial<AutomationRunRecord> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
     if (!automationRunRecord || isSerializingDerivedType) { return; }
     writer.writeCollectionOfObjectValues<AutomationActionRunRecord>("actions", automationRunRecord.actions, serializeAutomationActionRunRecord);
+    writer.writeStringValue("appointmentId", automationRunRecord.appointmentId);
+    writer.writeDateValue("appointmentStartAt", automationRunRecord.appointmentStartAt);
     writer.writeStringValue("automationId", automationRunRecord.automationId);
     writer.writeObjectValue<AutomationRunRecord_automationLineage>("automationLineage", automationRunRecord.automationLineage, serializeAutomationRunRecord_automationLineage);
     writer.writeBooleanValue("awaitingSmsReply", automationRunRecord.awaitingSmsReply);
@@ -19973,6 +19990,7 @@ export function serializeEventTableRow(writer: SerializationWriter, eventTableRo
     writer.writeStringValue("automationOutcome", eventTableRow.automationOutcome);
     writer.writeStringValue("automationRunId", eventTableRow.automationRunId);
     writer.writeStringValue("automationTextFailure", eventTableRow.automationTextFailure);
+    writer.writeBooleanValue("automationTextSkipped", eventTableRow.automationTextSkipped);
     writer.writeNumberValue("billableAmount", eventTableRow.billableAmount);
     writer.writeStringValue("billingStatus", eventTableRow.billingStatus);
     writer.writeDateValue("blockedAt", eventTableRow.blockedAt);
